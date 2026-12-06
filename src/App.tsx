@@ -86,18 +86,18 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="app-root" className="min-h-screen overflow-x-hidden bg-[#fbfaf7] text-neutral-950 font-sans">
+      <div id="app-root" className="min-h-screen overflow-x-hidden bg-white text-neutral-950 font-sans">
         <motion.div
           aria-hidden="true"
           style={{ scaleX: progress }}
-          className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#b9e878]"
+          className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-[#71854e]"
         />
 
         <header
           id="navbar"
           className={`fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-all duration-300 sm:px-6 ${scrolled ? "pt-2" : "pt-3"}`}
         >
-          <div className={`mx-auto max-w-6xl rounded-2xl border px-4 transition-all duration-300 sm:px-6 ${scrolled ? "border-black/[0.08] bg-[#fbfaf7]/90 py-3 shadow-[0_10px_40px_rgba(24,24,22,0.06)] backdrop-blur-xl" : "border-transparent bg-transparent py-3"}`}>
+          <div className={`mx-auto max-w-6xl rounded-2xl border px-4 transition-all duration-300 sm:px-6 ${scrolled ? "border-black/[0.08] bg-white/95 py-3 shadow-[0_10px_40px_rgba(24,24,22,0.06)] backdrop-blur-xl" : "border-transparent bg-transparent py-3"}`}>
             <div className="flex items-center justify-between gap-5">
               <button
                 onClick={() => navigateTo("home")}
@@ -131,7 +131,7 @@ export default function App() {
               <div className="flex shrink-0 items-center gap-2">
                 <button
                   onClick={() => navigateTo("contact")}
-                  className="hidden items-center gap-2 rounded-full bg-neutral-950 px-4 py-2.5 text-[11px] font-medium text-white transition duration-300 hover:bg-[#b9e878] hover:text-neutral-950 sm:inline-flex"
+                  className="hidden items-center gap-2 rounded-full bg-neutral-950 px-4 py-2.5 text-[11px] font-medium text-white transition duration-300 hover:bg-[#e5edda] hover:text-neutral-950 sm:inline-flex"
                 >
                   Let&apos;s talk <ArrowUpRight size={13} aria-hidden="true" />
                 </button>
@@ -212,7 +212,7 @@ export default function App() {
               whileTap={{ scale: 0.94 }}
               onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })}
               aria-label="Back to top"
-              className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-[#fbfaf7]/90 text-neutral-900 shadow-[0_8px_30px_rgba(24,24,22,0.12)] backdrop-blur-lg transition-colors hover:bg-[#b9e878] sm:bottom-28 sm:right-8"
+              className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/95 text-neutral-900 shadow-[0_8px_30px_rgba(24,24,22,0.12)] backdrop-blur-lg transition-colors hover:bg-[#e5edda] sm:bottom-28 sm:right-8"
             >
             <ArrowUp size={16} />
             </motion.button>

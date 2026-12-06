@@ -17,12 +17,12 @@
 
 :root {
   color-scheme: light;
-  --page: #fbfaf7;
+  --page: #ffffff;
   --paper: #ffffff;
-  --ink: #171714;
-  --muted: #73736d;
-  --line: rgba(23, 23, 20, 0.1);
-  --accent: #b9e878;
+  --ink: #161a18;
+  --muted: #68706b;
+  --line: rgba(22, 26, 24, 0.1);
+  --accent: #dce9cd;
 }
 
 html {
@@ -60,7 +60,7 @@ body {
 }
 
 #app-root main > section:nth-of-type(odd):not(#home) {
-  background-color: var(--paper);
+  background-color: #f8f9f7;
 }
 
 #app-root main section,
@@ -74,17 +74,43 @@ body {
 }
 
 .surface-card {
-  border: 1px solid rgba(23, 23, 20, 0.09);
-  border-radius: 1.1rem;
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 1px 2px rgba(23, 23, 20, 0.025);
+  border: 1px solid rgba(22, 26, 24, 0.09);
+  border-radius: 0.9rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(22, 26, 24, 0.025);
   transition: border-color 260ms ease, box-shadow 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(143, 189, 78, 0.55);
-  box-shadow: 0 16px 36px rgba(23, 23, 20, 0.065);
+  border-color: rgba(99, 128, 75, 0.42);
+  box-shadow: 0 14px 32px rgba(22, 26, 24, 0.07);
   transform: translateY(-3px);
+}
+
+/* Unified white editorial portfolio system. */
+#app-root { background: #fff; color: var(--ink); }
+#navbar > div { border-radius: 0.9rem; }
+.hero-section { background: #fff; }
+.hero-name { font-size: clamp(4rem, 7.3vw, 6.65rem); line-height: 1.02; }
+.hero-statement { max-width: 34rem; color: #202723; letter-spacing: -0.045em; }
+.hero-baseline { border-color: #e7eae6; }
+.hero-layer-controls { border-color: #e3e8df; }
+.engineering-workbench { border-color: #e5e9e4; border-radius: 0.9rem; background: #fff; box-shadow: 0 18px 48px -36px #18221845; }
+.tech-tree-root, .tech-branch-heading { background: #fff; }
+.tech-tree { --tree-line: #e1e5e0; }
+.tech-leaf { background: #fff; }
+.contact-section { background: #f8f9f7; }
+.portfolio-footer { background: #fff; border-color: #e7eae6; }
+.contact-form { border-color: #dfe4df; }
+.contact-field input, .contact-field textarea { border-color: #d8ded8; color: #202723; }
+.hero-primary { background: #202723; color: #fff; }
+.hero-primary:hover { background: #425438; color: #fff; }
+
+#app-root main > section { border-color: #e7eae6; }
+#app-root main section h2 { color: #202723; }
+
+@media (max-width: 639px) {
+  .hero-name { font-size: clamp(3.35rem, 13.4vw, 5rem); }
 }
 
 button,
@@ -377,3 +403,6 @@ select:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Final palette overrides keep later component rules on the same white canvas. */
+.portfolio-footer { background: #fff; border-color: #e7eae6; }
