@@ -6,17 +6,17 @@ export default function Experience() {
   const { experiences } = useFirebase();
 
   return (
-    <section id="experience" className="py-20 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] select-none">
+    <section id="experience" aria-labelledby="experience-heading" className="portfolio-section py-20 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
       
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* Section Header with Zero-Pill Editorial Discipline */}
-        <div className="text-center space-y-3">
+        <div className="section-heading text-center space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
+            className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
           >
             05 · Timeline &amp; Education
           </motion.div>
@@ -26,7 +26,7 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
+            id="experience-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
           >
             Academic &amp; Engineering Track
           </motion.h2>
@@ -36,7 +36,7 @@ export default function Experience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-neutral-600 font-sans text-xs sm:text-sm max-w-md mx-auto leading-relaxed"
+            className="section-description text-neutral-600 font-sans text-xs sm:text-sm max-w-md mx-auto leading-relaxed"
           >
             Master's specialization in computer applications and enterprise backend development.
           </motion.p>

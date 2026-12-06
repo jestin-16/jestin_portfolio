@@ -25,17 +25,17 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] select-none">
+    <section id="about" aria-labelledby="about-heading" className="portfolio-section py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
       
       <div className="max-w-6xl mx-auto space-y-16">
         
         {/* Header with Zero-Pill Editorial Discipline */}
-        <div className="space-y-3 text-center">
+        <div className="section-heading space-y-3 text-center">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
+            className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
           >
             02 · Architecture &amp; Background
           </motion.div>
@@ -45,7 +45,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
+            id="about-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
           >
             Engineering Philosophy
           </motion.h2>
@@ -55,7 +55,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-neutral-600 text-xs sm:text-sm font-mono"
+            className="section-description text-neutral-600 text-xs sm:text-sm font-mono"
           >
             Master of Computer Applications (MCA) Candidate · Amal Jyothi College of Engineering
           </motion.p>
@@ -65,7 +65,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
           {/* Bio text */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="about-copy lg:col-span-7 space-y-6 text-left">
             <div className="space-y-4">
               <h3 className="text-2xl sm:text-3xl font-display font-medium text-[#303b27] leading-snug">
                 Building resilient backend architectures with <span className="font-serif italic font-normal text-[#71854e]">precision &amp; clarity</span>.

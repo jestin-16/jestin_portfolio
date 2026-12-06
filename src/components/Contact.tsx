@@ -75,7 +75,7 @@ export default function Contact() {
   });
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="contact-section border-t border-black/[0.08] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
+    <section id="contact" aria-labelledby="contact-heading" className="contact-section portfolio-section border-t border-black/[0.08] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
       <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-20">
         <motion.div {...reveal()} className="md:pt-1">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">07 &middot; Get in touch</span>

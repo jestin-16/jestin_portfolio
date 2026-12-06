@@ -34,17 +34,17 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" className="py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] select-none">
+    <section id="services" aria-labelledby="services-heading" className="portfolio-section py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
       
       <div className="max-w-6xl mx-auto space-y-16">
         
         {/* Section Heading with Zero-Pill Editorial Discipline */}
-        <div className="text-center space-y-3">
+        <div className="section-heading text-center space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
+            className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
           >
             01 · Capabilities &amp; Services
           </motion.div>
@@ -54,7 +54,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
+            id="services-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight"
           >
             Engineered For Scale &amp; Reliability
           </motion.h2>
@@ -64,7 +64,7 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-neutral-600 font-sans text-xs sm:text-sm max-w-lg mx-auto leading-relaxed"
+            className="section-description text-neutral-600 font-sans text-xs sm:text-sm max-w-lg mx-auto leading-relaxed"
           >
             Production-grade Java services, distributed database architectures, and automated cloud infrastructure delivery.
           </motion.p>
@@ -80,7 +80,7 @@ export default function Services() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: sidx * 0.08 }}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="surface-card p-7 flex flex-col justify-between group relative overflow-hidden"
+              className="surface-card service-card p-7 flex flex-col justify-between group relative overflow-hidden"
             >
               {/* Subtle top corner index */}
               <div className="flex items-center justify-between mb-6">

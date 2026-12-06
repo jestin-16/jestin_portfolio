@@ -213,25 +213,25 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] relative overflow-hidden select-none">
+    <section id="projects" aria-labelledby="projects-heading" className="portfolio-section py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* Chapter Header with Zero-Pill Editorial Discipline */}
-        <div className="mb-16 text-center space-y-3">
+        <div className="section-heading projects-heading mb-16 text-center space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
+            className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
           >
             04 · Featured Work &amp; Case Studies
           </motion.div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight">
+          <h2 id="projects-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight">
             Systems &amp; Architecture
           </h2>
 
-          <p className="text-neutral-600 text-xs sm:text-sm max-w-lg mx-auto font-sans leading-relaxed">
+          <p className="section-description text-neutral-600 text-xs sm:text-sm max-w-lg mx-auto font-sans leading-relaxed">
             Full-stack microservices, automated cloud infrastructure, and distributed database systems engineered for production.
           </p>
         </div>
@@ -244,7 +244,7 @@ export default function Projects() {
             return (
               <div
                 key={proj.id}
-                className={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${
+                className={`project-row grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${
                   isLeft ? "" : "lg:flex-row-reverse"
                 }`}
               >
@@ -254,7 +254,7 @@ export default function Projects() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.6 }}
-                  className={`lg:col-span-5 space-y-5 ${isLeft ? "lg:order-1" : "lg:order-2"}`}
+                  className={`project-copy lg:col-span-5 space-y-5 ${isLeft ? "lg:order-1" : "lg:order-2"}`}
                 >
                   <div className="flex items-center gap-2 font-mono text-xs text-neutral-500">
                     <span className="text-black font-bold uppercase tracking-wider">
@@ -325,7 +325,7 @@ export default function Projects() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
                   transition={{ duration: 0.8, type: "spring", bounce: 0.1 }}
-                  className={`lg:col-span-7 relative ${isLeft ? "lg:order-2" : "lg:order-1"} group/console`}
+                  className={`project-visual lg:col-span-7 relative ${isLeft ? "lg:order-2" : "lg:order-1"} group/console`}
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {activeDemoId === proj.id ? (

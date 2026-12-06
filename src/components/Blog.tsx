@@ -29,27 +29,27 @@ export default function Blog() {
   };
 
   return (
-    <section id="blog" className="py-20 px-6 md:px-12 bg-white text-black border-t border-black/[0.08] select-none">
+    <section id="blog" aria-labelledby="blog-heading" className="portfolio-section py-20 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
       
       <div className="max-w-6xl mx-auto space-y-10">
         
         {/* Section Header with Zero-Pill Editorial Discipline */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3">
+          <div className="section-heading space-y-3">
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
+              className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
             >
               06 · Articles &amp; Insights
             </motion.div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight">
+            <h2 id="blog-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight">
               Technical Writing
             </h2>
 
-            <p className="text-neutral-600 text-xs sm:text-sm max-w-md font-sans leading-relaxed">
+            <p className="section-description text-neutral-600 text-xs sm:text-sm max-w-md font-sans leading-relaxed">
               In-depth breakdowns on microservices, Spring Boot internals, and cloud deployments.
             </p>
           </div>
