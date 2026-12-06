@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Database, Server, Cpu, Layers, ArrowUpRight } from "lucide-react";
+import { Database, Server, Cpu, Layers } from "lucide-react";
 
 export default function Services() {
   const servicesData = [
@@ -34,12 +34,12 @@ export default function Services() {
   ];
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="portfolio-section py-24 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
+    <section id="services" aria-labelledby="services-heading" className="portfolio-section service-section py-16 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
       
-      <div className="max-w-6xl mx-auto space-y-16">
+      <div className="max-w-6xl mx-auto space-y-10">
         
         {/* Section Heading with Zero-Pill Editorial Discipline */}
-        <div className="section-heading text-center space-y-3">
+        <div className="section-heading text-left space-y-3">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -64,16 +64,16 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="section-description text-neutral-600 font-sans text-xs sm:text-sm max-w-lg mx-auto leading-relaxed"
+            className="section-description text-neutral-600 font-sans text-xs sm:text-sm max-w-lg leading-relaxed"
           >
             Production-grade Java services, distributed database architectures, and automated cloud infrastructure delivery.
           </motion.p>
         </div>
 
         {/* Minimal Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="service-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {servicesData.map((serv, sidx) => (
-            <motion.div
+            <motion.article
               key={sidx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -83,13 +83,11 @@ export default function Services() {
               className="surface-card service-card p-7 flex flex-col justify-between group relative overflow-hidden"
             >
               {/* Subtle top corner index */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-10 h-10 rounded-xl bg-[#f2f5ea] border border-[#e8eddd] flex items-center justify-center text-black group-hover:bg-[#b9e878] group-hover:border-[#b9e878] transition-colors duration-300">
+              <div className="service-card-top flex items-center justify-between mb-6">
+                <div className="service-icon w-10 h-10 rounded-xl bg-[#f2f5ea] border border-[#e8eddd] flex items-center justify-center text-black transition-colors duration-300">
                   {serv.icon}
                 </div>
-                <span className="text-xs font-mono font-bold text-neutral-400 group-hover:text-black transition-colors">
-                  {serv.num}
-                </span>
+                <span className="service-number">{serv.num}</span>
               </div>
 
               <div className="space-y-2 mb-6">
@@ -102,15 +100,10 @@ export default function Services() {
               </div>
 
               {/* Clean unboxed metadata with separators */}
-              <div className="pt-4 border-t border-black/[0.08] flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-mono text-neutral-500">
-                {serv.tags.map((tag, tidx) => (
-                  <span key={tidx} className="flex items-center gap-1.5">
-                    <span className="text-neutral-700">{tag}</span>
-                    {tidx < serv.tags.length - 1 && <span className="text-neutral-300">·</span>}
-                  </span>
-                ))}
+              <div className="service-tags pt-4 border-t border-black/[0.08] flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-mono text-neutral-500" role="group" aria-label={`${serv.title} technologies`}>
+                {serv.tags.map((tag) => <span key={tag}>{tag}</span>)}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 

@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
 
 interface HeroProps {
@@ -11,92 +11,63 @@ export default function Hero({ onScrollToProjects, onScrollToContact }: HeroProp
   const { bio } = useFirebase();
   const reduceMotion = useReducedMotion();
   const reveal = (delay = 0) => ({
-    initial: { opacity: 0, y: reduceMotion ? 0 : 16 },
+    initial: { opacity: 0, y: reduceMotion ? 0 : 14 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
+    transition: { duration: reduceMotion ? 0 : 0.55, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] as const },
   });
 
   return (
-    <section id="home" aria-labelledby="hero-heading" className="hero-section hero-profile-section">
-      <div className="hero-shell">
-        <div className="hero-main hero-profile-layout">
-          <motion.div {...reveal(0.12)} className="hero-art">
-            <div className="hero-art-backdrop" aria-hidden="true" />
-            <svg viewBox="0 0 500 470" role="img" aria-labelledby="hero-portrait-title" className="hero-portrait">
-              <title id="hero-portrait-title">A friendly illustration of a male software engineer</title>
-              <defs>
-                <linearGradient id="shirt-tone" x1="0" x2="1" y1="0" y2="1">
-                  <stop offset="0" stopColor="#f7f8f4" />
-                  <stop offset="1" stopColor="#dfe7dc" />
-                </linearGradient>
-                <linearGradient id="skin-tone" x1="0" x2="0.9" y1="0" y2="1">
-                  <stop offset="0" stopColor="#e3b695" />
-                  <stop offset="1" stopColor="#c98f70" />
-                </linearGradient>
-              </defs>
+    <section id="home" aria-labelledby="hero-heading" className="hero-section hero-reference">
+      <div className="hero-reference-shell">
+        <div className="hero-reference-grid">
+          <motion.div {...reveal(0.12)} className="hero-portrait-art">
+            <div className="hero-portrait-disc" aria-hidden="true" />
+            <svg viewBox="0 0 460 440" role="img" aria-labelledby="hero-portrait-title" className="hero-portrait-svg">
+              <title id="hero-portrait-title">Black and white illustration of a male software engineer waving</title>
+              <g stroke="#191b19" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M51 438c7-57 23-91 57-112 25-15 61-22 99-22 43 0 80 8 106 24 32 20 46 55 52 110H51Z" fill="#f1f1ef" strokeWidth="3" />
+                <path d="m139 327 68 73 68-73c-20-12-43-18-68-18-24 0-48 6-68 18Z" fill="#fff" strokeWidth="2.5" />
+                <path d="m178 351 29 49 28-49-13-26h-31l-13 26Z" fill="#191b19" strokeWidth="2" />
+                <path d="M178 283v43l29 29 29-29v-43h-58Z" fill="#fff" strokeWidth="2.5" />
 
-              <circle cx="251" cy="220" r="174" fill="#eff3eb" />
-              <circle cx="251" cy="220" r="145" fill="none" stroke="#dfe7dc" strokeDasharray="2 8" />
-              <path d="M80 398c24-12 40-14 56-10m230-270c18 8 30 20 39 37" fill="none" stroke="#b7c5ae" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M110 470c8-73 28-109 73-130 22-10 47-15 68-15 24 0 51 6 73 17 44 22 62 60 69 128H110Z" fill="url(#shirt-tone)" stroke="#29372e" strokeWidth="3" strokeLinejoin="round" />
-              <path d="M184 334l-15 39 58 51 24-35 24 35 58-51-17-41c-21-11-44-17-65-17-24 0-47 6-67 19Z" fill="#fff" stroke="#29372e" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M226 389l25 35 24-35-13-24h-23l-13 24Z" fill="#71856f" />
-              <path d="M220 330v-31h62v33c-7 18-18 27-31 27s-24-10-31-29Z" fill="url(#skin-tone)" stroke="#29372e" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M167 160c0-53 35-87 84-87 52 0 84 36 84 91v61c0 52-36 91-84 91-47 0-84-39-84-91v-65Z" fill="url(#skin-tone)" stroke="#29372e" strokeWidth="3" />
-              <path d="M163 172c-8-53 5-102 42-126 19-13 42-19 68-15 31 4 55 21 69 49 11 21 13 47 7 75-9-5-17-12-23-23-8-13-11-26-12-40-23 24-59 38-108 39-12 0-24-1-36-4 1 17-1 32-7 45Z" fill="#27322c" stroke="#27322c" strokeWidth="3" strokeLinejoin="round" />
-              <path d="M161 173c-18-5-25 9-22 26 2 15 12 26 27 25m186-51c18-4 26 9 23 26-2 15-12 25-27 25" fill="url(#skin-tone)" stroke="#29372e" strokeWidth="2.5" />
-              <path d="M190 183c9-7 19-8 29-3m55 0c10-5 20-4 29 3" fill="none" stroke="#29372e" strokeWidth="4" strokeLinecap="round" />
-              <path d="M198 201v9m75-9v9" stroke="#29372e" strokeWidth="4.5" strokeLinecap="round" />
-              <path d="M235 205c-1 15-8 26-5 32 3 4 9 5 15 3" fill="none" stroke="#a46f55" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M214 252c12 12 25 17 39 17 15 0 28-6 39-18-4 23-18 35-39 35-20 0-34-12-39-34Z" fill="#fff" stroke="#29372e" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M225 274c8 4 17 6 27 6 10 0 19-2 27-6" fill="none" stroke="#a46f55" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M185 154c12-10 24-13 36-10m57 0c12-3 24 0 36 10" fill="none" stroke="#27322c" strokeWidth="7" strokeLinecap="round" />
-              <path d="M144 383c-17 18-25 45-29 87m241-87c17 18 25 45 29 87" fill="none" stroke="#b9c7b3" strokeWidth="2" strokeLinecap="round" />
+                <path d="M135 154c0-57 30-91 74-91 48 0 77 34 77 91v63c0 53-31 89-77 89-45 0-74-36-74-89v-63Z" fill="#fff" strokeWidth="3" />
+                <path d="M130 163c-9-55 1-96 33-119 19-13 42-18 68-14 36 5 58 30 64 66 4 21 1 43-5 62-11-8-18-21-22-40-19 19-53 31-96 32-14 0-27-2-39-6 2 14 1 27-3 39Z" fill="#191b19" strokeWidth="3" />
+                <path d="M137 167c-15-7-24 2-23 19 1 14 9 24 23 25m145-44c15-7 24 2 23 19-1 14-9 24-23 25" fill="#fff" strokeWidth="2.5" />
+                <path d="M154 177c9-7 20-8 30-3m53 0c10-5 21-4 30 3" fill="none" strokeWidth="3.5" />
+                <path d="M165 194v10m65-10v10" fill="none" strokeWidth="4" />
+                <path d="M197 198c0 15-7 24-5 31 2 4 7 5 12 4" fill="none" stroke="#555955" strokeWidth="2" />
+                <path d="M179 247c9 9 19 13 30 13 12 0 22-5 32-14" fill="none" strokeWidth="3" />
 
-              <g transform="translate(363 300) rotate(9)">
-                <path d="M-7 60c2-19 0-37-3-52-1-7 8-10 12-3l9 17-1-49c0-8 11-8 12 0l3 43 5-35c1-8 12-6 12 2v38l7-24c2-7 12-4 10 4l-7 38c-4 22-14 39-32 48l-18-5-7-22Z" fill="url(#skin-tone)" stroke="#29372e" strokeWidth="2.4" strokeLinejoin="round" />
-                <path d="M10 20l2 13m18-8v14m17-4-3 14" fill="none" stroke="#ad795e" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M290 314c16-20 25-42 35-68l15-37c3-8 14-5 12 4l-7 29 25-55c4-8 15-3 11 5l-20 49 30-41c5-7 15 0 10 7l-27 42 28-24c7-6 14 3 8 9l-43 48c-17 19-36 34-60 46Z" fill="#fff" strokeWidth="2.7" />
+                <path d="M282 324c14 16 27 36 37 61l11 31-52 21-34-72" fill="#f1f1ef" strokeWidth="3" />
+                <path d="M293 354c10 12 18 26 25 42" fill="none" stroke="#8d918d" strokeWidth="1.5" />
               </g>
-
-              <g fill="#829476">
-                <circle cx="105" cy="184" r="3" /><circle cx="397" cy="161" r="3" /><circle cx="393" cy="362" r="2" />
-              </g>
-              <path d="M112 161l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Zm284 44 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z" fill="#91a184" />
+              <path d="M81 329c12-8 24-12 37-12m202-82 11-10" fill="none" stroke="#a4a8a4" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
-            <div className="hero-art-note"><span>01</span><i /> BUILDER OF BACKEND SYSTEMS</div>
-            <div className="hero-art-stamp" aria-hidden="true">JS<span>·</span></div>
+            <div className="hero-portrait-caption"><span>01</span><i /> JAVA · SPRING · CLOUD</div>
           </motion.div>
 
-          <div className="hero-copy hero-greeting">
-            <motion.div {...reveal(0)} className="hero-availability">
-              <span className="availability-dot" aria-hidden="true" />
-              <span>Open to backend &amp; cloud opportunities</span>
-            </motion.div>
-            <motion.p {...reveal(0.08)} className="hero-eyebrow">BACKEND ENGINEER <span /> CLOUD &amp; PLATFORM SYSTEMS</motion.p>
-            <motion.p {...reveal(0.14)} className="hero-salutation">Hey there, I&apos;m</motion.p>
-            <motion.h1 {...reveal(0.2)} id="hero-heading" className="hero-name">Jestin<span className="hero-name-period">.</span></motion.h1>
-            <motion.h2 {...reveal(0.28)} className="hero-statement font-display">
-              I build reliable software<br /><span>for the real world.</span>
-            </motion.h2>
-            <motion.p {...reveal(0.36)} className="hero-description">
-              I work across Java, Spring Boot, and cloud infrastructure to turn complex ideas into clear, dependable software.
+          <div className="hero-reference-copy">
+            <motion.p {...reveal(0.04)} className="hero-reference-kicker">BACKEND ENGINEER <span /> CLOUD SYSTEMS</motion.p>
+            <motion.p {...reveal(0.1)} className="hero-reference-intro">Hello, I&apos;m Jestin.</motion.p>
+            <motion.h1 {...reveal(0.16)} id="hero-heading" className="hero-reference-title">Say hello<span>!</span></motion.h1>
+            <motion.p {...reveal(0.24)} className="hero-reference-description">
+              I design and build dependable backend systems with Java, Spring Boot, and cloud technology.
             </motion.p>
-            <motion.div {...reveal(0.44)} className="hero-actions">
-              <button type="button" onClick={onScrollToProjects} className="hero-primary group">
-                Explore my work <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <motion.div {...reveal(0.3)} className="hero-reference-actions">
+              <button type="button" onClick={onScrollToContact} className="hero-reference-primary group">
+                Say hey! <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
-              <button type="button" onClick={onScrollToContact} className="hero-secondary group">
-                Say hello <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </button>
+              <button type="button" onClick={onScrollToProjects} className="hero-reference-work">Explore my work</button>
             </motion.div>
-            <motion.div {...reveal(0.52)} className="hero-credentials">
-              <span className="hero-credentials-location"><MapPin size={13} aria-hidden="true" />{bio.location || "Kerala, India"}</span>
-              <span className="hero-credentials-divider" />
-              <span>Java</span><span>Spring Boot</span><span>Cloud</span>
+            <motion.div {...reveal(0.36)} className="hero-reference-meta">
+              <span><MapPin size={12} aria-hidden="true" />{bio.location || "Kerala, India"}</span>
+              <i />
+              <span>Java · Spring Boot · Cloud</span>
             </motion.div>
           </div>
         </div>
-        <button type="button" onClick={onScrollToProjects} className="hero-scroll-link"><span>SCROLL TO SELECTED WORK</span><ArrowDown size={13} aria-hidden="true" /></button>
+        <div className="hero-reference-bottom"><span>JESTIN · BACKEND &amp; CLOUD ENGINEERING</span><span>SCROLL TO EXPLORE ↓</span></div>
       </div>
     </section>
   );

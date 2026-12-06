@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useFirebase } from "../context/FirebaseContext";
 import { BlogPost } from "../types";
@@ -10,8 +10,43 @@ export default function Blog() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [hasCopied, setHasCopied] = useState(false);
+  const articleDialogRef = useRef<HTMLDivElement>(null);
 
-  const filterCategories = ["all", "microservices", "springboot", "kubernetes"];
+  useEffect(() => {
+    if (!selectedPost) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = articleDialogRef.current;
+    const getFocusable = () => dialog?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])") ?? [];
+    getFocusable()[0]?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedPost(null);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previouslyFocused?.focus();
+    };
+  }, [selectedPost]);
+
+  const filterCategories = ["all", "microservices", "springboot", "docker", "kubernetes", "ai"];
 
   const filteredPosts = blogPosts.filter((post) => {
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -55,16 +90,17 @@ export default function Blog() {
           </div>
 
           {/* Search bar */}
-          <div className="flex items-center gap-2 bg-neutral-50 border border-black/10 rounded-full px-4 py-2.5 w-full md:max-w-xs focus-within:border-black transition-all">
+          <label className="blog-search flex items-center gap-2 bg-neutral-50 border border-black/10 rounded-full px-4 py-2.5 w-full md:max-w-xs focus-within:border-black transition-all">
             <Search className="w-3.5 h-3.5 text-black shrink-0" />
             <input
+              aria-label="Search articles"
               type="text"
               placeholder="Search posts..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="bg-transparent border-none text-xs text-black focus:outline-none w-full placeholder-neutral-400 font-sans"
             />
-          </div>
+          </label>
         </div>
 
         {/* Category toggles */}
@@ -73,6 +109,7 @@ export default function Blog() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
+              aria-pressed={activeCategory === cat}
               className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${
                 activeCategory === cat
                   ? "bg-black text-white font-bold shadow-xs"
@@ -87,7 +124,7 @@ export default function Blog() {
         {/* Blog grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredPosts.map((post, idx) => (
-            <motion.div
+            <motion.article
               key={post.id}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -95,6 +132,15 @@ export default function Blog() {
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               className="surface-card p-5 flex flex-col justify-between group cursor-pointer"
               onClick={() => setSelectedPost(post)}
+              role="button"
+              tabIndex={0}
+              aria-label={`Read article: ${post.title}`}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setSelectedPost(post);
+                }
+              }}
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500">
@@ -120,24 +166,36 @@ export default function Blog() {
                 <span>Read Article</span>
                 <ChevronRight className="w-4 h-4" />
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
+
+        {filteredPosts.length === 0 && (
+          <div className="blog-empty" role="status">
+            <p>No articles match that search.</p>
+            <button type="button" onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}>Clear filters</button>
+          </div>
+        )}
 
       </div>
 
       {/* Article Detail Modal */}
       <AnimatePresence>
         {selectedPost && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs" onClick={(event) => { if (event.target === event.currentTarget) setSelectedPost(null); }}>
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="article-dialog-title"
+              ref={articleDialogRef}
               className="bg-white border border-black/15 rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto relative text-black shadow-2xl"
             >
               <button
                 onClick={() => setSelectedPost(null)}
+                aria-label="Close article"
                 className="absolute top-4 right-4 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-black cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -149,7 +207,7 @@ export default function Blog() {
                   <span>&bull;</span>
                   <span>{selectedPost.readTime}</span>
                 </div>
-                <h2 className="text-2xl font-display font-black text-black">
+                <h2 id="article-dialog-title" className="text-2xl font-display font-black text-black">
                   {selectedPost.title}
                 </h2>
               </div>

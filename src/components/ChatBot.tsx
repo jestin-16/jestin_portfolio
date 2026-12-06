@@ -9,7 +9,7 @@ export default function ChatBot() {
     {
       id: "msg_init",
       role: "model",
-      content: "Hello! I am Jestin Shaji's AI assistant, his digital companion engineered using Google's modern Gemini models. Ask me anything about Jestin's Spring Boot microservices structures, DevOps automatic pipelines, college lab automation solutions, or how we can collaborate!",
+      content: "Hello! I am Jestin's AI assistant. Ask me about his backend and cloud projects, technical experience, or how we can collaborate.",
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -93,7 +93,7 @@ export default function ChatBot() {
       {
         id: "msg_init",
         role: "model",
-        content: "Hello! I am Jestin Shaji's AI assistant, his digital companion engineered using Google's modern Gemini models. Ask me anything about Jestin's Spring Boot microservices structures, DevOps automatic pipelines, college lab automation solutions, or how we can collaborate!",
+        content: "Hello! I am Jestin's AI assistant. Ask me about his backend and cloud projects, technical experience, or how we can collaborate.",
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ]);

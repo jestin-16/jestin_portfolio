@@ -15,11 +15,11 @@ import AdminDashboard from "./components/AdminDashboard";
 import Footer from "./components/Footer";
 
 const navigation = [
-  { id: "services", label: "What I do" },
   { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "projects", label: "Work" },
   { id: "tech", label: "Toolkit" },
-  { id: "projects", label: "Selected work" },
-  { id: "experience", label: "Experience" },
+  { id: "experience", label: "Journey" },
   { id: "blog", label: "Writing" },
 ];
 
@@ -69,6 +69,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
     const footer = document.getElementById("footer");
     if (!footer) return;
     const observer = new IntersectionObserver(
@@ -97,15 +106,15 @@ export default function App() {
           id="navbar"
           className={`fixed inset-x-0 top-0 z-50 px-4 pt-3 transition-all duration-300 sm:px-6 ${scrolled ? "pt-2" : "pt-3"}`}
         >
-          <div className={`mx-auto max-w-6xl rounded-2xl border px-4 transition-all duration-300 sm:px-6 ${scrolled ? "border-black/[0.08] bg-white/95 py-3 shadow-[0_10px_40px_rgba(24,24,22,0.06)] backdrop-blur-xl" : "border-transparent bg-transparent py-3"}`}>
+          <div className={`nav-shell mx-auto max-w-6xl rounded-2xl border px-4 transition-all duration-300 sm:px-6 ${scrolled ? "is-scrolled" : ""}`}>
             <div className="flex items-center justify-between gap-5">
               <button
                 onClick={() => navigateTo("home")}
-                className="group flex shrink-0 items-center gap-2.5 text-left"
-                aria-label="Jestin Shaji, back to top"
+                className="navbar-brand group flex shrink-0 items-center gap-2.5 text-left"
+                aria-label="Jestin, back to top"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-950 text-[10px] font-semibold tracking-tight text-white transition-transform duration-300 group-hover:rotate-[-8deg]">JS</span>
-                <span className="font-display text-sm font-semibold tracking-tight">Jestin Shaji</span>
+                <span className="navbar-mark">J<span>.</span></span>
+                <span className="navbar-name">Jestin<span>BACKEND ENGINEER</span></span>
               </button>
 
               <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -139,6 +148,7 @@ export default function App() {
                   onClick={() => setIsMenuOpen((open) => !open)}
                   className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/70 text-neutral-800 transition-colors hover:border-black/30 lg:hidden"
                   aria-expanded={isMenuOpen}
+                  aria-controls="mobile-navigation"
                   aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
                 >
                   <AnimatePresence mode="wait" initial={false}>
@@ -160,6 +170,7 @@ export default function App() {
               {isMenuOpen && (
                 <motion.nav
                   aria-label="Mobile navigation"
+                  id="mobile-navigation"
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -174,6 +185,7 @@ export default function App() {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.025, duration: 0.2 }}
                         onClick={() => navigateTo(item.id)}
+                        aria-current={activeSection === item.id ? "location" : undefined}
                         className="flex items-center justify-between rounded-lg px-2 py-2.5 text-left text-sm text-neutral-600 transition-colors hover:bg-white hover:text-neutral-950"
                       >
                         {item.label}
@@ -214,7 +226,7 @@ export default function App() {
               aria-label="Back to top"
               className="fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/95 text-neutral-900 shadow-[0_8px_30px_rgba(24,24,22,0.12)] backdrop-blur-lg transition-colors hover:bg-[#e5edda] sm:bottom-28 sm:right-8"
             >
-            <ArrowUp size={16} />
+              <ArrowUp size={16} aria-hidden="true" />
             </motion.button>
           )}
         </AnimatePresence>
