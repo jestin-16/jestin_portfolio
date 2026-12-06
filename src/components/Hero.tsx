@@ -49,14 +49,13 @@ export default function Hero({ onScrollToProjects, onScrollToContact }: HeroProp
 
           <div className="hero-reference-copy">
             <motion.p {...reveal(0.04)} className="hero-reference-kicker">BACKEND ENGINEER <span /> CLOUD SYSTEMS</motion.p>
-            <motion.p {...reveal(0.1)} className="hero-reference-intro">Hello, I&apos;m Jestin.</motion.p>
-            <motion.h1 {...reveal(0.16)} id="hero-heading" className="hero-reference-title">Say hello<span>!</span></motion.h1>
+            <motion.h1 {...reveal(0.12)} id="hero-heading" className="hero-reference-title">Jestin<span>.</span></motion.h1>
             <motion.p {...reveal(0.24)} className="hero-reference-description">
               I design and build dependable backend systems with Java, Spring Boot, and cloud technology.
             </motion.p>
             <motion.div {...reveal(0.3)} className="hero-reference-actions">
               <button type="button" onClick={onScrollToContact} className="hero-reference-primary group">
-                Say hey! <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                Say hello! <ArrowUpRight size={14} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
               <button type="button" onClick={onScrollToProjects} className="hero-reference-work">Explore my work</button>
             </motion.div>

@@ -944,26 +944,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 #app-root main > #home { box-sizing: border-box; min-height: 100svh; padding: 68px 0 24px; }
 .hero-reference { position: relative; isolation: isolate; display: flex; overflow: hidden; padding: 0 40px 20px; background: #fff; }
 .hero-reference::before { position: absolute; z-index: -1; top: 8%; left: -180px; width: min(52vw, 660px); height: 80%; border-radius: 50%; background: radial-gradient(ellipse, #f1f2ef 0, #f8f8f6 53%, transparent 74%); content: ""; }
-.hero-reference-shell { display: flex; width: 100%; max-width: 1120px; min-height: calc(100svh - 112px); flex-direction: column; justify-content: flex-start; margin: 0 auto; padding-top: clamp(92px, 14vh, 142px); }
-.hero-reference-grid { display: grid; grid-template-columns: minmax(360px, .96fr) minmax(0, 1.04fr); align-items: center; gap: clamp(44px, 7vw, 96px); min-height: 0; padding: 30px 0 50px; }
-.hero-portrait-art { position: relative; display: flex; min-width: 0; height: clamp(360px, 44vh, 490px); align-items: end; justify-content: center; }
-.hero-portrait-disc { position: absolute; bottom: 8px; left: 50%; width: min(92%, 440px); height: 92%; border: 1px solid #e5e7e3; border-radius: 49% 51% 46% 54% / 47% 44% 56% 53%; background: linear-gradient(145deg, #f0f1ef, #f8f8f6 70%); transform: translateX(-50%) rotate(-3deg); }
-.hero-portrait-svg { position: relative; z-index: 1; display: block; width: min(100%, 470px); height: auto; max-height: 100%; overflow: visible; filter: grayscale(1); }
+.hero-reference-shell { display: flex; width: 100%; max-width: 1480px; min-height: calc(100svh - 112px); flex-direction: column; justify-content: flex-start; margin: 0 auto; padding-top: clamp(64px, 8vh, 96px); }
+.hero-reference-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(52px, 7vw, 120px); min-height: 0; padding: 20px 0 34px; }
+.hero-portrait-art { position: relative; display: flex; min-width: 0; height: clamp(420px, 54vh, 570px); align-items: end; justify-content: center; }
+.hero-portrait-disc { position: absolute; bottom: 8px; left: 50%; width: min(92%, 530px); height: 92%; border: 1px solid #e5e7e3; border-radius: 49% 51% 46% 54% / 47% 44% 56% 53%; background: linear-gradient(145deg, #f0f1ef, #f8f8f6 70%); transform: translateX(-50%) rotate(-3deg); }
+.hero-portrait-svg { position: relative; z-index: 1; display: block; width: min(100%, 560px); height: auto; max-height: 100%; overflow: visible; filter: grayscale(1); }
 .hero-portrait-caption { position: absolute; z-index: 2; bottom: 18px; left: 3px; display: inline-flex; align-items: center; gap: 8px; color: #767b77; font-family: var(--font-mono); font-size: 7px; letter-spacing: .13em; }
 .hero-portrait-caption span { color: #292d2a; font-size: 9px; }
 .hero-portrait-caption i { width: 18px; height: 1px; background: #9da19d; }
 .hero-reference-copy { max-width: 500px; padding: 8px 0; }
 .hero-reference-kicker { display: flex; align-items: center; gap: 9px; margin-bottom: 20px; color: #747a75; font-family: var(--font-mono); font-size: 8px; letter-spacing: .14em; }
 .hero-reference-kicker span { width: 18px; height: 1px; background: #858a85; }
-.hero-reference-intro { margin-bottom: 4px; color: #656b66; font-family: var(--font-display); font-size: 14px; letter-spacing: -.03em; }
-.hero-reference-title { color: #222623; font-family: var(--font-display); font-size: clamp(3.5rem, 6.2vw, 5.2rem); font-weight: 500; letter-spacing: -.075em; line-height: .98; }
+.hero-reference-intro { margin-bottom: 7px; color: #656b66; font-family: var(--font-display); font-size: 18px; letter-spacing: -.03em; }
+.hero-reference-title { color: #222623; font-family: var(--font-display); font-size: clamp(6rem, 10vw, 10rem); font-weight: 500; letter-spacing: -.085em; line-height: .9; }
 .hero-reference-title span { color: #7a807b; }
-.hero-reference-description { max-width: 380px; margin-top: 15px; color: #535b54; font-size: 13px; line-height: 1.75; }
+.hero-reference-description { max-width: 510px; margin-top: 21px; color: #535b54; font-size: 16px; line-height: 1.75; }
 .hero-reference-invitation { max-width: 390px; margin-top: 9px; color: #858b85; font-size: 11px; line-height: 1.75; }
 .hero-reference-actions { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
-.hero-reference-primary { display: inline-flex; min-height: 38px; align-items: center; gap: 13px; border: 1px solid #272c28; border-radius: 999px; padding: 8px 13px; background: #fff; color: #292e2a; font-size: 10px; transition: background 170ms ease, color 170ms ease; }
+.hero-reference-primary { display: inline-flex; min-height: 44px; align-items: center; gap: 13px; border: 1px solid #272c28; border-radius: 999px; padding: 10px 17px; background: #fff; color: #292e2a; font-size: 12px; transition: background 170ms ease, color 170ms ease; }
 .hero-reference-primary:hover { background: #242925; color: #fff; }
-.hero-reference-work { display: inline-flex; min-height: 38px; align-items: center; color: #737a74; font-size: 10px; text-decoration: underline; text-decoration-color: #c5c9c5; text-underline-offset: 4px; transition: color 170ms ease; }
+.hero-reference-work { display: inline-flex; min-height: 44px; align-items: center; color: #737a74; font-size: 12px; text-decoration: underline; text-decoration-color: #c5c9c5; text-underline-offset: 4px; transition: color 170ms ease; }
 .hero-reference-work:hover { color: #202521; }
 .hero-reference-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; color: #858b85; font-size: 9px; }
 .hero-reference-meta span:first-child { display: inline-flex; align-items: center; gap: 5px; color: #5c645d; }
@@ -971,6 +971,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .hero-reference-bottom { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #e8eae8; padding-top: 11px; color: #9a9f9a; font-family: var(--font-mono); font-size: 7px; letter-spacing: .12em; }
 /* Let the next section follow the hero without a large blank band. */
 #app-root main > #services { padding-top: 58px; }
+/* Plain, typographic navigation aligned with the landing content. */
+#navbar { padding: 0; }
+#navbar > .nav-shell,
+#navbar > .nav-shell.is-scrolled { width: 100%; max-width: none; min-height: 68px; border: 0; border-radius: 0; background: rgb(255 255 255 / 94%); box-shadow: none; backdrop-filter: blur(12px); }
+#navbar > .nav-shell > div:first-child { width: min(100% - 48px, 1480px); min-height: 68px; }
+#navbar .navbar-mark { display: none; }
+#navbar .navbar-brand { gap: 0; }
+#navbar .navbar-name { color: #202521; font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -.04em; }
+#navbar .navbar-name > span { display: none; }
+#navbar nav[aria-label="Main navigation"] { gap: clamp(18px, 2.4vw, 38px); }
+#navbar nav[aria-label="Main navigation"] button { color: #646b65; font-size: 12px; }
+#navbar nav[aria-label="Main navigation"] button:hover,
+#navbar nav[aria-label="Main navigation"] button[aria-current="location"] { color: #202521; }
+#navbar nav[aria-label="Main navigation"] button[aria-current="location"] span { height: 1px; border-radius: 0; background: #202521; }
+#navbar .nav-shell > div:first-child > div > button:not(.navbar-brand) { border: 0; border-radius: 0; padding: 8px 0; background: transparent; color: #202521; font-size: 12px; }
+#navbar .nav-shell > div:first-child > div > button:not(.navbar-brand):hover { background: transparent; color: #737a74; }
+#navbar .nav-shell > div:first-child > div > button[aria-label="Open navigation"],
+#navbar .nav-shell > div:first-child > div > button[aria-label="Close navigation"] { width: auto; height: 40px; border: 0; border-radius: 0; background: transparent; }
 @media (max-width: 850px) {
   .hero-reference { padding-inline: 28px; }
   .hero-reference-grid { grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); gap: 35px; min-height: 350px; }
