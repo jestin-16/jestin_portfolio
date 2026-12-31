@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { MessageSquare, X, Send, Bot, User, RefreshCw, AlertCircle, Terminal, HelpCircle, ShieldCheck } from "lucide-react";
+import { X, Send, Bot, User, RefreshCw, AlertCircle, HelpCircle } from "lucide-react";
 import { ChatMessage } from "../types";
 
 export default function ChatBot() {
@@ -101,13 +101,14 @@ export default function ChatBot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans select-none">
+    <div className="chat">
       {/* Floating Launcher Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Close chat" : "Open chat"} aria-expanded={isOpen}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="w-14 h-14 rounded-full bg-black hover:bg-neutral-800 shadow-xl flex items-center justify-center text-white cursor-pointer relative group border border-black"
+        className="w-14 h-14 rounded-full bg-accent hover:bg-violet-800 shadow-xl flex items-center justify-center text-white cursor-pointer relative group border border-line"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -127,8 +128,7 @@ export default function ChatBot() {
               exit={{ scale: 0.5, opacity: 0 }}
               className="relative"
             >
-              <MessageSquare className="w-6 h-6" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#b9e878] animate-ping opacity-70" />
+              <svg width="26" height="26" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M3 1h12v1h2v2h1v8h-2v2H8v1H6v2H3v-3H1v-2H0V4h1V2h2zm0 2v1H2v8h3v2h1v-1h1v-1h8v-2h1V4h-1V3zM4 7h2v2H4zm4 0h2v2H8zm4 0h2v2h-2z"/></svg>
             </motion.div>
           )}
         </AnimatePresence>
@@ -142,20 +142,20 @@ export default function ChatBot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 50 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="absolute bottom-16 right-0 w-[92vw] sm:w-[400px] h-[550px] rounded-2xl border border-black/15 bg-white shadow-2xl overflow-hidden flex flex-col text-black"
+            className="absolute bottom-16 right-0 w-[92vw] sm:w-[400px] h-[550px] rounded-2xl border border-line bg-panel shadow-2xl overflow-hidden flex flex-col text-ink"
           >
             {/* Widget top header */}
-            <div className="bg-neutral-50 border-b border-black/[0.08] px-4 py-4 flex items-center justify-between">
+            <div className="bg-page border-b border-line px-4 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-accent text-page flex items-center justify-center">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-black leading-tight flex items-center gap-1">
-                    <span>Jestin AI Digital Assistant</span>
+                  <h4 className="text-xs font-bold text-ink leading-tight flex items-center gap-1">
+                    <span>Jestin’s AI assistant</span>
                   </h4>
-                  <span className="text-[9px] font-mono text-neutral-500 uppercase tracking-wider block">
-                    Powered by gemini-3.5-flash
+                  <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">
+                    Powered by Gemini
                   </span>
                 </div>
               </div>
@@ -164,14 +164,14 @@ export default function ChatBot() {
               <button
                 onClick={clearChatHistory}
                 title="Clear logs"
-                className="text-neutral-400 hover:text-black transition-colors cursor-pointer"
+                className="text-quiet hover:text-ink transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Chat Body messages list */}
-            <div className="flex-1 p-4 overflow-y-auto space-y-4 scroll-smooth bg-neutral-50/50">
+            <div className="flex-1 p-4 overflow-y-auto space-y-4 scroll-smooth bg-page">
               {messages.map((msg) => {
                 const isModel = msg.role === "model";
 
@@ -183,8 +183,8 @@ export default function ChatBot() {
                     <div
                       className={`w-7 h-7 rounded-full flex items-center justify-center border text-xs shrink-0 ${
                         isModel
-                          ? "bg-neutral-100 border-black/10 text-black"
-                          : "bg-black text-white border-black"
+                          ? "bg-raised border-line text-ink"
+                          : "bg-accent text-page border-line"
                       }`}
                     >
                       {isModel ? <Bot className="w-3.5 h-3.5" /> : <User className="w-3.5 h-3.5" />}
@@ -192,15 +192,15 @@ export default function ChatBot() {
 
                     <div className="space-y-1 max-w-[78%]">
                       <div
-                        className={`p-3 rounded-xl text-xs leading-relaxed font-sans ${
+                        className={`p-3 rounded-xl text-sm leading-relaxed font-sans ${
                           isModel
-                            ? "bg-white border border-black/10 text-neutral-800 shadow-xs"
-                            : "bg-black text-white"
+                            ? "bg-panel border border-line text-muted shadow-xs"
+                            : "bg-accent text-page"
                         }`}
                       >
                         {msg.content}
                       </div>
-                      <span className="text-[9px] text-neutral-400 block px-1 text-right">
+                      <span className="text-[11px] text-quiet block px-1 text-right">
                         {msg.timestamp}
                       </span>
                     </div>
@@ -211,10 +211,10 @@ export default function ChatBot() {
               {/* Typing indicators status */}
               {isTyping && (
                 <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-full bg-neutral-100 border border-black/10 flex items-center justify-center text-xs shrink-0">
-                    <Bot className="w-3.5 h-3.5 text-black" />
+                  <div className="w-7 h-7 rounded-full bg-raised border border-line flex items-center justify-center text-xs shrink-0">
+                    <Bot className="w-3.5 h-3.5 text-ink" />
                   </div>
-                  <div className="bg-white border border-black/10 p-3 rounded-xl flex items-center gap-1.5 py-4 shadow-xs">
+                  <div className="bg-panel border border-line p-3 rounded-xl flex items-center gap-1.5 py-4 shadow-xs">
                     <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-bounce" />
                     <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-bounce delay-100" />
                     <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 animate-bounce delay-200" />
@@ -227,8 +227,8 @@ export default function ChatBot() {
                 <div className="bg-red-50 border border-red-200 p-3.5 rounded-xl flex items-start gap-2.5 text-xs text-red-700">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
                   <div className="space-y-1 leading-snug">
-                    <span className="font-mono text-[9px] uppercase tracking-wider block font-bold text-red-700">
-                      AI Gateway Override
+                    <span className="font-mono text-[11px] uppercase tracking-wider block font-bold text-red-700">
+                      Chat unavailable
                     </span>
                     <p>{errorDetails}</p>
                   </div>
@@ -240,16 +240,16 @@ export default function ChatBot() {
 
             {/* Starter prompts list */}
             {messages.length === 1 && !isTyping && (
-              <div className="px-4 py-2 border-t border-black/[0.06] bg-neutral-50">
-                <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-widest block mb-1.5 font-bold flex items-center gap-1 select-none">
-                  <HelpCircle className="w-3 h-3 text-black" /> Suggested Queries
+              <div className="px-4 py-2 border-t border-line bg-page">
+                <span className="text-xs font-mono text-muted uppercase tracking-widest block mb-1.5 font-bold flex items-center gap-1 select-none">
+                  <HelpCircle className="w-3 h-3 text-ink" /> Try asking
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {starterPrompts.map((pr) => (
                     <button
                       key={pr}
                       onClick={() => handleSendMessage(pr)}
-                      className="text-[10px] bg-white border border-black/10 hover:border-black py-1 px-2.5 rounded-full text-neutral-700 hover:text-black transition-all cursor-pointer shadow-2xs"
+                      className="text-xs bg-panel border border-line hover:border-accent py-1 px-2.5 rounded-full text-muted hover:text-ink transition-all cursor-pointer shadow-2xs"
                     >
                       {pr}
                     </button>
@@ -259,19 +259,20 @@ export default function ChatBot() {
             )}
 
             {/* Message input elements controls */}
-            <div className="bg-white border-t border-black/[0.08] p-3 flex gap-2">
+            <div className="bg-panel border-t border-line p-3 flex gap-2">
               <input
                 type="text"
-                placeholder="Inquire about custom backend architectures..."
+                aria-label="Message" placeholder="Ask about Jestin’s work…"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                className="flex-1 bg-neutral-50 border border-black/10 focus:border-black rounded-xl px-4 py-3 text-xs text-black focus:outline-none placeholder-neutral-400"
+                className="flex-1 bg-page border border-line focus:border-accent rounded-xl px-4 py-3 text-xs text-ink focus:outline-none placeholder-quiet"
               />
 
               <button
                 onClick={() => handleSendMessage()}
-                className="w-10 h-10 shrink-0 bg-black hover:bg-neutral-800 text-white rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs"
+                aria-label="Send chat message"
+                className="w-10 h-10 shrink-0 bg-accent hover:bg-violet-800 text-page rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-xs"
               >
                 <Send className="w-4 h-4" />
               </button>

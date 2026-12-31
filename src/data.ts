@@ -9,7 +9,7 @@ export const JESTIN_BIO = {
   location: "Kerala, India",
   email: "jestinshaji777@gmail.com",
   socials: {
-    github: "https://github.com",
+    github: "https://github.com/jestin-16",
     linkedin: "https://linkedin.com",
     email: "mailto:jestinshaji777@gmail.com"
   },

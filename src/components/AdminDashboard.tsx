@@ -194,12 +194,12 @@ export default function AdminDashboard() {
   return (
     <>
       {/* Mini lock button in page footer or margin */}
-      <div className="fixed bottom-6 left-6 z-30">
+      <div className="admin-trigger">
         <button
           onClick={handleOpenDeck}
           title="Open Admin Settings Dashboard"
           aria-label="Open admin settings dashboard"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-[#fbfaf7]/90 text-neutral-700 shadow-[0_8px_30px_rgba(24,24,22,0.12)] backdrop-blur transition-all duration-300 hover:border-[#b9e878] hover:bg-[#b9e878] hover:text-neutral-950"
+          className="p-2 text-quiet hover:text-accent"
         >
           {isAdmin ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
         </button>
@@ -214,7 +214,7 @@ export default function AdminDashboard() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="absolute inset-0 bg-black/95 backdrop-blur-md cursor-zoom-out"
+              className="absolute inset-0 bg-black/40 backdrop-blur-md cursor-zoom-out"
             />
 
             {/* Admin interface container */}
@@ -223,13 +223,13 @@ export default function AdminDashboard() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 30 }}
               transition={{ type: "spring", duration: 0.5 }}
-              className="relative w-full max-w-5xl max-h-[85vh] bg-white border border-black/15 text-black rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col font-sans"
+              className="relative w-full max-w-5xl max-h-[85vh] bg-panel border border-line text-ink rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col font-sans"
             >
               {/* Header bar visual */}
-              <div className="flex justify-between items-center bg-neutral-50 px-6 py-4 border-b border-black/[0.08]">
+              <div className="flex justify-between items-center bg-page px-6 py-4 border-b border-line">
                 <div className="flex items-center gap-3">
-                  <Terminal className="w-5 h-5 text-black" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-black">
+                  <Terminal className="w-5 h-5 text-ink" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-ink">
                     Content &amp; Systems Control Deck
                   </span>
                 </div>
@@ -237,14 +237,14 @@ export default function AdminDashboard() {
                   {isAdmin && (
                     <button
                       onClick={handleSeed}
-                      className="px-3 py-1 bg-neutral-100 border border-black/10 text-black rounded-md text-[10px] font-mono hover:bg-black hover:text-white cursor-pointer transition-colors"
+                      className="px-3 py-1 bg-raised border border-line text-ink rounded-md text-[10px] font-mono hover:bg-line hover:text-ink cursor-pointer transition-colors"
                     >
                       Seed DB
                     </button>
                   )}
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="text-neutral-500 hover:text-black transition-all cursor-pointer text-xs font-mono font-bold"
+                    className="text-muted hover:text-ink transition-all cursor-pointer text-xs font-mono font-bold"
                   >
                     Close ✕
                   </button>
@@ -254,32 +254,32 @@ export default function AdminDashboard() {
               {/* Security authentication gate status */}
               {!currentUser ? (
                 <div className="p-12 text-center space-y-6 flex-1 flex flex-col justify-center items-center">
-                  <Lock className="w-12 h-12 text-neutral-400" />
-                  <h3 className="text-xl font-bold text-black uppercase tracking-tight font-display">
+                  <Lock className="w-12 h-12 text-quiet" />
+                  <h3 className="text-xl font-bold text-ink uppercase tracking-tight font-display">
                     Secure Admin Handshake Required
                   </h3>
-                  <p className="text-neutral-600 text-xs font-mono max-w-sm">
+                  <p className="text-muted text-xs font-mono max-w-sm">
                     Access restricted solely to the system owner. Authenticate credentials via Google Portal.
                   </p>
                   <button
                     onClick={loginWithGoogle}
-                    className="px-6 py-3 bg-black text-white font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-neutral-800 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-md"
+                    className="px-6 py-3 bg-accent text-page font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-violet-800 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-md"
                   >
                     Authenticate with Google
                   </button>
                 </div>
               ) : !isAdmin ? (
                 <div className="p-12 text-center space-y-6 flex-1 flex flex-col justify-center items-center">
-                  <ShieldCheck className="w-12 h-12 text-red-500" />
-                  <h3 className="text-xl font-bold text-black uppercase tracking-tight">
+                  <ShieldCheck className="w-12 h-12 text-red-700" />
+                  <h3 className="text-xl font-bold text-ink uppercase tracking-tight">
                     ACCESS DENIED
                   </h3>
-                  <p className="text-neutral-600 text-xs font-mono max-w-sm">
-                    Authenticated session under <span className="text-red-500 font-bold">{currentUser.email}</span> lacks administrator scopes.
+                  <p className="text-muted text-xs font-mono max-w-sm">
+                    Authenticated session under <span className="text-red-700 font-bold">{currentUser.email}</span> lacks administrator scopes.
                   </p>
                   <button
                     onClick={logout}
-                    className="px-5 py-2.5 bg-neutral-100 border border-black/10 text-black font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-neutral-200 cursor-pointer"
+                    className="px-5 py-2.5 bg-raised border border-line text-ink font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-line cursor-pointer"
                   >
                     Disconnect
                   </button>
@@ -288,13 +288,13 @@ export default function AdminDashboard() {
                 <div className="flex-1 overflow-hidden flex flex-col md:flex-row relative">
                   
                   {/* Vertical left tab list */}
-                  <div className="w-full md:w-56 bg-[#040407]/40 border-r border-white/[0.05] p-4 flex flex-col gap-2 shrink-0 overflow-y-auto">
-                    <span className="text-[9px] font-mono text-neutral-500 font-black uppercase tracking-wider mb-2 ml-2">// CONFIG SEGMENTS</span>
+                  <div className="w-full md:w-56 bg-raised border-r border-line p-4 flex flex-col gap-2 shrink-0 overflow-y-auto">
+                    <span className="text-[9px] font-mono text-muted font-black uppercase tracking-wider mb-2 ml-2">// CONFIG SEGMENTS</span>
                     
                     <button
                       onClick={() => setActiveTab("bio")}
                       className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs uppercase font-bold tracking-wider transition-all select-none cursor-pointer ${
-                        activeTab === "bio" ? "bg-white text-black font-mono font-black" : "text-neutral-400 hover:text-white hover:bg-white/[0.02]"
+                        activeTab === "bio" ? "bg-panel text-ink font-mono font-black" : "text-quiet hover:text-ink hover:bg-page"
                       }`}
                     >
                       <User className="w-4 h-4" />
@@ -304,7 +304,7 @@ export default function AdminDashboard() {
                     <button
                       onClick={() => setActiveTab("projects")}
                       className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs uppercase font-bold tracking-wider transition-all select-none cursor-pointer ${
-                        activeTab === "projects" ? "bg-white text-black font-mono font-black" : "text-neutral-400 hover:text-white hover:bg-white/[0.02]"
+                        activeTab === "projects" ? "bg-panel text-ink font-mono font-black" : "text-quiet hover:text-ink hover:bg-page"
                       }`}
                     >
                       <FileCode className="w-4 h-4" />
@@ -314,7 +314,7 @@ export default function AdminDashboard() {
                     <button
                       onClick={() => setActiveTab("skills")}
                       className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs uppercase font-bold tracking-wider transition-all select-none cursor-pointer ${
-                        activeTab === "skills" ? "bg-white text-black font-mono font-black" : "text-neutral-400 hover:text-white hover:bg-white/[0.02]"
+                        activeTab === "skills" ? "bg-panel text-ink font-mono font-black" : "text-quiet hover:text-ink hover:bg-page"
                       }`}
                     >
                       <Cpu className="w-4 h-4" />
@@ -324,7 +324,7 @@ export default function AdminDashboard() {
                     <button
                       onClick={() => setActiveTab("experiences")}
                       className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs uppercase font-bold tracking-wider transition-all select-none cursor-pointer ${
-                        activeTab === "experiences" ? "bg-white text-black font-mono font-black" : "text-neutral-400 hover:text-white hover:bg-white/[0.02]"
+                        activeTab === "experiences" ? "bg-panel text-ink font-mono font-black" : "text-quiet hover:text-ink hover:bg-page"
                       }`}
                     >
                       <Terminal className="w-4 h-4" />
@@ -334,18 +334,18 @@ export default function AdminDashboard() {
                     <button
                       onClick={() => setActiveTab("blogs")}
                       className={`flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs uppercase font-bold tracking-wider transition-all select-none cursor-pointer ${
-                        activeTab === "blogs" ? "bg-white text-black font-mono font-black" : "text-neutral-400 hover:text-white hover:bg-white/[0.02]"
+                        activeTab === "blogs" ? "bg-panel text-ink font-mono font-black" : "text-quiet hover:text-ink hover:bg-page"
                       }`}
                     >
                       <BookOpen className="w-4 h-4" />
                       Archives
                     </button>
 
-                    <div className="h-px bg-white/[0.05] my-4" />
+                    <div className="h-px bg-line my-4" />
 
                     <button
                       onClick={handleFetchMessages}
-                      className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs text-[#06B6D4] hover:bg-[#06B6D4]/10 uppercase font-black tracking-widest transition-all cursor-pointer"
+                      className="flex items-center gap-2.5 px-4 py-3 rounded-xl text-left text-xs text-accent hover:bg-accent/10 uppercase font-black tracking-widest transition-all cursor-pointer"
                     >
                       <MessageSquare className="w-4 h-4" />
                       Inbox Telemetry
@@ -353,7 +353,7 @@ export default function AdminDashboard() {
 
                     <button
                       onClick={logout}
-                      className="mt-auto flex items-center gap-2.5 px-4 py-3 text-red-400 hover:bg-red-400/10 rounded-xl text-left text-xs uppercase font-black tracking-widest transition-all cursor-pointer"
+                      className="mt-auto flex items-center gap-2.5 px-4 py-3 text-red-700 hover:bg-red-400/10 rounded-xl text-left text-xs uppercase font-black tracking-widest transition-all cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                       Disconnect
@@ -363,8 +363,8 @@ export default function AdminDashboard() {
                   {/* Main editing canvas frame */}
                   <div className="flex-1 p-6 md:p-8 overflow-y-auto space-y-6">
                     {successMsg && (
-                      <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-4 py-3 rounded-xl text-xs font-mono font-bold flex items-center gap-2">
-                        <Terminal className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 px-4 py-3 rounded-xl text-xs font-mono font-bold flex items-center gap-2">
+                        <Terminal className="w-4 h-4 text-emerald-700 shrink-0" />
                         <span>{successMsg}</span>
                       </div>
                     )}
@@ -372,97 +372,97 @@ export default function AdminDashboard() {
                     {/* TAB CONTENT: BIOGRAPHY */}
                     {activeTab === "bio" && (
                       <div className="space-y-6">
-                        <h4 className="text-sm font-mono tracking-wider font-extrabold text-[#06B6D4] uppercase">Bio-Specs Registry Mapping</h4>
+                        <h4 className="text-sm font-mono tracking-wider font-extrabold text-accent uppercase">Bio-Specs Registry Mapping</h4>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Developer Name</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Developer Name</label>
                             <input 
                               type="text" 
                               value={bioForm.name} 
                               onChange={(e) => setBioForm({...bioForm, name: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Role Title</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Role Title</label>
                             <input 
                               type="text" 
                               value={bioForm.title} 
                               onChange={(e) => setBioForm({...bioForm, title: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Framework Focus Subtitle</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Framework Focus Subtitle</label>
                             <input 
                               type="text" 
                               value={bioForm.subtitle} 
                               onChange={(e) => setBioForm({...bioForm, subtitle: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Tagline Narrative</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Tagline Narrative</label>
                             <input 
                               type="text" 
                               value={bioForm.tagline} 
                               onChange={(e) => setBioForm({...bioForm, tagline: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Email Address</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Email Address</label>
                             <input 
                               type="text" 
                               value={bioForm.email} 
                               onChange={(e) => setBioForm({...bioForm, email: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Telephony Endpoint</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">Telephony Endpoint</label>
                             <input 
                               type="text" 
                               value={bioForm.phone} 
                               onChange={(e) => setBioForm({...bioForm, phone: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">GitHub Link</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">GitHub Link</label>
                             <input 
                               type="text" 
                               value={bioForm.socials?.github || ""} 
                               onChange={(e) => setBioForm({...bioForm, socials: { ...bioForm.socials, github: e.target.value }})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">LinkedIn Link</label>
+                            <label className="text-[10px] font-mono text-quiet font-bold uppercase">LinkedIn Link</label>
                             <input 
                               type="text" 
                               value={bioForm.socials?.linkedin || ""} 
                               onChange={(e) => setBioForm({...bioForm, socials: { ...bioForm.socials, linkedin: e.target.value }})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#3B82F6]"
+                              className="w-full bg-page border border-line rounded-lg px-3.5 py-2.5 text-xs text-ink outline-none focus:border-accent"
                             />
                           </div>
                         </div>
 
                         <div className="space-y-1">
-                          <label className="text-[10px] font-mono text-gray-400 font-bold uppercase">Biography Narrative (Markdown or linebreaks supported)</label>
+                          <label className="text-[10px] font-mono text-quiet font-bold uppercase">Biography Narrative (Markdown or linebreaks supported)</label>
                           <textarea 
                             rows={5}
                             value={bioForm.aboutFull} 
                             onChange={(e) => setBioForm({...bioForm, aboutFull: e.target.value})}
-                            className="w-full bg-white/[0.02] border border-white/10 rounded-lg p-3.5 text-xs text-white resize-none outline-none focus:border-[#3B82F6]"
+                            className="w-full bg-page border border-line rounded-lg p-3.5 text-xs text-ink resize-none outline-none focus:border-accent"
                           />
                         </div>
 
                         <button
                           onClick={handleSaveBio}
                           disabled={isSaving}
-                          className="w-full bg-white hover:bg-neutral-200 text-black py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
+                          className="w-full bg-panel hover:bg-line text-ink py-3 rounded-xl font-mono text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
                         >
                           <Save className="w-4 h-4" />
                           <span>Commit Bio Specs</span>
@@ -474,7 +474,7 @@ export default function AdminDashboard() {
                     {activeTab === "projects" && (
                       <div className="space-y-6">
                         <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="font-extrabold uppercase tracking-wider text-[#06B6D4]">Project Instances Core</span>
+                          <span className="font-extrabold uppercase tracking-wider text-accent">Project Instances Core</span>
                           <button
                             onClick={() => {
                               setIsNewProject(true);
@@ -494,7 +494,7 @@ export default function AdminDashboard() {
                                 githubUrl: ""
                               });
                             }}
-                            className="px-3.5 py-1.5 bg-white text-black font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
+                            className="px-3.5 py-1.5 bg-panel text-ink font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Add Project</span>
@@ -505,10 +505,10 @@ export default function AdminDashboard() {
                         {!editingProject && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {projects.map((proj) => (
-                              <div key={proj.id} className="bg-[#0e0e14]/60 border border-neutral-900 rounded-2xl p-4 flex justify-between items-center hover:border-neutral-800 transition-colors">
+                              <div key={proj.id} className="bg-page border border-line rounded-2xl p-4 flex justify-between items-center hover:border-accent transition-colors">
                                 <div>
-                                  <h5 className="font-bold text-xs text-white">{proj.title}</h5>
-                                  <span className="text-[10px] font-mono text-neutral-500 block uppercase pt-0.5">{proj.category}</span>
+                                  <h5 className="font-bold text-xs text-ink">{proj.title}</h5>
+                                  <span className="text-[10px] font-mono text-muted block uppercase pt-0.5">{proj.category}</span>
                                 </div>
                                 <div className="flex gap-2">
                                   <button
@@ -516,7 +516,7 @@ export default function AdminDashboard() {
                                       setEditingProject(proj);
                                       setIsNewProject(false);
                                     }}
-                                    className="px-2.5 py-1.5 bg-neutral-800 text-white rounded-lg text-[10px] font-mono hover:bg-neutral-700 cursor-pointer"
+                                    className="px-2.5 py-1.5 bg-raised text-ink rounded-lg text-[10px] font-mono hover:bg-line cursor-pointer"
                                   >
                                     Edit
                                   </button>
@@ -528,7 +528,7 @@ export default function AdminDashboard() {
                                         setTimeout(() => setSuccessMsg(""), 3000);
                                       }
                                     }}
-                                    className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg cursor-pointer"
+                                    className="p-1.5 text-red-700 hover:bg-red-400/10 rounded-lg cursor-pointer"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -539,46 +539,46 @@ export default function AdminDashboard() {
                         )}
 
                         {editingProject && (
-                          <form onSubmit={handleSaveProjectForm} className="space-y-4 bg-[#0a0a0f] border border-white/5 rounded-2xl p-5 md:p-6">
-                            <h5 className="text-xs font-mono font-bold text-white uppercase mb-4 border-b border-white/[0.05] pb-2">
+                          <form onSubmit={handleSaveProjectForm} className="space-y-4 bg-panel border border-line rounded-2xl p-5 md:p-6">
+                            <h5 className="text-xs font-mono font-bold text-ink uppercase mb-4 border-b border-line pb-2">
                               {isNewProject ? "Deploying New Instance Config" : `Updating Blueprint ID: ${editingProject.id}`}
                             </h5>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Project Unique ID (Alphanumeric)</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Project Unique ID (Alphanumeric)</label>
                                 <input 
                                   type="text" 
                                   disabled={!isNewProject}
                                   value={editingProject.id} 
                                   onChange={(e) => setEditingProject({...editingProject, id: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Project Display Title</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Project Display Title</label>
                                 <input 
                                   type="text" 
                                   value={editingProject.title} 
                                   onChange={(e) => setEditingProject({...editingProject, title: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Subtitle</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Subtitle</label>
                                 <input 
                                   type="text" 
                                   value={editingProject.subtitle} 
                                   onChange={(e) => setEditingProject({...editingProject, subtitle: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Category Scope</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Category Scope</label>
                                 <select 
                                   value={editingProject.category} 
                                   onChange={(e) => setEditingProject({...editingProject, category: e.target.value as any})}
-                                  className="w-full bg-[#121217] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-panel border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 >
                                   <option value="devops">DevOps</option>
                                   <option value="automation">Automation</option>
@@ -589,42 +589,42 @@ export default function AdminDashboard() {
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Short Summary</label>
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold">Short Summary</label>
                               <input 
                                 type="text" 
                                 value={editingProject.description} 
                                 onChange={(e) => setEditingProject({...editingProject, description: e.target.value})}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                               />
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Long Spec Details</label>
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold">Long Spec Details</label>
                               <textarea 
                                 rows={3}
                                 value={editingProject.longDescription} 
                                 onChange={(e) => setEditingProject({...editingProject, longDescription: e.target.value})}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-lg p-3 text-xs text-white"
+                                className="w-full bg-page border border-line rounded-lg p-3 text-xs text-ink"
                               />
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">GitHub Source Code link</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">GitHub Source Code link</label>
                                 <input 
                                   type="text" 
                                   value={editingProject.githubUrl} 
                                   onChange={(e) => setEditingProject({...editingProject, githubUrl: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Architecture Diagram title</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Architecture Diagram title</label>
                                 <input 
                                   type="text" 
                                   value={editingProject.architectureDiagramTitle} 
                                   onChange={(e) => setEditingProject({...editingProject, architectureDiagramTitle: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                             </div>
@@ -633,13 +633,13 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => setEditingProject(null)}
-                                className="px-4 py-2 bg-neutral-900 border border-neutral-800 text-white rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-4 py-2 bg-raised border border-line text-ink rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Cancel
                               </button>
                               <button
                                 type="submit"
-                                className="px-6 py-2 bg-white text-black font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-6 py-2 bg-panel text-ink font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Save Blueprint
                               </button>
@@ -652,27 +652,27 @@ export default function AdminDashboard() {
                     {/* TAB CONTENT: SKILLS STACK */}
                     {activeTab === "skills" && (
                       <div className="space-y-6">
-                        <h4 className="text-sm font-mono tracking-wider font-extrabold text-[#06B6D4] uppercase">Manage Skills tokens</h4>
+                        <h4 className="text-sm font-mono tracking-wider font-extrabold text-accent uppercase">Manage Skills tokens</h4>
                         
                         {/* Add Skill */}
-                        <form onSubmit={handleAddTech} className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-[#0a0a0f] border border-white/5 rounded-2xl p-4 items-end">
+                        <form onSubmit={handleAddTech} className="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-panel border border-line rounded-2xl p-4 items-end">
                           <div className="space-y-1 sm:col-span-2">
-                            <label className="text-[9px] font-mono text-gray-500 uppercase font-bold">Skill Name</label>
+                            <label className="text-[9px] font-mono text-quiet uppercase font-bold">Skill Name</label>
                             <input 
                               type="text" 
                               required
                               placeholder="e.g. Kotlin"
                               value={newTech.name} 
                               onChange={(e) => setNewTech({...newTech, name: e.target.value})}
-                              className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2.5 text-xs text-white outline-none"
+                              className="w-full bg-page border border-line rounded-lg px-3 py-2.5 text-xs text-ink outline-none"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[9px] font-mono text-gray-500 uppercase font-bold">Category</label>
+                            <label className="text-[9px] font-mono text-quiet uppercase font-bold">Category</label>
                             <select 
                               value={newTech.category} 
                               onChange={(e) => setNewTech({...newTech, category: e.target.value as any})}
-                              className="w-full bg-[#121217] border border-white/10 rounded-lg px-3 py-2.5 text-xs text-white"
+                              className="w-full bg-panel border border-line rounded-lg px-3 py-2.5 text-xs text-ink"
                             >
                               <option value="backend">Backend</option>
                               <option value="frontend">Frontend</option>
@@ -685,7 +685,7 @@ export default function AdminDashboard() {
                           </div>
                           <button
                             type="submit"
-                            className="w-full bg-white text-black font-bold uppercase py-2.5 px-4 rounded-lg text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer hover:bg-neutral-200"
+                            className="w-full bg-panel text-ink font-bold uppercase py-2.5 px-4 rounded-lg text-xs font-mono flex items-center justify-center gap-1.5 cursor-pointer hover:bg-line"
                           >
                             <Plus className="w-4 h-4" />
                             <span>Add token</span>
@@ -695,10 +695,10 @@ export default function AdminDashboard() {
                         {/* Direct display listed skills */}
                         <div className="max-h-72 overflow-y-auto space-y-2 pr-2">
                           {techStack.map((tech) => (
-                            <div key={tech.name} className="flex justify-between items-center px-4 py-2.5 bg-[#0e0e14]/50 border border-neutral-900 rounded-xl hover:border-neutral-800 transition-colors">
+                            <div key={tech.name} className="flex justify-between items-center px-4 py-2.5 bg-page border border-line rounded-xl hover:border-accent transition-colors">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs text-white font-semibold font-sans">{tech.name}</span>
-                                <span className="text-[9px] font-mono text-neutral-500 uppercase py-0.5 px-2 bg-neutral-900 rounded border border-neutral-800">{tech.category}</span>
+                                <span className="text-xs text-ink font-semibold font-sans">{tech.name}</span>
+                                <span className="text-[9px] font-mono text-muted uppercase py-0.5 px-2 bg-raised rounded border border-line">{tech.category}</span>
                               </div>
                               <button
                                 onClick={async () => {
@@ -708,7 +708,7 @@ export default function AdminDashboard() {
                                     setTimeout(() => setSuccessMsg(""), 3000);
                                   }
                                 }}
-                                className="p-1.5 text-red-400 hover:bg-red-400/5 hover:text-red-500 rounded-lg cursor-pointer"
+                                className="p-1.5 text-red-700 hover:bg-red-400/5 hover:text-red-700 rounded-lg cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -722,7 +722,7 @@ export default function AdminDashboard() {
                     {activeTab === "experiences" && (
                       <div className="space-y-6">
                         <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="font-extrabold uppercase tracking-wider text-[#06B6D4]">Developer Chronicles</span>
+                          <span className="font-extrabold uppercase tracking-wider text-accent">Developer Chronicles</span>
                           <button
                             onClick={() => {
                               setIsNewExp(true);
@@ -737,7 +737,7 @@ export default function AdminDashboard() {
                                 category: "academic" as any
                               });
                             }}
-                            className="px-3.5 py-1.5 bg-white text-black font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
+                            className="px-3.5 py-1.5 bg-panel text-ink font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Add Chronicles Link</span>
@@ -747,10 +747,10 @@ export default function AdminDashboard() {
                         {!editingExp && (
                           <div className="space-y-3">
                             {experiences.map((exp) => (
-                              <div key={exp.id} className="bg-[#0e0e14]/60 border border-neutral-900 rounded-2xl p-4 flex justify-between items-center hover:border-neutral-800 transition-colors">
+                              <div key={exp.id} className="bg-page border border-line rounded-2xl p-4 flex justify-between items-center hover:border-accent transition-colors">
                                 <div>
-                                  <h5 className="font-bold text-xs text-white">{exp.role}</h5>
-                                  <span className="text-[10px] font-mono text-neutral-500 block uppercase pt-0.5">{exp.institution} | {exp.period}</span>
+                                  <h5 className="font-bold text-xs text-ink">{exp.role}</h5>
+                                  <span className="text-[10px] font-mono text-muted block uppercase pt-0.5">{exp.institution} | {exp.period}</span>
                                 </div>
                                 <div className="flex gap-2">
                                   <button
@@ -758,7 +758,7 @@ export default function AdminDashboard() {
                                       setEditingExp(exp);
                                       setIsNewExp(false);
                                     }}
-                                    className="px-2.5 py-1.5 bg-neutral-800 text-white rounded-lg text-[10px] font-mono hover:bg-neutral-700 cursor-pointer"
+                                    className="px-2.5 py-1.5 bg-raised text-ink rounded-lg text-[10px] font-mono hover:bg-line cursor-pointer"
                                   >
                                     Edit
                                   </button>
@@ -770,7 +770,7 @@ export default function AdminDashboard() {
                                         setTimeout(() => setSuccessMsg(""), 3000);
                                       }
                                     }}
-                                    className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg cursor-pointer"
+                                    className="p-1.5 text-red-700 hover:bg-red-400/10 rounded-lg cursor-pointer"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -781,63 +781,63 @@ export default function AdminDashboard() {
                         )}
 
                         {editingExp && (
-                          <form onSubmit={handleSaveExpForm} className="space-y-4 bg-[#0a0a0f] border border-white/5 rounded-2xl p-5 md:p-6">
-                            <h5 className="text-xs font-mono font-bold text-white uppercase mb-4 border-b border-white/[0.05] pb-2">Edit Chronicle Milestone</h5>
+                          <form onSubmit={handleSaveExpForm} className="space-y-4 bg-panel border border-line rounded-2xl p-5 md:p-6">
+                            <h5 className="text-xs font-mono font-bold text-ink uppercase mb-4 border-b border-line pb-2">Edit Chronicle Milestone</h5>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Unique ID (Alphanumeric)</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Unique ID (Alphanumeric)</label>
                                 <input 
                                   type="text" 
                                   disabled={!isNewExp}
                                   value={editingExp.id} 
                                   onChange={(e) => setEditingExp({...editingExp, id: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Role Title</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Role Title</label>
                                 <input 
                                   type="text" 
                                   value={editingExp.role} 
                                   onChange={(e) => setEditingExp({...editingExp, role: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Institution / Company</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Institution / Company</label>
                                 <input 
                                   type="text" 
                                   value={editingExp.institution} 
                                   onChange={(e) => setEditingExp({...editingExp, institution: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Milestone Period</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Milestone Period</label>
                                 <input 
                                   type="text" 
                                   placeholder="e.g. 2024 - PRESENT"
                                   value={editingExp.period} 
                                   onChange={(e) => setEditingExp({...editingExp, period: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Location Coordinate</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Location Coordinate</label>
                                 <input 
                                   type="text" 
                                   value={editingExp.location} 
                                   onChange={(e) => setEditingExp({...editingExp, location: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Milestone Category</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Milestone Category</label>
                                 <select 
                                   value={editingExp.category} 
                                   onChange={(e) => setEditingExp({...editingExp, category: e.target.value as any})}
-                                  className="w-full bg-[#121217] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-panel border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 >
                                   <option value="academic">Academic Profile</option>
                                   <option value="development">Industrial Development</option>
@@ -847,12 +847,12 @@ export default function AdminDashboard() {
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Narrative Description</label>
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold">Narrative Description</label>
                               <textarea 
                                 rows={2}
                                 value={editingExp.description} 
                                 onChange={(e) => setEditingExp({...editingExp, description: e.target.value})}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-lg p-3 text-xs text-white resize-none"
+                                className="w-full bg-page border border-line rounded-lg p-3 text-xs text-ink resize-none"
                               />
                             </div>
 
@@ -860,13 +860,13 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => setEditingExp(null)}
-                                className="px-4 py-2 bg-neutral-900 border border-neutral-800 text-white rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-4 py-2 bg-raised border border-line text-ink rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Cancel
                               </button>
                               <button
                                 type="submit"
-                                className="px-6 py-2 bg-white text-black font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-6 py-2 bg-panel text-ink font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Save Chronicle Node
                               </button>
@@ -880,7 +880,7 @@ export default function AdminDashboard() {
                     {activeTab === "blogs" && (
                       <div className="space-y-6">
                         <div className="flex justify-between items-center text-xs font-mono">
-                          <span className="font-extrabold uppercase tracking-wider text-[#06B6D4]">Technical Insights Registry</span>
+                          <span className="font-extrabold uppercase tracking-wider text-accent">Technical Insights Registry</span>
                           <button
                             onClick={() => {
                               setIsNewBlog(true);
@@ -894,7 +894,7 @@ export default function AdminDashboard() {
                                 content: "# Article Content in Markdown..."
                               });
                             }}
-                            className="px-3.5 py-1.5 bg-white text-black font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
+                            className="px-3.5 py-1.5 bg-panel text-ink font-bold uppercase rounded-lg flex items-center gap-1.5 cursor-pointer text-[10px]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>Add Article</span>
@@ -904,10 +904,10 @@ export default function AdminDashboard() {
                         {!editingBlog && (
                           <div className="space-y-3">
                             {blogPosts.map((post) => (
-                              <div key={post.id} className="bg-[#0e0e14]/60 border border-neutral-900 rounded-2xl p-4 flex justify-between items-center hover:border-neutral-800 transition-colors">
+                              <div key={post.id} className="bg-page border border-line rounded-2xl p-4 flex justify-between items-center hover:border-accent transition-colors">
                                 <div>
-                                  <h5 className="font-bold text-xs text-white">{post.title}</h5>
-                                  <span className="text-[10px] font-mono text-neutral-500 block uppercase pt-0.5">{post.category} | {post.date}</span>
+                                  <h5 className="font-bold text-xs text-ink">{post.title}</h5>
+                                  <span className="text-[10px] font-mono text-muted block uppercase pt-0.5">{post.category} | {post.date}</span>
                                 </div>
                                 <div className="flex gap-2">
                                   <button
@@ -915,7 +915,7 @@ export default function AdminDashboard() {
                                       setEditingBlog(post);
                                       setIsNewBlog(false);
                                     }}
-                                    className="px-2.5 py-1.5 bg-neutral-800 text-white rounded-lg text-[10px] font-mono hover:bg-neutral-700 cursor-pointer"
+                                    className="px-2.5 py-1.5 bg-raised text-ink rounded-lg text-[10px] font-mono hover:bg-line cursor-pointer"
                                   >
                                     Edit
                                   </button>
@@ -927,7 +927,7 @@ export default function AdminDashboard() {
                                         setTimeout(() => setSuccessMsg(""), 3000);
                                       }
                                     }}
-                                    className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg cursor-pointer"
+                                    className="p-1.5 text-red-700 hover:bg-red-400/10 rounded-lg cursor-pointer"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -938,35 +938,35 @@ export default function AdminDashboard() {
                         )}
 
                         {editingBlog && (
-                          <form onSubmit={handleSaveBlogForm} className="space-y-4 bg-[#0a0a0f] border border-white/5 rounded-2xl p-5 md:p-6">
-                            <h5 className="text-xs font-mono font-bold text-white uppercase mb-4 border-b border-white/[0.05] pb-2">Deploy Archive Update</h5>
+                          <form onSubmit={handleSaveBlogForm} className="space-y-4 bg-panel border border-line rounded-2xl p-5 md:p-6">
+                            <h5 className="text-xs font-mono font-bold text-ink uppercase mb-4 border-b border-line pb-2">Deploy Archive Update</h5>
                             
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Unique ID (Alphanumeric)</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Unique ID (Alphanumeric)</label>
                                 <input 
                                   type="text" 
                                   disabled={!isNewBlog}
                                   value={editingBlog.id} 
                                   onChange={(e) => setEditingBlog({...editingBlog, id: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Article Title</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Article Title</label>
                                 <input 
                                   type="text" 
                                   value={editingBlog.title} 
                                   onChange={(e) => setEditingBlog({...editingBlog, title: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Category Core</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Category Core</label>
                                 <select 
                                   value={editingBlog.category} 
                                   onChange={(e) => setEditingBlog({...editingBlog, category: e.target.value as any})}
-                                  className="w-full bg-[#121217] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-panel border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 >
                                   <option value="microservices">Microservices</option>
                                   <option value="springboot">Spring Boot</option>
@@ -976,34 +976,34 @@ export default function AdminDashboard() {
                                 </select>
                               </div>
                               <div className="space-y-1">
-                                <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Reading Time Duration Label</label>
+                                <label className="text-[10px] font-mono text-quiet uppercase font-bold">Reading Time Duration Label</label>
                                 <input 
                                   type="text" 
                                   placeholder="e.g. 7 Min Read"
                                   value={editingBlog.readTime} 
                                   onChange={(e) => setEditingBlog({...editingBlog, readTime: e.target.value})}
-                                  className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                  className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 />
                               </div>
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Summary Hook</label>
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold">Summary Hook</label>
                               <input 
                                 type="text" 
                                 value={editingBlog.summary} 
                                 onChange={(e) => setEditingBlog({...editingBlog, summary: e.target.value})}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-lg px-3 py-2 text-xs text-white"
+                                className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
                               />
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-gray-400 uppercase font-bold">Article MD Content</label>
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold">Article MD Content</label>
                               <textarea 
                                 rows={8}
                                 value={editingBlog.content} 
                                 onChange={(e) => setEditingBlog({...editingBlog, content: e.target.value})}
-                                className="w-full bg-white/[0.02] border border-white/10 rounded-lg p-3 text-xs text-white outline-none focus:border-[#3B82F6]"
+                                className="w-full bg-page border border-line rounded-lg p-3 text-xs text-ink outline-none focus:border-accent"
                               />
                             </div>
 
@@ -1011,13 +1011,13 @@ export default function AdminDashboard() {
                               <button
                                 type="button"
                                 onClick={() => setEditingBlog(null)}
-                                className="px-4 py-2 bg-neutral-900 border border-neutral-800 text-white rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-4 py-2 bg-raised border border-line text-ink rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Cancel
                               </button>
                               <button
                                 type="submit"
-                                className="px-6 py-2 bg-white text-black font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
+                                className="px-6 py-2 bg-panel text-ink font-semibold rounded-lg text-xs font-mono uppercase cursor-pointer"
                               >
                                 Deploy Article Archive
                               </button>
@@ -1045,23 +1045,23 @@ export default function AdminDashboard() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setTelemetryOpen(false)}
-              className="absolute inset-0 bg-black/90 backdrop-blur"
+              className="absolute inset-0 bg-black/40 backdrop-blur"
             />
             
             <motion.div
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
-              className="relative w-full max-w-3xl max-h-[80vh] bg-[#050508] border border-[#06B6D4]/30 rounded-2xl flex flex-col overflow-hidden z-10 shadow-2xl p-6 font-mono text-xs text-neutral-400"
+              className="relative w-full max-w-3xl max-h-[80vh] bg-panel border border-accent/30 rounded-2xl flex flex-col overflow-hidden z-10 shadow-2xl p-6 font-mono text-xs text-quiet"
             >
-              <div className="flex items-center justify-between border-b border-[#06B6D4]/20 pb-4 mb-4 text-[#06B6D4]">
+              <div className="flex items-center justify-between border-b border-accent/20 pb-4 mb-4 text-accent">
                 <span className="font-bold flex items-center gap-2">
                   <Terminal className="w-4 h-4" />
                   DYNAMIC PROTOCOL LISTENER: /messages
                 </span>
                 <button
                   onClick={() => setTelemetryOpen(false)}
-                  className="hover:text-white cursor-pointer"
+                  className="hover:text-ink cursor-pointer"
                 >
                   [CLOSE]
                 </button>
@@ -1069,7 +1069,7 @@ export default function AdminDashboard() {
 
               <div className="flex-1 overflow-y-auto space-y-4 pr-1 scrollbar-none">
                 {messagesList.length === 0 ? (
-                  <div className="text-center text-neutral-600 py-12">No communication queues logged in registry.</div>
+                  <div className="text-center text-muted py-12">No communication queues logged in registry.</div>
                 ) : (
                   messagesList.map((msg, index) => {
                     const formattedDate = msg.createdAt instanceof Timestamp 
@@ -1079,20 +1079,20 @@ export default function AdminDashboard() {
                       : String(msg.createdAt || "Timestamp Unavailable");
 
                     return (
-                      <div key={msg.id} className="p-4 bg-black/60 rounded-xl border border-neutral-900 space-y-2 relative group hover:border-neutral-800 transition-colors">
-                        <span className="absolute top-2 right-4 text-[9px] text-neutral-600">[{index + 1}] {formattedDate}</span>
+                      <div key={msg.id} className="p-4 bg-page rounded-xl border border-line space-y-2 relative group hover:border-accent transition-colors">
+                        <span className="absolute top-2 right-4 text-[9px] text-muted">[{index + 1}] {formattedDate}</span>
                         <div>
-                          <span className="text-[10px] text-neutral-500 uppercase block font-bold">Sender Name</span>
-                          <span className="text-white font-bold text-sm">{msg.name}</span>
-                          <span className="text-[10px] text-[#3B82F6] font-semibold block">{msg.email}</span>
+                          <span className="text-[10px] text-muted uppercase block font-bold">Sender Name</span>
+                          <span className="text-ink font-bold text-sm">{msg.name}</span>
+                          <span className="text-[10px] text-accent font-semibold block">{msg.email}</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-neutral-500 uppercase block font-bold">Subject Header</span>
-                          <span className="text-neutral-200 font-bold">{msg.subject}</span>
+                          <span className="text-[10px] text-muted uppercase block font-bold">Subject Header</span>
+                          <span className="text-ink font-bold">{msg.subject}</span>
                         </div>
-                        <div className="pt-2 border-t border-neutral-900/50 mt-1">
-                          <span className="text-[10px] text-neutral-500 uppercase block font-bold">Transmission Body</span>
-                          <p className="text-neutral-400 whitespace-pre-line leading-relaxed font-sans text-xs">{msg.message}</p>
+                        <div className="pt-2 border-t border-line mt-1">
+                          <span className="text-[10px] text-muted uppercase block font-bold">Transmission Body</span>
+                          <p className="text-quiet whitespace-pre-line leading-relaxed font-sans text-xs">{msg.message}</p>
                         </div>
                       </div>
                     );

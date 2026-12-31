@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type FC } from "react";
+import { useState, type FC } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Cloud, Code2, Layers, Server, Sparkles, type LucideIcon } from "lucide-react";
+import { Cloud, Code2, Layers, Server, Sparkles, type LucideIcon } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 import { TechLogo } from "./TechIcons";
 
 interface TechBranch {
@@ -8,15 +9,12 @@ interface TechBranch {
   title: string;
   subtitle: string;
   icon: LucideIcon;
-  color: string;
-  tint: string;
   groups: { name: string; technologies: string[] }[];
 }
 
 const branches: TechBranch[] = [
   {
     id: "backend", title: "Backend & data", subtitle: "Services, APIs, and persistence", icon: Server,
-    color: "#71854e", tint: "#edf2e5",
     groups: [
       { name: "Frameworks", technologies: ["Spring Boot", "Node.js", "Django", "FastAPI"] },
       { name: "Databases", technologies: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Redis"] },
@@ -24,7 +22,6 @@ const branches: TechBranch[] = [
   },
   {
     id: "web", title: "Languages & web", subtitle: "From core code to interfaces", icon: Code2,
-    color: "#718b9c", tint: "#ebf0f3",
     groups: [
       { name: "Languages", technologies: ["Java", "Python", "JavaScript", "TypeScript", "C", "C++", "Kotlin"] },
       { name: "Frontend", technologies: ["React", "Next.js", "HTML5", "CSS3", "Tailwind", "Bootstrap"] },
@@ -32,7 +29,6 @@ const branches: TechBranch[] = [
   },
   {
     id: "cloud", title: "Cloud & DevOps", subtitle: "Build, deploy, and operate", icon: Cloud,
-    color: "#9e805b", tint: "#f5eee4",
     groups: [
       { name: "Platforms", technologies: ["AWS", "Azure", "OCI", "Vercel"] },
       { name: "Delivery", technologies: ["Docker", "Kubernetes", "Linux", "Bash"] },
@@ -40,7 +36,6 @@ const branches: TechBranch[] = [
   },
   {
     id: "tools", title: "Tools & AI", subtitle: "A practical creative toolkit", icon: Sparkles,
-    color: "#8a779e", tint: "#f0ecf5",
     groups: [
       { name: "Everyday tools", technologies: ["Git", "GitHub", "VS Code", "Postman", "Figma", "Photoshop"] },
       { name: "Intelligence", technologies: ["OpenCV", "NumPy", "Hugging Face"] },
@@ -48,10 +43,8 @@ const branches: TechBranch[] = [
   },
 ];
 
-const technologyCount = branches.reduce((total, branch) => total + branch.groups.reduce((count, group) => count + group.technologies.length, 0), 0);
-
 const Technology: FC<{ name: string }> = ({ name }) => {
-  const darkLogo = ["AWS", "GitHub", "Vercel"].includes(name);
+  const darkLogo = ["GitHub", "AWS", "Vercel"].includes(name);
   return (
     <li className="toolkit-skill">
       <span aria-hidden="true" className={`toolkit-skill-icon ${darkLogo ? "toolkit-skill-icon-dark" : ""}`}>
@@ -68,24 +61,9 @@ export default function TechStack() {
   const visibleBranches = activeBranch ? branches.filter((branch) => branch.id === activeBranch) : branches;
 
   return (
-    <section id="tech" aria-labelledby="tech-heading" className="toolkit-section relative overflow-hidden border-t border-black/[0.08] px-6 py-20 text-neutral-950 sm:px-10 sm:py-28 lg:px-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="toolkit-heading">
-          <motion.div
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduceMotion ? 0 : 0.55 }}
-          >
-            <span className="toolkit-kicker">03 <i /> THE TOOLKIT</span>
-            <h2 id="tech-heading">Tools for building<br /><span>the whole system.</span></h2>
-          </motion.div>
-          <div className="toolkit-intro">
-            <p>A considered mix of backend, web, and infrastructure technologies—chosen to take an idea from a clean interface to a dependable deployment.</p>
-            <span className="toolkit-count"><strong>{technologyCount}</strong> technologies across <strong>{branches.length}</strong> disciplines</span>
-          </div>
-        </div>
-
+    <section id="tech" aria-labelledby="tech-heading" className="portfolio-section">
+      <div className="wrap">
+        <SectionHeading id="tech" label="04 / Toolkit" title="Tech stack" />
         <div className="toolkit-controls">
           <div className="toolkit-filters" role="group" aria-label="Filter technology categories">
             <button type="button" className="toolkit-filter" aria-pressed={activeBranch === null} onClick={() => setActiveBranch(null)}>
@@ -97,7 +75,7 @@ export default function TechStack() {
               </button>
             ))}
           </div>
-          <span className="toolkit-filter-hint" role="status">{activeBranch ? "Showing one discipline" : "Select a discipline to focus the view"}</span>
+
         </div>
 
         <motion.ul layout className="toolkit-grid" aria-label="Technology skills">
@@ -113,7 +91,6 @@ export default function TechStack() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : index * 0.06 }}
                 className="toolkit-card"
-                style={{ "--skill-color": branch.color, "--skill-tint": branch.tint } as CSSProperties}
               >
                 <div className="toolkit-card-top">
                   <span className="toolkit-card-icon"><Icon size={19} strokeWidth={1.6} aria-hidden="true" /></span>
@@ -121,7 +98,6 @@ export default function TechStack() {
                 </div>
                 <div className="toolkit-card-title">
                   <div><h3>{branch.title}</h3><p>{branch.subtitle}</p></div>
-                  <ArrowRight size={16} aria-hidden="true" />
                 </div>
                 <div className="toolkit-groups">
                   {branch.groups.map((group) => (
@@ -138,7 +114,6 @@ export default function TechStack() {
           })}
         </motion.ul>
 
-        <div className="toolkit-footnote"><span />Learning stays part of the toolkit.</div>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check, Copy, Github, Linkedin, LoaderCircle, MapPin } from "lucide-react";
@@ -75,36 +76,33 @@ export default function Contact() {
   });
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="contact-section portfolio-section border-t border-black/[0.08] px-6 py-14 sm:px-10 sm:py-16 lg:px-12">
-      <div className="mx-auto grid max-w-6xl items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-20">
-        <motion.div {...reveal()} className="md:pt-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500">07 &middot; Get in touch</span>
-          <h2 id="contact-heading" className="mt-4 font-display text-4xl leading-[1.12] text-[#252921] sm:text-[42px]">
-            A good place<br />to <span className="font-serif italic text-[#71854e]">start.</span>
-          </h2>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-neutral-500">Have a project or an opportunity in mind?<br />Send a note. I&apos;d love to hear about it.</p>
+    <section id="contact" aria-labelledby="contact-heading" className="portfolio-section">
+      <div className="wrap contact-layout">
+        <motion.div {...reveal()}>
+          <SectionHeading id="contact" label="07 / Contact" title="Let’s talk" />
+          <p className="description">Have a project or an opportunity in mind?<br />I’d love to hear about it.</p>
           <div className="mt-5 flex items-center gap-2">
-            <a href={"mailto:" + bio.email} className="contact-email group inline-flex min-w-0 items-center gap-2 py-2 text-xs font-medium text-[#4f623b]">
+            <a href={"mailto:" + bio.email} className="contact-email group inline-flex min-w-0 items-center gap-2 py-2 text-xs font-medium text-accent">
               <span className="break-all">{bio.email}</span><ArrowUpRight size={13} aria-hidden="true" className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <button type="button" onClick={handleCopyEmail} aria-label={copyStatus === "copied" ? "Email copied" : "Copy email address"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#71854e] transition-colors hover:bg-[#edf2e5]">
+            <button type="button" onClick={handleCopyEmail} aria-label={copyStatus === "copied" ? "Email copied" : "Copy email address"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-accent transition-colors hover:bg-raised">
               {copyStatus === "copied" ? <Check size={13} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
             </button>
           </div>
-          <p role="status" className="min-h-4 text-[10px] text-neutral-500">
+          <p role="status" className="min-h-4 text-xs text-muted">
             {copyStatus === "copied" ? "Email address copied." : copyStatus === "error" ? "Couldn't copy. You can select the address or open the email link." : ""}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="flex items-center gap-1.5 text-[10px] text-neutral-500"><MapPin size={12} aria-hidden="true" />{bio.location}</span>
+            <span className="flex items-center gap-1.5 text-xs text-muted"><MapPin size={12} aria-hidden="true" />{bio.location}</span>
             <a href={bio.socials.github} target="_blank" rel="noopener noreferrer" className="contact-social"><Github size={13} aria-hidden="true" />GitHub</a>
-            <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social"><Linkedin size={13} aria-hidden="true" />LinkedIn</a>
+            {bio.socials.linkedin?.match(/linkedin\.com\/in\/.+/) && <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social"><Linkedin size={13} aria-hidden="true" />LinkedIn</a>}
           </div>
         </motion.div>
 
         <motion.form {...reveal(0.1)} onSubmit={handleFormSubmit} aria-label="Send Jestin a message" aria-busy={contactStatus === "loading"} className="contact-form">
           <fieldset disabled={contactStatus === "loading"} className="min-w-0 space-y-4 disabled:opacity-60">
             <legend className="sr-only">Your message details</legend>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid sm:grid-cols-2 gap-4">
               <div className="contact-field">
                 <label htmlFor="contact-name">Name <span aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
                 <input id="contact-name" name="name" autoComplete="name" type="text" value={formData.name} onChange={handleFormInputChange} placeholder="Your name" required />
@@ -120,7 +118,7 @@ export default function Contact() {
             </div>
             <div className="contact-field">
               <label htmlFor="contact-message">Message <span aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
-              <textarea id="contact-message" name="message" value={formData.message} onChange={handleFormInputChange} rows={2} placeholder="A little about your idea..." required />
+              <textarea id="contact-message" name="message" value={formData.message} onChange={handleFormInputChange} rows={4} placeholder="A little about your idea..." required />
             </div>
           </fieldset>
           <div aria-live="polite" aria-atomic="true">
@@ -131,8 +129,8 @@ export default function Contact() {
             </AnimatePresence>
           </div>
           <div className="contact-actions mt-5 flex items-center justify-between gap-3">
-            <span className="text-[10px] text-neutral-500">* Required fields</span>
-            <motion.button type="submit" disabled={contactStatus === "loading"} whileHover={reduceMotion ? undefined : { y: -2 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }} className="hero-primary gap-3 disabled:cursor-wait disabled:opacity-60">
+            <span className="text-xs text-muted">* Required fields</span>
+            <motion.button type="submit" disabled={contactStatus === "loading"} whileHover={reduceMotion ? undefined : { y: -2 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }} className="primary gap-3 disabled:cursor-wait disabled:opacity-60">
               {contactStatus === "loading" ? "Sending..." : "Send message"}
               {contactStatus === "loading" ? <LoaderCircle size={13} className="animate-spin" aria-hidden="true" /> : <ArrowUpRight size={14} aria-hidden="true" />}
             </motion.button>

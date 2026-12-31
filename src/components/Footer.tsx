@@ -1,4 +1,5 @@
-import { ArrowUp, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import AdminDashboard from "./AdminDashboard";
+import { ArrowUp, Mail, Github, Linkedin } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
 
 interface FooterProps {
@@ -7,7 +8,7 @@ interface FooterProps {
 
 const footerLinks = [
   { id: "about", label: "About" },
-  { id: "projects", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "tech", label: "Toolkit" },
   { id: "blog", label: "Writing" },
 ];
@@ -15,26 +16,26 @@ const footerLinks = [
 export default function Footer({ onNavigate }: FooterProps) {
   const { bio } = useFirebase();
   return (
-    <footer id="footer" className="portfolio-footer px-6 sm:px-10 lg:px-12">
-      <div className="mx-auto max-w-6xl">
+    <footer id="footer" className="portfolio-footer">
+      <div className="wrap">
         <div className="footer-main">
           <button type="button" onClick={() => onNavigate("home")} aria-label="Jestin, back to top" className="group footer-brand inline-flex items-center gap-2.5 text-left">
-            <span className="footer-mark">J<span>.</span></span>
-            <span className="font-display text-sm font-medium text-neutral-800">Jestin<span className="mt-0.5 block font-sans text-[9px] font-normal tracking-normal text-neutral-500">Backend &amp; cloud engineering</span></span>
+            <img src="/mark.svg" alt="" width="32" />
+            <span className="font-display text-sm font-medium text-muted">Jestin<span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-muted">Backend &amp; cloud engineering</span></span>
           </button>
           <nav aria-label="Footer navigation" className="footer-navigation">
             {footerLinks.map(({ id, label }) => <button key={id} type="button" onClick={() => onNavigate(id)} className="footer-link">{label}</button>)}
           </nav>
           <div className="footer-socials">
             <a href={bio.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><Github size={15} aria-hidden="true" /></a>
-            <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><Linkedin size={15} aria-hidden="true" /></a>
-            <a href={`mailto:${bio.email}`} aria-label={`Email ${bio.name}`}><ArrowUpRight size={16} aria-hidden="true" /></a>
+            {bio.socials.linkedin?.match(/linkedin\.com\/in\/.+/) && <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><Linkedin size={15} aria-hidden="true" /></a>}
+            <a href={`mailto:${bio.email}`} aria-label={`Email ${bio.name}`}><Mail size={16} aria-hidden="true" /></a>
           </div>
         </div>
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} Jestin</span>
-          <span className="hidden text-[#8b947b] sm:block">Made with intention in {bio.location}.</span>
-          <button type="button" onClick={() => onNavigate("home")} className="group inline-flex min-h-10 items-center gap-2 transition-colors hover:text-[#506237]">Back to top<ArrowUp size={12} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5" /></button>
+          <AdminDashboard />
+          <button type="button" onClick={() => onNavigate("home")} className="group inline-flex min-h-10 items-center gap-2 transition-colors hover:text-accent">Back to top<ArrowUp size={12} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5" /></button>
         </div>
       </div>
     </footer>

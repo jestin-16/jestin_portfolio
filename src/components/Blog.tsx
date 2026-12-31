@@ -1,3 +1,4 @@
+import SectionHeading from "./SectionHeading";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useFirebase } from "../context/FirebaseContext";
@@ -64,56 +65,35 @@ export default function Blog() {
   };
 
   return (
-    <section id="blog" aria-labelledby="blog-heading" className="portfolio-section py-20 px-6 md:px-12 bg-white text-black border-t border-black/[0.08]">
-      
-      <div className="max-w-6xl mx-auto space-y-10">
-        
-        {/* Section Header with Zero-Pill Editorial Discipline */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="section-heading space-y-3">
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="section-kicker text-xs font-mono tracking-widest text-neutral-500 uppercase font-semibold"
-            >
-              06 · Articles &amp; Insights
-            </motion.div>
-
-            <h2 id="blog-heading" className="section-title text-3xl sm:text-4xl md:text-5xl font-display font-black text-black tracking-tight">
-              Technical Writing
-            </h2>
-
-            <p className="section-description text-neutral-600 text-xs sm:text-sm max-w-md font-sans leading-relaxed">
-              In-depth breakdowns on microservices, Spring Boot internals, and cloud deployments.
-            </p>
-          </div>
-
+    <section id="blog" aria-labelledby="blog-heading" className="portfolio-section">
+      <div className="wrap">
+        <div className="writing-heading">
+          <SectionHeading id="blog" label="06 / Writing" title="Technical articles" />
           {/* Search bar */}
-          <label className="blog-search flex items-center gap-2 bg-neutral-50 border border-black/10 rounded-full px-4 py-2.5 w-full md:max-w-xs focus-within:border-black transition-all">
-            <Search className="w-3.5 h-3.5 text-black shrink-0" />
+          <label className="blog-search flex items-center gap-2 bg-page border border-line rounded-lg px-4 py-3 w-full md:max-w-xs focus-within:border-accent transition-all">
+            <Search className="w-3.5 h-3.5 text-ink shrink-0" />
             <input
               aria-label="Search articles"
               type="text"
               placeholder="Search posts..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-transparent border-none text-xs text-black focus:outline-none w-full placeholder-neutral-400 font-sans"
+              className="bg-transparent border-none text-xs text-ink focus:outline-none w-full placeholder-quiet font-sans"
             />
           </label>
         </div>
 
         {/* Category toggles */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none font-mono">
+        <div className="blog-filters">
           {filterCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               aria-pressed={activeCategory === cat}
-              className={`px-3 py-1 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${
+              className={`px-3 py-1 text-xs font-medium capitalize transition-all cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-black text-white font-bold shadow-xs"
-                  : "bg-white border border-black/10 text-neutral-700 hover:text-black hover:border-black"
+                  ? "bg-accent text-page font-bold shadow-xs"
+                  : "bg-panel border border-line text-muted hover:text-ink hover:border-accent"
               }`}
             >
               {cat === "all" ? "All Posts" : `#${cat}`}
@@ -143,26 +123,26 @@ export default function Blog() {
               }}
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500">
-                  <span className="flex items-center gap-1.5 text-neutral-700 font-semibold">
-                    <Calendar className="w-3 h-3 text-black" />
+                <div className="flex items-center justify-between text-[11px] font-mono text-muted">
+                  <span className="flex items-center gap-1.5 text-muted font-semibold">
+                    <Calendar className="w-3 h-3 text-ink" />
                     {post.date}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-neutral-100 border border-black/5 text-neutral-800 uppercase text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-raised border border-line text-muted uppercase text-[10px] font-semibold">
                     {post.readTime}
                   </span>
                 </div>
 
-                <h3 className="text-base font-display font-bold text-black group-hover:underline transition-colors">
+                <h3 className="text-xl font-display font-bold text-ink group-hover:underline transition-colors">
                   {post.title}
                 </h3>
 
-                <p className="text-xs text-neutral-600 font-sans leading-relaxed line-clamp-2">
+                <p className="text-xs text-muted font-sans leading-relaxed ">
                   {post.summary}
                 </p>
               </div>
 
-              <div className="pt-4 flex items-center justify-between border-t border-black/[0.08] text-xs font-mono text-black font-semibold group-hover:translate-x-1 transition-transform">
+              <div className="pt-4 flex items-center justify-between mt-6 border-t border-line text-xs font-mono text-ink font-semibold group-hover:translate-x-1 transition-transform">
                 <span>Read Article</span>
                 <ChevronRight className="w-4 h-4" />
               </div>
@@ -191,35 +171,35 @@ export default function Blog() {
               aria-modal="true"
               aria-labelledby="article-dialog-title"
               ref={articleDialogRef}
-              className="bg-white border border-black/15 rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto relative text-black shadow-2xl"
+              className="bg-panel border border-line rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto relative text-ink shadow-2xl"
             >
               <button
                 onClick={() => setSelectedPost(null)}
                 aria-label="Close article"
-                className="absolute top-4 right-4 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 hover:text-black cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-full bg-raised hover:bg-line text-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono text-neutral-500">
+                <div className="flex items-center gap-2 text-xs font-mono text-muted">
                   <span>{selectedPost.date}</span>
                   <span>&bull;</span>
                   <span>{selectedPost.readTime}</span>
                 </div>
-                <h2 id="article-dialog-title" className="text-2xl font-display font-black text-black">
+                <h2 id="article-dialog-title" className="text-2xl font-display font-black text-ink">
                   {selectedPost.title}
                 </h2>
               </div>
 
-              <div className="text-xs sm:text-sm text-neutral-700 font-sans leading-relaxed whitespace-pre-line">
+              <div className="text-xs sm:text-sm text-muted font-sans leading-relaxed whitespace-pre-line">
                 {selectedPost.content}
               </div>
 
-              <div className="pt-4 border-t border-black/[0.08] flex items-center justify-between">
+              <div className="pt-4 border-t border-line flex items-center justify-between">
                 <button
                   onClick={handleShare}
-                  className="px-4 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-mono text-black flex items-center gap-2 cursor-pointer border border-black/10"
+                  className="px-4 py-2 rounded-full bg-raised hover:bg-line text-xs font-mono text-ink flex items-center gap-2 cursor-pointer border border-line"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>{hasCopied ? "Link Copied!" : "Share Link"}</span>
@@ -227,7 +207,7 @@ export default function Blog() {
 
                 <button
                   onClick={() => setSelectedPost(null)}
-                  className="px-5 py-2 rounded-full bg-black text-white hover:bg-neutral-800 font-heading font-bold text-xs cursor-pointer"
+                  className="px-5 py-2 rounded-full bg-accent text-page hover:bg-violet-800 font-heading font-bold text-xs cursor-pointer"
                 >
                   Close
                 </button>
