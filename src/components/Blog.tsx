@@ -5,12 +5,38 @@ import type { BlogPost } from "../types";
 import SectionHeading from "./SectionHeading";
 
 const topics = {
+  git: "Git",
   microservices: "Microservices",
   springboot: "Spring Boot",
   docker: "Docker",
   kubernetes: "Kubernetes",
   ai: "AI",
 };
+
+function hasMediumLink(post: BlogPost) {
+  return post.mediumUrl?.startsWith("https://medium.com/");
+}
+
+function MergeIllustration() {
+  return (
+    <svg className="merge-illustration" viewBox="0 0 320 160" fill="none" aria-hidden="true">
+      <g strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M56 108 112 52H208L264 108" stroke="var(--mint)" />
+        <path d="M16 108H304" stroke="currentColor" />
+        <g fill="white" stroke="currentColor">
+          <rect x="45" y="97" width="22" height="22" rx="4" />
+          <rect x="149" y="97" width="22" height="22" rx="4" />
+          <rect x="250" y="94" width="28" height="28" rx="5" fill="currentColor" />
+        </g>
+        <path d="m257 108 5 5 9-10" stroke="white" strokeWidth="3" />
+        <g fill="white" stroke="var(--mint)">
+          <rect x="101" y="41" width="22" height="22" rx="4" />
+          <rect x="197" y="41" width="22" height="22" rx="4" />
+        </g>
+      </g>
+    </svg>
+  );
+}
 
 export default function Blog() {
   const { blogPosts } = useFirebase();
@@ -29,7 +55,7 @@ export default function Blog() {
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("article");
     const linkedPost = blogPosts.find(post => post.id === id);
-    if (linkedPost) setSelectedPost(linkedPost);
+    if (linkedPost && !hasMediumLink(linkedPost)) setSelectedPost(linkedPost);
   }, [blogPosts]);
 
   useEffect(() => {
@@ -58,6 +84,28 @@ export default function Blog() {
     }
   };
 
+  const feature = blogPosts[0];
+  if (blogPosts.length === 1 && hasMediumLink(feature)) {
+    return (
+      <section id="blog" aria-labelledby="blog-heading" className="portfolio-section">
+        <article className="wrap featured-post">
+          <div>
+            <p className="kicker">06 / Writing</p>
+            <h2 id="blog-heading">{feature.title}</h2>
+            <p className="description">{feature.summary}</p>
+            <div className="publication">
+              <a className="text-link" href={feature.mediumUrl} target="_blank" rel="noopener noreferrer">
+                Read on Medium <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+              <span>{feature.date} · {feature.readTime}</span>
+            </div>
+          </div>
+          {feature.category === "git" && <div className="merge-art"><MergeIllustration /></div>}
+        </article>
+      </section>
+    );
+  }
+
   return (
     <section id="blog" aria-labelledby="blog-heading" className="portfolio-section">
       <div className="wrap">
@@ -82,7 +130,13 @@ export default function Blog() {
             <article key={post.id}>
               <div className="post-meta"><span>{post.date}</span><span>{post.readTime}</span></div>
               <div>
-                <h3><button onClick={() => setSelectedPost(post)}>{post.title}</button></h3>
+                <h3>
+                  {hasMediumLink(post) ? (
+                    <a href={post.mediumUrl} target="_blank" rel="noopener noreferrer">{post.title}<span className="sr-only"> on Medium</span></a>
+                  ) : (
+                    <button onClick={() => setSelectedPost(post)}>{post.title}</button>
+                  )}
+                </h3>
                 <p className="description">{post.summary}</p>
               </div>
               <ArrowUpRight aria-hidden="true" />

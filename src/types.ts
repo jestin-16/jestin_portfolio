@@ -48,10 +48,11 @@ export interface ExperienceItem {
 export interface BlogPost {
   id: string;
   title: string;
-  category: "microservices" | "springboot" | "docker" | "kubernetes" | "ai";
+  category: "git" | "microservices" | "springboot" | "docker" | "kubernetes" | "ai";
   summary: string;
   date: string;
   readTime: string;
+  mediumUrl?: string;
   content: string;
 }
 

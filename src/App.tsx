@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { MotionConfig, useReducedMotion } from "motion/react";
-import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, MotionConfig, useReducedMotion } from "motion/react";
+import { ArrowUp, ArrowUpRight, BriefcaseBusiness, GraduationCap, House, Layers, LayoutGrid, Menu, NotebookPen, UserRound, X } from "lucide-react";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import About from "./components/About";
@@ -13,17 +13,18 @@ import ChatBot from "./components/ChatBot";
 import Footer from "./components/Footer";
 
 const navigation = [
-  { id: "home", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
-  { id: "services", label: "Services" },
-  { id: "tech", label: "Toolkit" },
-  { id: "experience", label: "Journey" },
-  { id: "blog", label: "Writing" },
+  { id: "home", label: "Home", icon: House },
+  { id: "projects", label: "Projects", icon: LayoutGrid },
+  { id: "about", label: "About", icon: UserRound },
+  { id: "services", label: "Services", icon: BriefcaseBusiness },
+  { id: "tech", label: "Toolkit", icon: Layers },
+  { id: "experience", label: "Journey", icon: GraduationCap },
+  { id: "blog", label: "Writing", icon: NotebookPen },
 ];
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
   const [activeSection, setActiveSection] = useState("home");
   const reduceMotion = useReducedMotion();
 
@@ -49,13 +50,23 @@ export default function App() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggle.current?.focus();
+      }
     };
+    const desktop = window.matchMedia("(min-width: 941px)");
+    const closeMenu = () => setMenuOpen(false);
+    desktop.addEventListener("change", closeMenu);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      desktop.removeEventListener("change", closeMenu);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   const navigateTo = (id: string) => {
+    if (menuOpen) menuToggle.current?.focus();
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth" });
   };
@@ -63,23 +74,33 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div id="app-root">
-        <header id="navbar">
-          <div className="wrap nav-content">
+        <header id="navbar" onBlur={event => {
+          if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+        }}>
+          <div className="nav-content">
             <button className="brand" onClick={() => navigateTo("home")} aria-label="Jestin, back to top">
               <img src="/mark.svg" width="32" height="28" alt="" />
               <span>Jestin<span>.</span></span>
             </button>
+            <button ref={menuToggle} className="nav-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-controls="navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
+              {menuOpen ? <X size={21} /> : <Menu size={21} />}
+            </button>
             <nav id="navigation" aria-label="Main navigation" className={menuOpen ? "open" : ""}>
-              {navigation.map(({ id, label }) => (
+              {navigation.map(({ id, label, icon: Icon }) => (
                 <button key={id} onClick={() => navigateTo(id)} aria-current={activeSection === id ? "location" : undefined}>
+                  {activeSection === id && (
+                    <motion.span className="nav-highlight" aria-hidden="true" layoutId="current-section"
+                      transition={{ type: "spring", stiffness: 480, damping: 38 }} />
+                  )}
+                  <Icon size={19} aria-hidden="true" />
                   {label}
                 </button>
               ))}
             </nav>
-            <button className="nav-contact" onClick={() => navigateTo("contact")}>Let’s talk <ArrowUpRight size={17} /></button>
-            <button className="nav-toggle" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-controls="navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
-              {menuOpen ? <X /> : <Menu />}
+            <button className="nav-contact" onClick={() => navigateTo("contact")}
+              aria-current={activeSection === "contact" ? "location" : undefined}>
+              Let’s talk <ArrowUpRight size={17} aria-hidden="true" />
             </button>
           </div>
         </header>

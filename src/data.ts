@@ -298,30 +298,13 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: "microservices-patterns",
-    title: "Running Spring Boot microservices in Docker",
-    category: "microservices",
-    summary: "How a gateway finds services and handles failures when containers restart.",
-    date: "April 18, 2026",
-    readTime: "1 min read",
-    content: "When a container restarts, its address can change. A gateway that stores that address directly can keep sending requests to a container that no longer exists. With service discovery, the gateway looks up a service by name and routes traffic to a running instance.\n\nI separate the Maven build from the runtime in a multi-stage Dockerfile. That keeps build tools out of the final image. A circuit breaker at the gateway also limits repeated calls to a failing service while it recovers."
-  },
-  {
-    id: "spring-api-hardening",
-    title: "JWT authentication in Spring Security",
-    category: "springboot",
-    summary: "Where token validation and role checks fit in the Spring Security filter chain.",
-    date: "May 9, 2026",
-    readTime: "1 min read",
-    content: "A request reaches the Spring Security filter chain before it reaches a controller. A OncePerRequestFilter can read the bearer token, validate it, and put the authenticated identity in the security context.\n\nAuthentication and authorization answer different questions. A valid token identifies the caller. The access rules for an endpoint decide whether that caller can read a record or change it."
-  },
-  {
-    id: "docker-kubernetes-workflow",
-    title: "Running Spring services locally with Minikube",
-    category: "kubernetes",
-    summary: "How local images, configuration, and Ingress routes fit together in a test cluster.",
-    date: "May 22, 2026",
-    readTime: "1 min read",
-    content: "A local Docker build and a Minikube cluster can use different image stores. If a pod cannot find an image that exists on the laptop, I check which store the cluster is using before changing the deployment.\n\nOnce the image is available to Minikube, I keep configuration separate from the image and route traffic through a Service. An Ingress rule then gives the local app a stable address while the pods change during a rollout."
+    id: "git-conflicts",
+    title: "Git Conflicts: When Two Good Changes Collide",
+    category: "git",
+    summary: "Two developers edit the same sign-up button. I walk through how they resolve the merge conflict and keep what matters from both changes.",
+    date: "Dec 10, 2026",
+    readTime: "3 min read",
+    mediumUrl: "https://medium.com/@jestinshaji777/git-conflicts-when-two-good-changes-collide-bfdc7906439a",
+    content: ""
   }
 ];

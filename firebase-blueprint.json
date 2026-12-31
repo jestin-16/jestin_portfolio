@@ -85,6 +85,7 @@
         "summary": { "type": "string" },
         "date": { "type": "string" },
         "readTime": { "type": "string" },
+        "mediumUrl": { "type": "string", "format": "uri" },
         "content": { "type": "string" }
       },
       "required": ["id", "title", "category", "summary", "content"]

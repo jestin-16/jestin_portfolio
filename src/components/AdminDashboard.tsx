@@ -968,6 +968,7 @@ export default function AdminDashboard() {
                                   onChange={(e) => setEditingBlog({...editingBlog, category: e.target.value as any})}
                                   className="w-full bg-panel border border-line rounded-lg px-3 py-2 text-xs text-ink"
                                 >
+                                  <option value="git">Git</option>
                                   <option value="microservices">Microservices</option>
                                   <option value="springboot">Spring Boot</option>
                                   <option value="docker">Docker</option>
@@ -998,6 +999,18 @@ export default function AdminDashboard() {
                             </div>
 
                             <div className="space-y-1">
+                              <label className="text-[10px] font-mono text-quiet uppercase font-bold" htmlFor="medium-url">Medium link (optional)</label>
+                              <input
+                                id="medium-url"
+                                type="url"
+                                pattern="https://medium[.]com/.+"
+                                placeholder="https://medium.com/…"
+                                value={editingBlog.mediumUrl ?? ""}
+                                onChange={(e) => setEditingBlog({ ...editingBlog, mediumUrl: e.target.value })}
+                                className="w-full bg-page border border-line rounded-lg px-3 py-2 text-xs text-ink"
+                              />
+                            </div>
+                            <div className="space-y-1" hidden={!!editingBlog.mediumUrl}>
                               <label className="text-[10px] font-mono text-quiet uppercase font-bold">Article MD Content</label>
                               <textarea 
                                 rows={8}

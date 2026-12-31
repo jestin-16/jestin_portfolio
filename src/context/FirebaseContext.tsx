@@ -168,15 +168,14 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // 5. Sync BlogPosts Collection
     const blogPostsColRef = collection(db, "blogPosts");
     const unsubBlogs = onSnapshot(blogPostsColRef, (snapshot) => {
-      if (!snapshot.empty) {
-        const list: BlogPost[] = [];
-        snapshot.forEach((doc) => {
-          list.push(doc.data() as BlogPost);
-        });
-        setBlogPosts(list.sort((a, b) => b.date.localeCompare(a.date)));
-      } else {
-        setBlogPosts(BLOG_POSTS);
-      }
+      // Older databases can still contain the original sample posts.
+      const samples = new Set(["microservices-patterns", "spring-api-hardening", "docker-kubernetes-workflow"]);
+      const posts = new Map(BLOG_POSTS.map(post => [post.id, post]));
+      snapshot.forEach(doc => {
+        const post = doc.data() as BlogPost;
+        if (!samples.has(post.id)) posts.set(post.id, post);
+      });
+      setBlogPosts([...posts.values()]);
       setLoading(false);
     }, (error) => {
       console.warn("BlogPosts collection subscription failed, using local fallback:", error);
