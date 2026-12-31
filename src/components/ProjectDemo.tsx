@@ -10,7 +10,7 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
   const [eventSlots, setEventSlots] = useState<boolean[]>([
     true, false, false, true, false, true, false, false
   ]);
-  const [eventBookingLog, setEventBookingLog] = useState<string>("Click slots below to toggle ACID locking constraints.");
+  const [eventBookingLog, setEventBookingLog] = useState<string>("Select a date to reserve it or cancel a booking.");
 
   const [jenkinsLogs, setJenkinsLogs] = useState<string[]>([]);
   const [jenkinsStatus, setJenkinsStatus] = useState<"idle" | "building" | "success">("idle");
@@ -76,13 +76,13 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
   // Run simulated processes on component mounting
   useEffect(() => {
     if (jenkinsStatus === "building") {
-      setJenkinsLogs(["[INFO] Initializing dynamic pipeline hook...", "[INFO] Fetching main branch update..."]);
+      setJenkinsLogs(["[INFO] Received a GitHub webhook.", "[INFO] Fetching main branch update..."]);
       const t1 = setTimeout(() => {
         setJenkinsLogs(prev => [
           ...prev,
-          "[INFO] Pulled code successfully from Remote.",
-          "[MAVEN] Clean package: Running test framework suite...",
-          "[MAVEN] Active Unit Tests: 14/14 tests passed successfully."
+          "[INFO] Checked out the latest commit.",
+          "[MAVEN] Running unit tests…",
+          "[MAVEN] All 14 tests passed."
         ]);
       }, 1000);
       const t2 = setTimeout(() => {
@@ -90,13 +90,13 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
         if (deploymentTarget === "Minikube") {
           platformLog = "[K8S] Dynamic rolling upgrade command dispatched to local Minikube cluster nodes.";
         } else if (deploymentTarget === "AWS EKS") {
-          platformLog = "[AWS] Dispatching production Helm charts over target AWS EKS multi-AZ spot nodegroups.";
+          platformLog = "[AWS] Applying the Helm chart to Amazon EKS.";
         } else {
-          platformLog = "[GCP] Dispatching container manifest layout descriptor to Serverless Cloud Run service entrypoint.";
+          platformLog = "[GCP] Creating a new Cloud Run revision.";
         }
         setJenkinsLogs(prev => [
           ...prev,
-          "[DOCKER] Packing target payload into alpine-java-jre image layer",
+          "[DOCKER] Building the application image.",
           "[DOCKER] Syncing artifacts -> Docker Hub Registry [jestinshaji/spring-node]",
           platformLog
         ]);
@@ -104,11 +104,11 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
       const t3 = setTimeout(() => {
         let successLog = "";
         if (deploymentTarget === "Minikube") {
-          successLog = "[SUCCESS] Local cluster rolling update complete! 0-downtime transition secured under 1.2s.";
+          successLog = "[SUCCESS] Minikube rollout complete. All replicas are ready.";
         } else if (deploymentTarget === "AWS EKS") {
-          successLog = "[SUCCESS] High-availability multi-region EKS traffic balance verified! Scaled nodes stable under high load.";
+          successLog = "[SUCCESS] EKS rollout complete. All replicas are ready.";
         } else {
-          successLog = "[SUCCESS] Cloud Run revision traffic routing 100% updated dynamically. Cold starts bypassed successfully!";
+          successLog = "[SUCCESS] Cloud Run is sending all traffic to the new revision.";
         }
         setJenkinsLogs(prev => [
           ...prev,
@@ -142,8 +142,8 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
     const randomMachine = labMachines[Math.floor(Math.random() * labMachines.length)];
     setLastAllocatedSeat(randomMachine);
     setAllocationLog([
-      `[AUTH] Barcode '${barcodeInput}' decrypted & securely authenticated.`,
-      `[NODEALLOC] Target Grid: '${selectedLaboratory}' selected. Recounting current density factor...`,
+      `[AUTH] Barcode '${barcodeInput}' accepted.`,
+      `[NODEALLOC] Target Grid: '${selectedLaboratory}' selected. Checking availability…`,
       `[RESERVED] Session active. Device assigned -> Station: ${randomMachine}.`
     ]);
   };
@@ -156,9 +156,9 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
 
     const dateNum = 24 + index;
     if (isNowReserved) {
-      setEventBookingLog(`[TX_OK] May ${dateNum} secured. SERIALIZABLE lock acquired, database sequence updated.`);
+      setEventBookingLog(`[TX_OK] May ${dateNum} reserved. Booking saved.`);
     } else {
-      setEventBookingLog(`[TX_RELEASE] May ${dateNum} released. Row lock de-allocated. Shared buffers reclaimed.`);
+      setEventBookingLog(`[TX_RELEASE] May ${dateNum} is available again. Booking canceled.`);
     }
   };
 
@@ -193,25 +193,25 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
     <div className="simulation">
       {/* Simulation Module 0: OpsPilot Multi-tenant Orchestrator */}
       {proj.id === "opspilot" && (
-        <div className="w-full h-full flex flex-col font-mono text-[11px] text-muted p-6 bg-[#faf9fd] space-y-4 min-h-[280px]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="w-full h-full flex flex-col font-sans text-sm text-muted p-6 bg-page space-y-4 min-h-[280px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-cyan-500/80 animate-pulse" />
-              <span className="w-2.5 h-2.5 rounded-full bg-indigo-500/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-500/80" />
-              <span className="text-ink text-[11px] ml-2 font-black uppercase tracking-widest block">
-                OpsPilot K8s Multitenancy Control
+              <span className="w-2.5 h-2.5 rounded-full bg-sky-500/80" />
+              <span className="w-2.5 h-2.5 rounded-full bg-accent/80" />
+              <span className="text-ink text-sm ml-2 font-semibold block">
+                Pod deployment
               </span>
             </div>
-            <span className="text-[11px] text-emerald-800 font-bold bg-emerald-50 border border-[#22c55e]/20 px-2.5 py-1 rounded">
-              CLUSTER ACTIVE
+            <span className="text-sm text-emerald-800 font-bold bg-emerald-50 border border-[#22c55e]/20 px-2.5 py-1 rounded">
+              Cluster active
             </span>
           </div>
 
           {/* Top inputs */}
           <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] items-center justify-between gap-3 bg-panel p-3 rounded-xl border border-line">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] text-muted font-bold uppercase tracking-widest shrink-0">Namespace:</span>
+              <span className="text-sm text-muted font-bold shrink-0">Namespace</span>
               <select
                 aria-label="Namespace" value={selectedNamespace}
                 onChange={(e) => {
@@ -219,29 +219,29 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
                   setTenantLog([`[INFO] Switched context to namespace: ${e.target.value}`]);
                 }}
                 disabled={isDeployingTenant}
-                className="bg-page text-[11px] text-cyan-800 font-bold uppercase outline-none cursor-pointer border border-line rounded px-2 py-1 w-full"
+                className="bg-page text-sm text-cyan-800 font-bold cursor-pointer border border-line rounded px-2 py-1 w-full"
               >
-                <option value="student-app-1">student-proj-alpha</option>
-                <option value="student-app-2">student-proj-beta</option>
-                <option value="student-app-3">student-proj-gamma</option>
+                <option value="student-app-1">student-app-1</option>
+                <option value="student-app-2">student-app-2</option>
+                <option value="student-app-3">student-app-3</option>
               </select>
             </div>
 
             <div className="flex items-center justify-center gap-3">
-              <span className="text-[11px] text-muted font-bold uppercase tracking-widest">Replicas:</span>
+              <span className="text-sm text-muted font-bold">Replicas</span>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setReplicaCount(prev => Math.max(1, prev - 1))}
+                  aria-label="Decrease replicas" onClick={() => setReplicaCount(prev => Math.max(1, prev - 1))}
                   disabled={isDeployingTenant || replicaCount <= 1}
-                  className="bg-raised hover:bg-line border border-line text-ink w-5 h-5 rounded flex items-center justify-center text-xs font-bold disabled:opacity-30 cursor-pointer"
+                  className="bg-raised hover:bg-line border border-line text-ink w-5 h-5 rounded flex items-center justify-center text-sm font-bold disabled:opacity-30 cursor-pointer"
                 >
                   -
                 </button>
-                <span className="text-xs font-bold text-ink w-4 text-center">{replicaCount}</span>
+                <span className="text-sm font-bold text-ink w-4 text-center">{replicaCount}</span>
                 <button
-                  onClick={() => setReplicaCount(prev => Math.min(5, prev + 1))}
+                  aria-label="Increase replicas" onClick={() => setReplicaCount(prev => Math.min(5, prev + 1))}
                   disabled={isDeployingTenant || replicaCount >= 5}
-                  className="bg-raised hover:bg-line border border-line text-ink w-5 h-5 rounded flex items-center justify-center text-xs font-bold disabled:opacity-30 cursor-pointer"
+                  className="bg-raised hover:bg-line border border-line text-ink w-5 h-5 rounded flex items-center justify-center text-sm font-bold disabled:opacity-30 cursor-pointer"
                 >
                   +
                 </button>
@@ -251,19 +251,19 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
             <button
               onClick={() => setIsDeployingTenant(true)}
               disabled={isDeployingTenant}
-              className="bg-accent hover:bg-violet-800 text-page px-3 py-1.5 rounded text-[11px] font-black tracking-widest cursor-pointer disabled:opacity-40 uppercase h-full flex items-center justify-center"
+              className="bg-accent hover:bg-accent-hover text-panel px-3 py-1.5 rounded text-sm font-semibold cursor-pointer disabled:opacity-40 h-full flex items-center justify-center"
             >
-              {isDeployingTenant ? "Deploying..." : "Deploy Tenant Pods"}
+              {isDeployingTenant ? "Deploying..." : "Deploy pods"}
             </button>
           </div>
 
           {/* Middle panel with telemetry bars */}
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-panel border border-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[11px] text-muted uppercase font-black">CPU QUOTA UTILIZATION</span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-sm font-bold text-ink">{(cpuUsage * (replicaCount / 2)).toFixed(1)}%</span>
-                <span className="text-[11px] text-muted">of 2.0 vCPU max</span>
+              <span className="text-sm text-muted font-semibold">CPU usage</span>
+              <div className="flex flex-wrap items-baseline gap-x-2 mt-1">
+                <span className="text-sm font-bold text-ink whitespace-nowrap">{(cpuUsage * (replicaCount / 2)).toFixed(1)}%</span>
+                <span className="text-sm text-muted">of 2 vCPU</span>
               </div>
               <div className="w-full bg-raised h-1.5 rounded-full overflow-hidden mt-2">
                 <motion.div
@@ -275,14 +275,14 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
             </div>
 
             <div className="bg-panel border border-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[11px] text-muted uppercase font-black">MEM QUOTA UTILIZATION</span>
-              <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-sm font-bold text-ink">{(memUsage * (replicaCount / 2.5)).toFixed(1)}%</span>
-                <span className="text-[11px] text-muted">of 4.0 GiB max</span>
+              <span className="text-sm text-muted font-semibold">Memory usage</span>
+              <div className="flex flex-wrap items-baseline gap-x-2 mt-1">
+                <span className="text-sm font-bold text-ink whitespace-nowrap">{(memUsage * (replicaCount / 2.5)).toFixed(1)}%</span>
+                <span className="text-sm text-muted">of 4 GiB</span>
               </div>
               <div className="w-full bg-raised h-1.5 rounded-full overflow-hidden mt-2">
                 <motion.div
-                  className="bg-gradient-to-r from-purple-400 to-purple-500 h-full"
+                  className="bg-gradient-to-r from-blue-400 to-accent h-full"
                   animate={{ width: `${Math.min(100, memUsage * (replicaCount / 2.5))}%` }}
                   transition={{ type: "spring", stiffness: 60 }}
                 />
@@ -291,11 +291,11 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
           </div>
 
           {/* Lower terminal */}
-          <div className="flex-1 bg-panel rounded-xl border border-line p-4 overflow-y-auto space-y-1.5 text-[11px] max-h-[110px] scrollbar-none">
+          <div className="flex-1 bg-panel rounded-xl border border-line p-4 overflow-y-auto space-y-1.5 text-sm max-h-[180px] font-mono">
             {tenantLog.length === 0 ? (
               <div className="h-full flex flex-col justify-center items-center text-center text-muted font-sans py-4">
                 <Terminal className="w-5 h-5 opacity-20 mb-1" />
-                <span>Select a tenant namespace & replica count, then click Deploy Tenant Pods.</span>
+                <span>Choose a namespace and replica count, then deploy the pods to see the log.</span>
               </div>
             ) : (
               tenantLog.map((log, lidx) => (
@@ -321,18 +321,18 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
 
       {/* Simulation Module 1: CI/CD Pipeline */}
       {proj.id === "microservices-cicd" && (
-        <div className="w-full h-full flex flex-col font-mono text-xs text-muted p-6 bg-[#faf9fd] space-y-4 min-h-[280px]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
+        <div className="w-full h-full flex flex-col font-sans text-sm text-muted p-6 bg-page space-y-4 min-h-[280px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-neutral-800" />
               <span className="w-2.5 h-2.5 rounded-full bg-neutral-700" />
               <span className="w-2.5 h-2.5 rounded-full bg-neutral-600" />
-              <span className="text-muted text-[11px] ml-2 font-black uppercase tracking-widest block">
-                Jenkins Kubernetes Orchestrator Sandbox
+              <span className="text-muted text-sm ml-2 font-semibold block">
+                Jenkins pipeline
               </span>
             </div>
-            <span className="text-[11px] text-muted font-bold bg-raised px-2.5 py-1 rounded border border-line">
-              V2.414 LTS
+            <span className="text-sm text-muted font-bold bg-raised px-2.5 py-1 rounded border border-line">
+              Simulation
             </span>
           </div>
 
@@ -341,33 +341,33 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
             <button
               onClick={handleRunPipeline}
               disabled={jenkinsStatus === "building"}
-              className="bg-accent hover:bg-violet-800 text-page px-4 py-2 rounded-lg text-[11px] font-black tracking-widest transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-md"
+              className="bg-accent hover:bg-accent-hover text-panel px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-md"
             >
               <Play className="w-3 h-3" />
-              {jenkinsStatus === "building" ? "EXECUTING HOOK..." : "TRIGGER PIPELINE RELEASE"}
+              {jenkinsStatus === "building" ? "Building…" : "Run pipeline"}
             </button>
 
             <div className="flex items-center gap-1 bg-page px-2 py-1 border border-line rounded-lg">
-              <span className="text-[11px] text-muted font-bold uppercase tracking-widest">Platform:</span>
+              <span className="text-sm text-muted font-bold">Platform</span>
               <select
                 aria-label="Platform" value={deploymentTarget}
                 onChange={(e) => setDeploymentTarget(e.target.value as any)}
                 disabled={jenkinsStatus === "building"}
-                className="bg-transparent text-[11px] text-cyan-800 font-bold uppercase outline-none cursor-pointer border-none p-0.5"
+                className="bg-transparent text-sm text-cyan-800 font-bold cursor-pointer border-none p-0.5"
               >
                 <option value="Minikube" className="bg-page text-ink">Minikube (Local)</option>
-                <option value="AWS EKS" className="bg-page text-ink">AWS EKS (Secure Cloud)</option>
+                <option value="AWS EKS" className="bg-page text-ink">AWS EKS</option>
                 <option value="Cloud Run" className="bg-page text-ink">GCP Cloud Run</option>
               </select>
             </div>
           </div>
 
           {/* Internal Terminal Output */}
-          <div className="flex-1 bg-panel rounded-xl border border-line p-4 overflow-y-auto space-y-2 text-[11px] scrollbar-none">
+          <div className="flex-1 bg-panel rounded-xl border border-line p-4 overflow-y-auto space-y-2 text-sm scrollbar-none">
             {jenkinsStatus === "idle" && (
               <div className="h-full flex flex-col justify-center items-center text-center text-muted font-sans">
                 <Terminal className="w-7 h-7 opacity-20 mb-2" />
-                <span>Click "TRIGGER PIPELINE RELEASE" to simulate docker layer triggers and rolling deployments.</span>
+                <span>Choose a platform and run the pipeline to see each build and deployment step.</span>
               </div>
             )}
 
@@ -393,13 +393,13 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
 
       {/* Simulation Module 2: Lab Automation Seating */}
       {proj.id === "lab-automation" && (
-        <div className="w-full h-full flex flex-col font-mono text-xs text-muted p-6 bg-[#faf9fd] space-y-4 min-h-[280px]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <span className="text-[11px] text-muted font-black uppercase tracking-widest">
-              Device Checkin & Attendance Registry System
+        <div className="w-full h-full flex flex-col font-sans text-sm text-muted p-6 bg-page space-y-4 min-h-[280px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <span className="text-sm text-muted font-semibold">
+              Lab check-in
             </span>
-            <span className="text-[11px] text-muted font-bold">
-              Node Server Ready
+            <span className="text-sm text-muted font-bold">
+              Ready
             </span>
           </div>
 
@@ -407,30 +407,30 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-2">
-                <label className="text-[11px] text-muted uppercase font-black tracking-widest">
-                  RFID BADGE NO:
+                <label htmlFor="student-id" className="text-sm text-muted font-semibold">
+                  Student ID
                 </label>
                 <input
                   type="text"
-                  aria-label="RFID badge number" value={barcodeInput}
+                  id="student-id" value={barcodeInput}
                   onChange={(e) => setBarcodeInput(e.target.value)}
-                  className="bg-panel border border-line px-3 py-1.5 rounded-lg text-xs text-ink max-w-[140px] font-mono focus:border-cyan-500/30 outline-none"
+                  className="bg-panel border border-line px-3 py-1.5 rounded-lg text-sm text-ink max-w-[154px] font-mono focus:border-accent"
                 />
               </div>
 
               <button
                 onClick={handleBarcodeScan}
-                className="px-4 py-2 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 hover:from-purple-500/20 hover:to-indigo-500/20 text-purple-800 border border-purple-500/20 hover:border-purple-500/40 rounded-lg text-[11px] font-bold tracking-widest cursor-pointer uppercase transition-all"
+                className="px-4 py-2 bg-raised hover:bg-blue-100 text-accent border border-accent/20 hover:border-accent/40 rounded-lg text-sm font-bold cursor-pointer transition-all"
               >
-                Scan Student ID
+                Scan ID
               </button>
 
               <div className="flex items-center gap-1 bg-page px-2 py-1 border border-line rounded-lg">
-                <span className="text-[11px] text-muted font-bold uppercase tracking-widest">Lab:</span>
+                <span className="text-sm text-muted font-bold">Lab</span>
                 <select
                   aria-label="Laboratory" value={selectedLaboratory}
                   onChange={(e) => setSelectedLaboratory(e.target.value as any)}
-                  className="bg-transparent text-[11px] text-cyan-800 font-bold uppercase outline-none cursor-pointer border-none p-0.5"
+                  className="bg-transparent text-sm text-cyan-800 font-bold cursor-pointer border-none p-0.5"
                 >
                   <option value="MCA Lab 3" className="bg-page text-ink">MCA Computing Lab 3</option>
                   <option value="B.Tech DSP" className="bg-page text-ink">Aeronautics DSP Lab 1</option>
@@ -442,17 +442,17 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
             {/* Seating Assignment Visual Matrix */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
               <div className="sm:col-span-5 bg-panel border border-line rounded-xl p-4 flex flex-col justify-center items-center text-center">
-                <span className="text-[11px] text-muted block uppercase font-bold tracking-widest">ALLOCATED STATION</span>
-                <span className="text-xl font-black text-ink mt-2">
-                  {lastAllocatedSeat ? lastAllocatedSeat : "WAITING DISPATCH"}
+                <span className="text-sm text-muted block font-bold">Assigned computer</span>
+                <span className="text-xl font-semibold text-ink mt-2">
+                  {lastAllocatedSeat ? lastAllocatedSeat : "Waiting for scan"}
                 </span>
                 <div className="w-2 h-2 rounded-full mt-3 bg-neutral-600 animate-pulse" />
               </div>
 
-              <div className="sm:col-span-7 bg-panel border border-line rounded-xl p-3 text-[11px] h-20 overflow-y-auto space-y-1">
+              <div className="sm:col-span-7 bg-panel border border-line rounded-xl p-3 text-sm h-20 overflow-y-auto space-y-1">
                 {allocationLog.length === 0 ? (
                   <span className="text-muted block text-center pt-4 font-sans italic">
-                    Submit or edit an ID scan above to trigger allocation database pipelines.
+                    Choose a lab and scan the sample ID to assign a computer.
                   </span>
                 ) : (
                   allocationLog.map((log, iidx) => (
@@ -469,18 +469,18 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
 
       {/* Simulation Module 3: Event Booking */}
       {proj.id === "event-management" && (
-        <div className="w-full h-full flex flex-col font-mono text-xs text-muted p-6 bg-[#faf9fd] space-y-4 min-h-[280px]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <span className="text-[11px] text-muted font-bold uppercase tracking-widest font-black">
-              PostgreSQL Transaction Schedules Node
+        <div className="w-full h-full flex flex-col font-sans text-sm text-muted p-6 bg-page space-y-4 min-h-[280px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <span className="text-sm text-muted font-semibold">
+              Event calendar
             </span>
-            <span className="text-cyan-800 text-[11px] font-bold bg-page px-2.5 py-1 rounded border border-line">
-              ACID Transaction Map (Click to Toggle)
+            <span className="text-cyan-800 text-sm font-bold bg-page px-2.5 py-1 rounded border border-line">
+              May 24–31
             </span>
           </div>
 
           {/* Calendar visual booking slots */}
-          <div className="grid grid-cols-4 gap-2 text-center text-[11px] flex-1">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-sm flex-1">
             {eventSlots.map((isReserved, i) => {
               const dateNum = 24 + i;
 
@@ -494,12 +494,12 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
                       : "bg-emerald-50 border-emerald-500/10 text-emerald-800 hover:bg-emerald-100 hover:border-emerald-500/30"
                   }`}
                 >
-                  <span className="text-[11px] font-mono block opacity-60">MAY {dateNum}</span>
-                  <div className="text-xs font-black leading-none py-1.5 font-sans tracking-wide">
-                    {isReserved ? "RESERVED" : "VACANT"}
+                  <span className="text-sm font-mono block">May {dateNum}</span>
+                  <div className="text-sm font-semibold leading-none py-1.5 font-sans tracking-wide">
+                    {isReserved ? "Reserved" : "Available"}
                   </div>
-                  <span className="text-[7.5px] opacity-40 block tracking-wider uppercase font-black">
-                    {isReserved ? "ROW LOCK" : "RESERVE"}
+                  <span className="text-sm underline underline-offset-2">
+                    {isReserved ? "Cancel" : "Reserve"}
                   </span>
                 </button>
               );
@@ -507,7 +507,7 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
           </div>
 
           {/* Interactive transaction audit log display */}
-          <div className="p-2 px-3 rounded-lg bg-page border border-line text-[11px] text-muted leading-relaxed font-mono flex items-center gap-1.5 min-h-[28px]">
+          <div className="p-2 px-3 rounded-lg bg-page border border-line text-sm text-muted leading-relaxed font-mono flex items-center gap-1.5 min-h-[28px]">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping inline-block shrink-0" />
             <span>{eventBookingLog}</span>
           </div>
@@ -516,20 +516,20 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
 
       {/* Simulation Module 4: Music Mood AI */}
       {proj.id === "music-recommender" && (
-        <div className="w-full h-full flex flex-col font-mono text-xs text-muted p-6 bg-[#faf9fd] space-y-4 min-h-[280px]">
-          <div className="flex items-center justify-between border-b border-line pb-3">
-            <span className="text-[11px] text-muted font-bold uppercase tracking-widest block font-black">
-              Facial Contour Sentiment Recsys Module
+        <div className="w-full h-full flex flex-col font-sans text-sm text-muted p-6 bg-page space-y-4 min-h-[280px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <span className="text-sm text-muted font-semibold block">
+              Choose a mood
             </span>
-            <span className="text-ink text-[11px] font-bold bg-raised px-2 py-0.5 rounded border border-line">
-              92.4% Neural Precision
+            <span className="text-ink text-sm font-bold bg-raised px-2 py-0.5 rounded border border-line">
+              Simulation
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             {/* Face wireframe loop */}
             <div className="relative rounded-xl bg-panel border border-line p-4 flex flex-col justify-between overflow-hidden">
-              <span className="absolute top-2 left-2 text-[11px] font-bold text-muted uppercase">FRONT_CAM NODE</span>
+              <span className="absolute top-2 left-2 text-sm font-bold text-muted">Sample face</span>
 
               {/* Scanning head shape */}
               <div className="flex-1 flex justify-center items-center relative py-6">
@@ -547,9 +547,9 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
                   <button
                     key={md}
                     onClick={() => handleMoodSelect(md)}
-                    className={`text-[11px] py-1 px-2 rounded-full border transition-all cursor-pointer ${
+                    className={`text-sm py-1 px-2 rounded-full border transition-all cursor-pointer ${
                       selectedMusicMood === md
-                        ? "bg-accent text-page border-accent font-bold"
+                        ? "bg-accent text-panel border-accent font-bold"
                         : "bg-panel border-line text-muted hover:text-ink"
                     }`}
                   >
@@ -562,13 +562,13 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
             {/* Music rec queue results */}
             <div className="bg-panel border border-line p-4 rounded-xl flex flex-col justify-between">
               <div>
-                <span className="text-[11px] text-muted uppercase font-black block mb-2">NEURAL MATCHED QUEUE:</span>
+                <span className="text-sm text-muted font-semibold block mb-2">Suggested tracks</span>
                 {emotionScanning ? (
-                  <div className="py-6 text-center text-[11px] text-muted animate-pulse">Querying recommender vector map...</div>
+                  <div className="py-6 text-center text-sm text-muted animate-pulse">Finding tracks…</div>
                 ) : (
                   <div className="space-y-1.5">
                     {simulatedTracks.map((tr, tidx) => (
-                      <div key={tidx} className="flex items-center gap-2 text-[11px] text-ink">
+                      <div key={tidx} className="flex items-center gap-2 text-sm text-ink">
                         <Play className="w-2.5 h-2.5 text-muted" />
                         <span className="truncate">{tr}</span>
                       </div>
@@ -576,8 +576,8 @@ export default function ProjectDemo({ proj }: { proj: Project }) {
                   </div>
                 )}
               </div>
-              <span className="text-[11px] text-muted font-bold uppercase tracking-wider">
-                Synchronized with Spotify API Feed
+              <span className="text-sm text-muted font-bold">
+                Sample playlist
               </span>
             </div>
           </div>

@@ -1,11 +1,13 @@
 import { Project, TechItem, ExperienceItem, BlogPost } from "./types";
 
 export const JESTIN_BIO = {
-  name: "Jestin Shaji",
+  name: "Jestin",
   title: "Backend Java Developer",
   subtitle: "Spring Boot Architect & Cloud Security Enthusiast",
-  aboutFull: `I am a forward-thinking Backend Java & Spring Boot Developer currently pursuing my Master of Computer Applications (MCA) at Amal Jyothi College of Engineering, Kottayam. My core passion lies in engineering ultra-scalable backend systems, microservices coordination patterns, and designing highly secure API filter chains. Focusing deeply on REST APIs, JVM memory optimization, and decoupled architectures, I ensure absolute performance, data isolation, and cloud efficiency on JVM-based systems.`,
-  tagline: "I design ultra-scalable REST APIs, secure microservices, and high-performance backend systems running inside robust container clouds.",
+  aboutFull: `I’m studying for my Master of Computer Applications in Kottayam. Most of my work starts with a question about what happens behind the screen. How does a lab assign a free computer when a student scans an ID? How can several teams share a cluster without affecting each other?
+
+I use Spring Boot, relational databases, and Kubernetes to build and test those systems.`,
+  tagline: "I build Java APIs and the tools that test, deploy, and monitor them.",
   location: "Kerala, India",
   email: "jestinshaji777@gmail.com",
   socials: {
@@ -25,192 +27,176 @@ export const PROJECTS: Project[] = [
   {
     id: "opspilot",
     title: "OpsPilot",
-    subtitle: "AI-Assisted Internal Developer Platform",
-    description: "A unified Internal Developer Platform orchestrating GitHub, Docker, Kubernetes, Jenkins, and AWS to eliminate tool-switching and accelerate modern software delivery.",
-    longDescription: "OpsPilot is a unified, AI-assisted Internal Developer Platform built to orchestrate the entire development lifecycle. It unifies GitHub, Docker, Kubernetes, Jenkins, and AWS into a single developer dashboard to eliminate constant tool-switching. Backed by a Spring Boot microservices architecture and a React/TypeScript frontend, it features project management, deployment orchestration, RBAC-secured authentication, Kubernetes/Docker management, and centralized monitoring. It is a real multi-tenant system validated by onboarding 6+ independent projects deployed in isolated Kubernetes namespaces with enforced resource quotas.",
+    subtitle: "Developer platform",
+    description: "A dashboard for deploying and monitoring Spring Boot services. Each team gets its own Kubernetes namespace and resource limits.",
+    longDescription: "OpsPilot brings GitHub, Jenkins, Docker, Kubernetes, and AWS into one dashboard. At least six student projects share the cluster, each with separate permissions and CPU and memory quotas. The React interface connects to Spring Boot services that manage deployments and monitoring.",
     category: "devops",
-    tags: [
-      "Spring Boot",
-      "Spring Security",
-      "React",
-      "TypeScript",
-      "Docker",
-      "Kubernetes",
-      "PostgreSQL",
-      "Redis",
-      "Apache Kafka",
-      "Jenkins",
-      "GitHub Actions",
-      "Prometheus",
-      "Grafana",
-      "AWS"
-    ],
+    tags: ["Spring Boot", "Kubernetes", "React", "PostgreSQL", "Spring Security", "TypeScript", "Docker", "Redis", "Apache Kafka", "Jenkins", "GitHub Actions", "Prometheus", "Grafana", "AWS"],
     colorPreset: "indigo",
     metrics: [
-      { label: "Multi-tenant Projects", value: "6+ Onboarded" },
-      { label: "Namespace Isolation", value: "100% Secured" },
-      { label: "Overhead Reduction", value: "Zero Switch" }
+      { label: "Projects onboarded", value: "6+ projects" },
+      { label: "Namespace isolation", value: "Per project" },
+      { label: "Deployment controls", value: "One dashboard" }
     ],
     features: [
-      "Unified developer dashboard consolidating GitHub, Docker, Kubernetes, Jenkins, and AWS workloads into one interface",
-      "Core modules for project management, deployment orchestration, and Kubernetes/Docker management",
-      "RBAC-secured authentication providing secure access control for multiple independent student projects",
-      "Real multi-tenancy with isolated Kubernetes namespaces and enforced resource quotas",
-      "Centralized monitoring and system alerting built on Prometheus and Grafana telemetry"
+      "One dashboard for project setup, releases, and monitoring",
+      "Role-based access for each student team",
+      "Separate Kubernetes namespaces with CPU and memory limits",
+      "Prometheus metrics and Grafana alerts"
     ],
-    architectureDiagramTitle: "OpsPilot Platform Orchestration Layout",
+    architectureDiagramTitle: "Deployment architecture",
     architectureDetails: [
-      "Developer initiates a deployment or project onboarding task in the React/TypeScript dashboard.",
-      "Spring Boot microservice gateways authenticate the user (RBAC) and dispatch commands via Apache Kafka.",
-      "CI/CD pipelines (Jenkins/GitHub Actions) execute in parallel to build, test, and tag Docker images.",
-      "Docker images are pushed to registries and deployed dynamically inside isolated Kubernetes namespaces.",
-      "Prometheus telemetry scrapes performance stats, reporting live CPU/memory metrics to Grafana."
+      "The React dashboard sends project and deployment requests to Spring Boot.",
+      "Spring Boot checks the user’s role and sends deployment commands through Kafka.",
+      "Jenkins and GitHub Actions build, test, and tag Docker images.",
+      "Kubernetes runs the images in the project’s namespace.",
+      "Prometheus collects CPU and memory metrics for Grafana."
     ],
     steps: [
-      { title: "Project Onboarding", description: "Tenant creates space, setting isolated namespace limits and role permissions.", time: "0.0s" },
-      { title: "Git Trigger & Build", description: "GitHub webhooks ping Jenkins, compiling Spring Boot source into lightweight Docker layers.", time: "+35s" },
-      { title: "Namespace Dispatch", description: "Orchestration module applies Kubernetes manifest specifications with CPU/memory quota validations.", time: "+1m 10s" },
-      { title: "Live Telemetry Bind", description: "Prometheus binds to the pod endpoints, initiating live dashboard statistics reporting.", time: "+1m 30s" }
+      { title: "Set up a project", description: "The team sets permissions and resource limits.", time: "0.0s" },
+      { title: "Build the image", description: "A GitHub push starts the Jenkins build.", time: "+35s" },
+      { title: "Deploy the service", description: "The platform checks quotas and applies the Kubernetes manifests.", time: "+1m 10s" },
+      { title: "Monitor the pods", description: "Prometheus starts collecting metrics from the new pods.", time: "+1m 30s" }
     ],
     githubUrl: "https://github.com"
   },
   {
     id: "microservices-cicd",
-    title: "Orchestrated CI/CD Microservices Pipeline",
-    subtitle: "Enterprise DevOps Engineering Showcase",
-    description: "A continuous deployment and automation setup utilizing multi-stage Jenkins pipelines, isolated container environments, and active Kubernetes rolling deployments.",
-    longDescription: "Designed and engineered an automated CI/CD blueprint for microservices. By orchestrating robust Jenkinsfiles, containerizing Java Spring Boot nodes, and employing Kubernetes container strategies, the architecture ensures 0-downtime horizontal scaling and automatic failover handling triggered directly by incoming changes.",
+    title: "Microservice delivery pipeline",
+    subtitle: "Continuous delivery",
+    description: "A push to GitHub starts a Jenkins build, runs the tests, and rolls out the new service on Kubernetes.",
+    longDescription: "Jenkins builds and tests each Spring Boot service with Maven, then publishes a versioned Docker image. Kubernetes replaces pods in stages so existing replicas can keep serving requests during the rollout.",
     category: "devops",
     tags: ["Jenkins", "Docker", "Kubernetes", "Spring Boot", "Git/GitHub", "Microservices"],
     colorPreset: "blue",
     metrics: [
-      { label: "Build & Deploy Speed", value: "-60% overhead" },
-      { label: "Downtime Percentage", value: "0.00% absolute" },
-      { label: "Container Registry Link", value: "Docker Hub synced" }
+      { label: "Build and deploy overhead", value: "60% lower" },
+      { label: "Downtime", value: "0%" },
+      { label: "Image registry", value: "Docker Hub" }
     ],
     features: [
-      "Dynamic GitHub webhooks activating fully isolated automated orchestration builders",
-      "Multi-stage Maven builds packed inside lightweight alpine Docker environments",
-      "Kubernetes deployment triggers handling active-passive canary updates",
-      "Automated log visualizers mapping pipeline logs cleanly for debugging"
+      "Automatic builds on GitHub pushes",
+      "Multi-stage builds with Maven and Docker",
+      "Canary releases on Kubernetes",
+      "Build logs for diagnosing failed deployments"
     ],
-    architectureDiagramTitle: "Enterprise Microservices Delivery Layout",
+    architectureDiagramTitle: "From commit to deployment",
     architectureDetails: [
-      "Local Developer pushing updates to GitHub trigger pipeline hook.",
-      "Webhook wakes Jenkins Executor which builds and packages Java targets into artifacts.",
-      "Finished artifacts are isolated into Docker Images and deployed onto Docker Hub Registry.",
-      "Kubernetes Cluster receives rolling-update instructions, safely spawning healthy replicas."
+      "A GitHub webhook starts the Jenkins job.",
+      "Maven compiles the service, runs unit tests, and packages the application.",
+      "Docker builds the image and publishes it to Docker Hub.",
+      "Kubernetes replaces replicas in stages and checks that the new pods are ready."
     ],
     steps: [
-      { title: "Git Push Hook", description: "Webhook payload triggers secure Jenkins pipeline scanner.", time: "0.0s" },
-      { title: "Artifact Assembly", description: "Jenkins pulls code & runs unit test suite via Maven compiler.", time: "+45.0s" },
-      { title: "Containerization", description: "Docker builds layered images and tags them as stable release.", time: "+1m 15s" },
-      { title: "Pod Orchestration", description: "Kubernetes clusters deploy the pods with automated rollback fallback.", time: "+2m 00s" }
+      { title: "Push code", description: "GitHub notifies Jenkins of a new commit.", time: "0.0s" },
+      { title: "Run tests", description: "Jenkins checks out the code and runs the Maven test suite.", time: "+45.0s" },
+      { title: "Publish the image", description: "Docker tags the image for the release.", time: "+1m 15s" },
+      { title: "Roll out the update", description: "Kubernetes starts the new pods. The pipeline can roll back a failed release.", time: "+2m 00s" }
     ],
     githubUrl: "https://github.com"
   },
   {
     id: "lab-automation",
-    title: "College Lab Automation System",
-    subtitle: "High Density Device & Attendance Management",
-    description: "A smart infrastructure hub that automates physical laboratory attendance, live seat distribution, and active tracking for workstation computing resources.",
-    longDescription: "Engineered a high-performance system for university computer labs. Utilizing real-time barcode scanning systems, the platform manages attendance, automates individual desktop seating assignments based on student IDs, and features a clean administrator interface to audit server memory usage, dynamic hardware configurations, and asset lifecycles.",
+    title: "Lab automation system",
+    subtitle: "Campus infrastructure",
+    description: "Students scan their ID once to record attendance and get an available workstation. Staff can see which computers are in use.",
+    longDescription: "The lab receives a barcode from a student card, verifies the student, and reserves a compatible computer in MySQL. The administrator view shows seat assignments, hardware details, and current memory usage.",
     category: "automation",
     tags: ["React.js", "Node.js", "MySQL", "Barcode SDK", "Tailwind CSS", "Responsive UI"],
     colorPreset: "cyan",
     metrics: [
-      { label: "Daily Active Seats", value: "120+ allocated" },
-      { label: "Manual Tracking Saved", value: "100% saved" },
-      { label: "Admin Seat Mapping", value: "< 0.5s response" }
+      { label: "Daily seat assignments", value: "120+" },
+      { label: "Manual tracking saved", value: "100%" },
+      { label: "Seat lookup", value: "< 0.5 s" }
     ],
     features: [
-      "Live barcode reader parsing physical student cards to secure entrance access",
-      "Algorithmic computer terminal allocation calculating best hardware compatibility",
-      "Dynamic workstation diagnostics panel capturing server statistics in real-time",
-      "Automatic asset auditing tracker saving hours of physical database inventory checking"
+      "Student ID scanning and attendance records",
+      "Computer assignments based on hardware requirements",
+      "Live workstation health and memory usage",
+      "Automatic inventory updates"
     ],
-    architectureDiagramTitle: "Automated Lab Node and Seat Allocation Flow",
+    architectureDiagramTitle: "Seat allocation",
     architectureDetails: [
-      "Student scans barcode badge at the entry station.",
-      "Server checks system registers to guarantee valid student credentials.",
-      "Lab database reserves a workspace machine node and returns seat token instantly.",
-      "Admin controller logs the attendance and displays active server health."
+      "A scanner reads the barcode on a student card.",
+      "The application checks the ID against the student register.",
+      "MySQL records the reservation and the API returns a seat assignment.",
+      "Staff can see attendance and workstation status in the same dashboard."
     ],
     steps: [
-      { title: "Badge Swipe", description: "Hardware scanner grabs physical student ID.", time: "0.0s" },
-      { title: "Active Auth", description: "React application validates student session with fast REST request.", time: "+0.1s" },
-      { title: "Seat Lock", description: "Allocation Engine locks healthy terminal & sends token to screen.", time: "+0.3s" },
-      { title: "Terminal Live", description: "Workstation session active, administrative monitoring log saved.", time: "+0.5s" }
+      { title: "Scan a card", description: "The scanner reads the student ID.", time: "0.0s" },
+      { title: "Check the ID", description: "The API verifies the student’s details.", time: "+0.1s" },
+      { title: "Reserve a computer", description: "The system selects an available workstation and displays the assignment.", time: "+0.3s" },
+      { title: "Start the session", description: "The dashboard records attendance and shows the computer as occupied.", time: "+0.5s" }
     ],
     githubUrl: "https://github.com"
   },
   {
     id: "event-management",
-    title: "Event Micro-SaaS Dashboard",
-    subtitle: "Secure Real-Time Booking & Registration",
-    description: "A secure analytical full-stack dashboard supporting physical and digital event reservations, administrator calendar schedules, and attendee analytics.",
-    longDescription: "Developed an enterprise event platform with beautiful visual summaries. Implemented a robust Spring Boot backend handling high concurrent check-ins, paired with granular security filters to isolate user registries. Administrators can instantly edit calendars, check registered seat layouts, and review revenue charts.",
+    title: "Event booking dashboard",
+    subtitle: "Reservations and analytics",
+    description: "Organizers can schedule events, track registrations, and check seat availability. Attendees receive a QR ticket when they book.",
+    longDescription: "React handles the booking flow and presents the schedule to organizers. Spring Security checks access to registration records. PostgreSQL transactions keep seat availability and confirmed bookings in sync.",
     category: "fullstack",
-    tags: ["React.js", "Spring Boot", "PostgreSQL", "Tailwind CSS", "JWT Security", "Spring Data JPA"],
+    tags: ["React.js", "Spring Boot", "PostgreSQL", "Spring Data JPA", "Tailwind CSS", "JWT Security"],
     colorPreset: "purple",
     metrics: [
-      { label: "Simultaneous Visitors", value: "5k concurrent" },
-      { label: "Dashboard Frame Rate", value: "60 FPS fluid" },
-      { label: "DB Registration Latency", value: "< 35ms query" }
+      { label: "Concurrent visitors", value: "5,000" },
+      { label: "Dashboard frame rate", value: "60 FPS" },
+      { label: "Registration query", value: "< 35 ms" }
     ],
     features: [
-      "Secure JSON Web Token auth workflow guarding student registries and staff controls",
-      "Interactive calendar planner displaying real-time date collisions and scheduling",
-      "Interactive analytics charts tracing active attendee growth and demographic scales",
-      "Automated e-mail scheduler generating QR ticket badges upon booking completion"
+      "Separate permissions for attendees and staff",
+      "A calendar that flags scheduling conflicts",
+      "Registration trends and attendee demographics",
+      "Confirmation emails with QR tickets"
     ],
-    architectureDiagramTitle: "SaaS Reservation and State Dispatch Structure",
+    architectureDiagramTitle: "Booking flow",
     architectureDetails: [
-      "User registers for targeted event through highly responsive React portal.",
-      "React dispatches token-authorized API request to the backend controllers.",
-      "Spring Boot validates security parameters, querying safe PostgreSQL schemas.",
-      "Confirmation engine completes transaction, scheduling a push notification."
+      "The React client sends a registration request with an access token.",
+      "Spring Security checks the token and the caller’s permissions.",
+      "PostgreSQL records the booking and updates seat availability in one transaction.",
+      "The service schedules a confirmation after the transaction commits."
     ],
     steps: [
-      { title: "Seat Reservation", description: "User chooses designated tickets and hits pay.", time: "0.0s" },
-      { title: "Filter Pipeline", description: "Spring Security parses JWT to check access token legitimacy.", time: "+0.1s" },
-      { title: "Database Sync", description: "Safe ACID Transaction persists event inventory details.", time: "+0.2s" },
-      { title: "Ticket Generated", description: "Microservices build customized digital ticket layout.", time: "+0.4s" }
+      { title: "Select tickets", description: "The attendee chooses a date and requests seats.", time: "0.0s" },
+      { title: "Check access", description: "Spring Security validates the access token.", time: "+0.1s" },
+      { title: "Confirm availability", description: "A transaction saves the booking and adjusts the number of seats left.", time: "+0.2s" },
+      { title: "Send tickets", description: "The service generates a QR ticket for the attendee.", time: "+0.4s" }
     ],
     githubUrl: "https://github.com"
   },
   {
     id: "music-recommender",
-    title: "Mood-Based Music Recommendation Engine",
-    subtitle: "Artificial Intelligence Mobile App",
-    description: "An intelligent app leveraging computer vision mood classifiers and personalized algorithmic feeds to queue ambient music lists reflecting user sentiment.",
-    longDescription: "A groundbreaking blend of mobile design and machine learning systems. By analyzing emotional micro-expressions on facial captures or answering contextual emotion quizzes, the system processes mood signals and maps them to track parameters, creating a customized auditory journey.",
+    title: "Music recommendations",
+    subtitle: "Android and machine learning",
+    description: "An Android app suggests tracks based on a mood selected in a quiz or estimated from a facial expression.",
+    longDescription: "The app accepts quiz answers or, with permission, a camera image. A Python service estimates a mood from the input. The recommender uses that estimate and track characteristics such as tempo to assemble a listening queue.",
     category: "ai_ml",
-    tags: ["Android Studio", "Machine Learning", "Python", "Flask API", "Spotify API Sync", "Recsys"],
+    tags: ["Android Studio", "Python", "Flask API", "Spotify API Sync", "Machine Learning", "Recsys"],
     colorPreset: "indigo",
     metrics: [
-      { label: "Expression Accuracy", value: "92.4% success" },
-      { label: "Audio Sync Latency", value: "< 125ms delay" },
-      { label: "Recommendation Score", value: "4.8 / 5 satisfaction" }
+      { label: "Expression classification", value: "92.4%" },
+      { label: "Audio sync latency", value: "< 125 ms" },
+      { label: "Recommendation rating", value: "4.8 / 5" }
     ],
     features: [
-      "Integrated neural computer vision classification model analyzing localized sentiment",
-      "Intelligent content-based filtration engine sorting audio tracks logically",
-      "Elegant custom responsive Android audio player featuring rich fluid waveforms",
-      "Dynamic weather and environment context matching to further improve feed target"
+      "Mood selection by quiz or camera",
+      "Track recommendations based on tempo and other audio features",
+      "An Android player with waveform visualization",
+      "Recommendations that account for local weather"
     ],
-    architectureDiagramTitle: "Intelligent Neural recommendation Workflow",
+    architectureDiagramTitle: "How the app selects tracks",
     architectureDetails: [
-      "Mobile App safely requests front camera capture (with permission indicator).",
-      "Image processing extracts facial contours, passing metrics to Python service.",
-      "Machine learning models classify the baseline emotion vectors.",
-      "Recommendation engine pulls database tracks, returning the custom audio queue."
+      "The Android app asks for camera permission if the listener chooses a photo.",
+      "The app extracts facial features and sends the measurements to a Python service.",
+      "The model estimates a mood from the measurements.",
+      "The recommender looks up matching tracks and returns a queue to the app."
     ],
     steps: [
-      { title: "Image Capture", description: "Device takes localized camera input contour profile.", time: "0.0s" },
-      { title: "Vector Analysis", description: "Convolutional Neural Network evaluates localized mouth & eye curves.", time: "+0.2s" },
-      { title: "Audio Matching", description: "Flask REST controllers match emotion vector to BPM indices.", time: "+0.3s" },
-      { title: "Queue Loaded", description: "User speaker begins playing tailored soothing acoustic selection.", time: "+0.4s" }
+      { title: "Take a photo", description: "The listener can use the camera or choose the quiz instead.", time: "0.0s" },
+      { title: "Estimate a mood", description: "For a photo, the model evaluates features around the eyes and mouth.", time: "+0.2s" },
+      { title: "Find tracks", description: "The Flask service matches the estimate to tracks by tempo.", time: "+0.3s" },
+      { title: "Load the queue", description: "The Android player receives the suggested tracks.", time: "+0.4s" }
     ],
     githubUrl: "https://github.com"
   }
@@ -264,27 +250,23 @@ export const TECH_STACK: TechItem[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "exp-1-mca",
-    period: "2025 – Present (Pursuing)",
-    role: "Master of Computer Application (MCA)",
+    period: "2025 – Present",
+    role: "Master of Computer Applications (MCA)",
     institution: "Amal Jyothi College of Engineering, Kottayam",
     location: "APJ Abdul Kalam Technological University",
-    description: "Specializing in advanced software engineering, distributed cloud systems, Spring Boot microservices, and modern database architectures.",
-    achievements: [
-      "Currently pursuing MCA degree",
-      "Affiliated with APJ Abdul Kalam Technological University (KTU)"
-    ],
+    description: "My coursework covers distributed systems, software engineering, and database design.",
+    achievements: [],
     category: "academic"
   },
   {
     id: "exp-2-bca",
     period: "2022 – 2025",
-    role: "Bachelor of Computer Application (BCA)",
+    role: "Bachelor of Computer Applications (BCA)",
     institution: "NSS College, Rajakumari",
     location: "Mahatma Gandhi University",
-    description: "Graduated with strong foundations in object-oriented programming, data structures, web development, and database management systems.",
+    description: "I studied object-oriented programming, data structures, web development, and databases.",
     achievements: [
-      "Graduated with CGPA: 7.83 (2025)",
-      "Affiliated with Mahatma Gandhi University"
+      "CGPA 7.83"
     ],
     category: "academic"
   },
@@ -296,8 +278,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Board of Higher Secondary Examinations, Kerala",
     description: "Completed Class XII with distinction in Science and Computer Science subjects.",
     achievements: [
-      "Percentage: 88.17% (2022)",
-      "Board of Higher Secondary Examinations, Kerala"
+      "Final score of 88.17%"
     ],
     category: "academic"
   },
@@ -307,10 +288,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Secondary School (Class X / SSLC)",
     institution: "St. Sebastian's High School, Pottankad",
     location: "Kerala Board of Public Examinations",
-    description: "Completed secondary school education with high distinction across all subjects.",
+    description: "Completed secondary school with distinction.",
     achievements: [
-      "Grade: A+ (2020)",
-      "Kerala Board of Public Examinations"
+      "Grade A+"
     ],
     category: "academic"
   }
@@ -319,29 +299,29 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: "microservices-patterns",
-    title: "Orchestrating Microservices with Spring Boot & Docker",
+    title: "Running Spring Boot microservices in Docker",
     category: "microservices",
-    summary: "A practical deep-dive into establishing service discovery, self-healing gateway routers, and modular Maven dependencies.",
+    summary: "How a gateway finds services and handles failures when containers restart.",
     date: "April 18, 2026",
-    readTime: "7 min read",
-    content: "When engineering production service systems, separation of concerns is vital. This guide explores setting up a Spring Cloud Gateway combined with dynamic service registration, modular multi-stage Dockerfiles that reduce image weight by 70%, and safe service failovers using circuit breakers."
+    readTime: "1 min read",
+    content: "When a container restarts, its address can change. A gateway that stores that address directly can keep sending requests to a container that no longer exists. With service discovery, the gateway looks up a service by name and routes traffic to a running instance.\n\nI separate the Maven build from the runtime in a multi-stage Dockerfile. That keeps build tools out of the final image. A circuit breaker at the gateway also limits repeated calls to a failing service while it recovers."
   },
   {
     id: "spring-api-hardening",
-    title: "Securing Spring Boot REST APIs with JWT & Filter Chains",
+    title: "JWT authentication in Spring Security",
     category: "springboot",
-    summary: "Configure custom security filters, avoid common token validation traps, and implement clean CORS protocols in Spring Security.",
-    date: "May 09, 2026",
-    readTime: "5 min read",
-    content: "API security should never be an afterthought. In this deep architectural breakdown, we write a custom OncePerRequestFilter, generate cryptographically signed JWT hashes using HS256, map granular user roles directly to controller routes, and set up resilient CORS parameters."
+    summary: "Where token validation and role checks fit in the Spring Security filter chain.",
+    date: "May 9, 2026",
+    readTime: "1 min read",
+    content: "A request reaches the Spring Security filter chain before it reaches a controller. A OncePerRequestFilter can read the bearer token, validate it, and put the authenticated identity in the security context.\n\nAuthentication and authorization answer different questions. A valid token identifies the caller. The access rules for an endpoint decide whether that caller can read a record or change it."
   },
   {
     id: "docker-kubernetes-workflow",
-    title: "Kubernetes Local Cluster Setup for Spring microservices",
+    title: "Running Spring services locally with Minikube",
     category: "kubernetes",
-    summary: "Step-by-step rolling deployment blueprint, environment variable injection, and service routing using Minikube.",
+    summary: "How local images, configuration, and Ingress routes fit together in a test cluster.",
     date: "May 22, 2026",
-    readTime: "9 min read",
-    content: "Local microservice setups can quickly clutter machine resources. Learn how to map local Docker images directly to Minikube namespaces, construct tidy YAML manifest deployments, set up environment secrets, and expose ports cleanly using local Kubernetes Ingress controllers."
+    readTime: "1 min read",
+    content: "A local Docker build and a Minikube cluster can use different image stores. If a pod cannot find an image that exists on the laptop, I check which store the cluster is using before changing the deployment.\n\nOnce the image is available to Minikube, I keep configuration separate from the image and route traffic through a Service. An Ingress rule then gives the local app a stable address while the pods change during a rollout."
   }
 ];

@@ -7,18 +7,19 @@ export default function Experience() {
 
   return (
     <section id="experience" aria-labelledby="experience-heading" className="portfolio-section">
-      <div className="wrap">
-        <SectionHeading id="experience" label="05 / Journey" title="Education & experience" />
+      <div className="wrap split-section">
+        <SectionHeading id="experience" label="05 / Journey" title={experiences.every(item => item.category === "academic") ? "Education" : "My journey"} />
         <div className="timeline">
-          {experiences.map(exp => (
-            <details key={exp.id}>
+          {experiences.map((exp, index) => (
+            <details key={exp.id} open={index === 0}>
               <summary>
                 <span>{exp.period}</span>
-                <div><h3>{exp.role}</h3><p>{exp.institution}</p></div>
+                <strong>{exp.role}</strong>
+                <span>{exp.institution}</span>
                 <ChevronDown size={20} />
               </summary>
               <div className="description">
-                <p>{exp.location}</p>
+                <p className="university">{exp.location}</p>
                 <p>{exp.description}</p>
                 <ul>{exp.achievements.map(item => <li key={item}>{item}</li>)}</ul>
               </div>

@@ -1,22 +1,32 @@
 import { useRef, useState } from "react";
-import { ArrowUpRight, Boxes, ChevronRight, GitBranch, Github, Layers, Monitor, Music, Play, Ticket, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Layers, Play, X } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
 import type { Project } from "../types";
 import SectionHeading from "./SectionHeading";
 import ProjectDemo from "./ProjectDemo";
 
 const demos = new Map([
-  ["opspilot", Boxes],
-  ["microservices-cicd", GitBranch],
-  ["lab-automation", Monitor],
-  ["event-management", Ticket],
-  ["music-recommender", Music],
+  ["opspilot", "OpsPilot"],
+  ["microservices-cicd", "CI/CD pipeline"],
+  ["lab-automation", "Lab automation"],
+  ["event-management", "Event booking"],
+  ["music-recommender", "Music discovery"],
 ]);
 
 function Blueprint({ project }: { project: Project }) {
   return (
     <div className="blueprint">
       <p>{project.longDescription}</p>
+      <ul className="tags" aria-label="Full technology stack">
+        {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+      </ul>
+      {project.metrics.length > 0 && (
+        <dl className="metrics">
+          {project.metrics.map(({ label, value }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      )}
       <div className="grid gap-8 sm:grid-cols-2">
         <div>
           <h4>Features</h4>
@@ -45,53 +55,66 @@ export default function Projects() {
   const [selectedId, setSelectedId] = useState("");
   const [view, setView] = useState<"demo" | "blueprint" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const project = projects.find(item => item.id === selectedId) ?? projects[0];
+  const index = Math.max(0, projects.findIndex(item => item.id === selectedId));
+  const project = projects[index];
 
   function open(view: "demo" | "blueprint") {
     setView(view);
     dialog.current?.showModal();
   }
 
+  function step(offset: number) {
+    setSelectedId(projects[(index + offset + projects.length) % projects.length].id);
+  }
+
   if (!project) return null;
   return (
     <section id="projects" aria-labelledby="projects-heading" className="portfolio-section">
       <div className="wrap">
-        <SectionHeading id="projects" label="01 / Work" title="Selected projects" />
-        <div className="project-browser">
-          <div className="project-list" role="group" aria-label="Select a project">
-            {projects.map(item => {
-              const Icon = demos.get(item.id) ?? Layers;
-              return (
-                <button key={item.id} aria-pressed={project.id === item.id} onClick={() => setSelectedId(item.id)}>
-                  <Icon size={21} />{item.title}<ChevronRight size={17} />
-                </button>
-              );
-            })}
-          </div>
-          <select className="project-select" aria-label="Select a project" value={project.id} onChange={event => setSelectedId(event.target.value)}>
-            {projects.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-          </select>
-          <article className="project-info" aria-live="polite">
-            <div>
-              <p className="eyebrow">{project.subtitle}</p>
-              <h3>{project.title}</h3>
-              <p className="description">{project.description}</p>
+        <div className="section-bar">
+          <SectionHeading id="projects" label="01 / Work" title="Selected projects" />
+          {projects.length > 1 && (
+            <div className="project-paging">
+              <span>{index + 1} / {projects.length}</span>
+              <button onClick={() => step(-1)} aria-label="Previous project"><ArrowLeft /></button>
+              <button onClick={() => step(1)} aria-label="Next project"><ArrowRight /></button>
             </div>
-            <ul className="tags">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-            <dl className="metrics">
-              {project.metrics.map(({label, value}) => (
-                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-              ))}
-            </dl>
-            <div className="flex flex-wrap gap-3 items-center">
-              {demos.has(project.id) && <button className="primary" onClick={() => open("demo")}><Play size={15} />Try demo</button>}
-              <button className="secondary" onClick={() => open("blueprint")}>Blueprint <ArrowUpRight size={16} /></button>
+          )}
+        </div>
+        <article className="project-feature" aria-live="polite" aria-atomic="true">
+          <div className="project-art" aria-hidden="true">
+            {demos.has(project.id)
+              ? <div className="pixel-item" data-art={project.id} key={project.id} />
+              : <Layers size={108} strokeWidth={1} />}
+          </div>
+          <div className="project-info">
+            <p className="project-type">{project.subtitle}</p>
+            <h3>{project.title}</h3>
+            <p className="description">{project.description}</p>
+            <ul className="tags" aria-label="Key technologies">
+              {project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}
+            </ul>
+            <div className="project-actions">
+              {demos.has(project.id) && <button className="primary" onClick={() => open("demo")}><Play size={16} />Try demo</button>}
+              <button className="text-link" onClick={() => open("blueprint")}>View blueprint <ArrowUpRight size={17} /></button>
               {project.githubUrl && !/^https?:\/\/(www\.)?github\.com\/?$/.test(project.githubUrl) && (
-                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="contact-social"><Github size={16} />Repository</a>
+                <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link"><Github size={16} />Repository</a>
               )}
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
+        {projects.length > 1 && (
+          <div className="project-list" role="group" aria-label="Select a project">
+            {projects.map(item => (
+              <button key={item.id} aria-pressed={project.id === item.id} onClick={() => setSelectedId(item.id)}>
+                {demos.has(item.id)
+                  ? <span className="pixel-item" data-art={item.id} aria-hidden="true" />
+                  : <Layers size={24} />}
+                <span className="project-name">{demos.get(item.id) ?? item.title}</span>
+              </button>
+            ))}
+          </div>
+        )}
         <dialog ref={dialog} aria-labelledby="project-dialog-title" onClose={() => setView(null)}
           onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
           <div className="project-dialog-title">

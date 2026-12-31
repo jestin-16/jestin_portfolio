@@ -14,7 +14,7 @@ export default function Hero({ onScrollToProjects, onScrollToContact }: HeroProp
       <div className="wrap intro">
         <div className="intro-copy">
           <p className="availability"><span />Open to opportunities</p>
-          <h1 id="hero-heading">{bio.name}<span>.</span></h1>
+          <h1 id="hero-heading">{bio.name.trim().split(/\s+/)[0]}<span>.</span></h1>
           <p className="role-title">Backend &amp; Cloud Engineer</p>
           <p className="intro-detail">
             I build reliable APIs, distributed systems, and cloud infrastructure with Java and Spring Boot.
@@ -33,6 +33,24 @@ export default function Hero({ onScrollToProjects, onScrollToContact }: HeroProp
           </div>
         </div>
         <div className="workstation" aria-hidden="true">
+          <svg className="absolute" width="0" height="0" focusable="false">
+            <defs>
+              {/* Recolor the workstation while keeping the leaves and power light green. */}
+              <filter id="cobalt-workstation" colorInterpolationFilters="sRGB">
+                <feColorMatrix type="matrix" result="blue" values="
+                  .46 .54 0 0 0
+                  .93 .07 0 0 0
+                  0   0   1 0 0
+                  0   0   0 1 0" />
+                <feColorMatrix in="SourceGraphic" type="matrix" result="greens" values="
+                  1 0 0 0 0
+                  0 1 0 0 0
+                  0 0 1 0 0
+                 -6 6 0 0 0" />
+                <feComposite in="greens" in2="blue" operator="over" />
+              </filter>
+            </defs>
+          </svg>
           <div className="starfield" />
           <i /><i /><i /><i /><i /><i /><i />
           <img src="/workstation.png" alt="" fetchPriority="high" width="1402" height="1122" />

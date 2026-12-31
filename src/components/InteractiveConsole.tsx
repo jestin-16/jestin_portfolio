@@ -8,9 +8,9 @@ const tabs = [
   { id: "runtime", label: "Runtime", icon: Cpu },
 ] as const;
 const steps = [
-  { title: "Receive", detail: "A request arrives at the API.", icon: Globe2 },
-  { title: "Protect", detail: "Validate access at the boundary.", icon: ShieldCheck },
-  { title: "Process", detail: "Run one focused service operation.", icon: Code2 },
+  { title: "Receive", detail: "Read the incoming API request.", icon: Globe2 },
+  { title: "Protect", detail: "Check the caller’s permissions.", icon: ShieldCheck },
+  { title: "Process", detail: "Run the service logic.", icon: Code2 },
   { title: "Persist", detail: "Read or write through the data layer.", icon: Database },
 ];
 const endpoints = [
@@ -67,8 +67,8 @@ export default function InteractiveConsole() {
   return (
     <div className="engineering-workbench" aria-label="Interactive engineering walkthrough">
       <div className="workbench-heading">
-        <div><span className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent">Behind the request</span><h3 className="mt-2 font-display text-xl font-medium text-ink">API request flow</h3></div>
-        <span className="workbench-demo">Interactive demo</span>
+        <h3>Inside an API request</h3>
+        <span className="workbench-demo">Demo</span>
       </div>
 
       <div role="tablist" aria-label="Engineering demo views" className="workbench-tabs">
@@ -87,8 +87,8 @@ export default function InteractiveConsole() {
               return (
                 <li key={title} data-active={phase === index} data-done={done} aria-current={phase === index ? "step" : undefined}>
                   <span className="workbench-step-icon">{done ? <Check size={15} aria-hidden="true" /> : <Icon size={15} strokeWidth={1.5} aria-hidden="true" />}</span>
-                  <span className="min-w-0 flex-1"><span className="block text-xs font-medium text-ink">{title}</span><span className="mt-1 block text-xs leading-4 text-muted">{detail}</span></span>
-                  <span className="font-mono text-[11px] text-accent">0{index + 1}</span>
+                  <span className="min-w-0 flex-1"><span className="block text-sm font-medium text-ink">{title}</span><span className="mt-1 block text-sm leading-4 text-muted">{detail}</span></span>
+                  <span className="font-mono text-xs text-accent">0{index + 1}</span>
                 </li>
               );
             })}
@@ -97,7 +97,7 @@ export default function InteractiveConsole() {
 
         {activeTab === "activity" && (
           <div className="workbench-activity" role="log" aria-label="Simulated request activity" aria-live="off">
-            <p className="mb-4 text-xs leading-5 text-muted">A readable record of the same request.</p>
+            <p className="mb-4 text-sm leading-5 text-muted">Simulated service log</p>
             <p><span>READY</span>Spring Boot service initialized.</p>
             {phase !== null && steps.slice(0, Math.min(phase + 1, steps.length)).map((step, index) => <p key={step.title}><span>0{index + 1}</span>{step.detail}</p>)}
             {complete && <p className="text-accent"><span>200</span>{selectedEndpoint.action}</p>}
@@ -107,14 +107,14 @@ export default function InteractiveConsole() {
 
         {activeTab === "runtime" && (
           <div className="workbench-runtime">
-            <p className="mb-6 text-xs leading-5 text-muted">Illustrative JVM values for this demo.</p>
-            <div className="flex justify-between text-xs"><span className="text-muted">Heap memory</span><span className="font-mono text-accent">{heapMemory}%</span></div>
+            <p className="mb-6 text-sm leading-5 text-muted">Illustrative JVM values for this demo.</p>
+            <div className="flex justify-between text-sm"><span className="text-muted">Heap memory</span><span className="font-mono text-accent">{heapMemory}%</span></div>
             <div role="progressbar" aria-label="Simulated heap memory" aria-valuemin={0} aria-valuemax={100} aria-valuenow={heapMemory} className="workbench-meter"><span style={{ width: `${heapMemory}%` }} /></div>
             <dl className="mt-5 grid grid-cols-2 gap-5 border-b border-line pb-5">
-              <div><dt className="text-[10px] text-muted">Active threads</dt><dd className="mt-1.5 font-mono text-base text-ink">{running ? 16 : 14}</dd></div>
-              <div><dt className="text-[10px] text-muted">CPU usage</dt><dd className="mt-1.5 font-mono text-base text-ink">{running ? "8.6" : "4.2"}%</dd></div>
+              <div><dt className="text-sm text-muted">Active threads</dt><dd className="mt-1.5 font-mono text-base text-ink">{running ? 16 : 14}</dd></div>
+              <div><dt className="text-sm text-muted">CPU usage</dt><dd className="mt-1.5 font-mono text-base text-ink">{running ? "8.6" : "4.2"}%</dd></div>
             </dl>
-            <button type="button" onClick={() => setCollecting(true)} disabled={collecting || running} className="mt-4 inline-flex min-h-10 items-center gap-2 text-xs text-accent transition-colors hover:text-ink disabled:opacity-50"><RotateCcw size={12} aria-hidden="true" />{collecting ? "Reclaiming memory…" : "Simulate garbage collection"}</button>
+            <button type="button" onClick={() => setCollecting(true)} disabled={collecting || running} className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm text-accent transition-colors hover:text-ink disabled:opacity-50"><RotateCcw size={12} aria-hidden="true" />{collecting ? "Reclaiming memory…" : "Simulate garbage collection"}</button>
           </div>
         )}
       </div>
@@ -126,7 +126,7 @@ export default function InteractiveConsole() {
         </select>
         <button type="button" onClick={runRequest} disabled={running || collecting}><Play size={12} aria-hidden="true" />{running ? "Tracing…" : complete ? "Run again" : "Trace request"}</button>
       </div>
-      <p className="workbench-status" role="status">{running ? `${steps[phase!].title.toLowerCase()} — following the request` : complete ? "200 OK · Demo complete. Every layer has a purpose." : "Choose an example to follow a request through the layers."}</p>
+      <p className="workbench-status" role="status">{running ? `${steps[phase!].title.toLowerCase()} — following the request` : complete ? "200 OK · Request complete" : "Choose an endpoint to trace a sample request."}</p>
     </div>
   );
 }

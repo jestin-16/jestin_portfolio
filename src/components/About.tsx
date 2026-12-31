@@ -1,7 +1,7 @@
 import { useFirebase } from "../context/FirebaseContext";
 import InteractiveConsole from "./InteractiveConsole";
 import SectionHeading from "./SectionHeading";
-import { ChevronDown, GraduationCap, MapPin } from "lucide-react";
+import { ChevronDown, GraduationCap } from "lucide-react";
 
 export default function About() {
   const { bio } = useFirebase();
@@ -9,11 +9,11 @@ export default function About() {
     <section id="about" aria-labelledby="about-heading" className="portfolio-section">
       <div className="wrap about-layout">
         <div>
-          <SectionHeading id="about" label="02 / About" title="Behind the code" />
+          <SectionHeading id="about" label="02 / About" title="About me" />
+          <p className="bio-lead">I’m {bio.name.trim().split(/\s+/)[0]}, a Java developer based in {bio.location}.</p>
           <p className="description whitespace-pre-line">{bio.aboutFull}</p>
           <div className="about-details">
             <span><GraduationCap size={18} />MCA · Amal Jyothi College of Engineering</span>
-            <span><MapPin size={17} />{bio.location}</span>
           </div>
           <details className="principles">
             <summary>Engineering principles <ChevronDown size={16} /></summary>

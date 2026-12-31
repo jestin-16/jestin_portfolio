@@ -263,7 +263,7 @@ export default function AdminDashboard() {
                   </p>
                   <button
                     onClick={loginWithGoogle}
-                    className="px-6 py-3 bg-accent text-page font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-violet-800 cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-md"
+                    className="px-6 py-3 bg-accent text-panel font-semibold text-xs uppercase font-mono tracking-widest rounded-lg hover:bg-accent-hover cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-md"
                   >
                     Authenticate with Google
                   </button>

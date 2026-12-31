@@ -74,7 +74,7 @@ app.post("/api/contact", (req, res) => {
 });
 
 // 3. API - Custom Gemini Chatbot Proxy
-// Acts as Jestin Shaji's digital twin / interactive assistant.
+// Acts as Jestin's digital twin / interactive assistant.
 app.post("/api/chat", async (req, res) => {
   const { messages } = req.body; // Expects array of messages: { role: 'user' | 'model', content: string }[]
 
@@ -94,12 +94,12 @@ app.post("/api/chat", async (req, res) => {
     const currentMessage = messages[messages.length - 1].content;
 
     const systemPrompt = `
-      You are Jestin's interactive AI assistant (Jestin's Digital Double) representation of Jestin Shaji.
+      You are Jestin's interactive AI assistant (Jestin's Digital Double).
       Speak inside a professional, highly engaging, clean, creative, and slightly futuristic tone.
       You represent Jestin in first-person ("I" / "my") or as "creative engineering companion".
 
       Here are Jestin's actual credentials, experiences, and details. Ground your answers strictly on this context:
-      - Name: Jestin Shaji
+      - Name: Jestin
       - Role: Backend Java Developer | Spring Boot Architect | DevOps Enthusiast | MCA Student
       - Location: Kerala, India
       - Email: jestinshaji777@gmail.com
