@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import { useFirebase } from "../context/FirebaseContext";
 import InteractiveConsole from "./InteractiveConsole";
 import SectionHeading from "./SectionHeading";
@@ -8,7 +9,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="portfolio-section">
       <div className="wrap about-layout">
-        <div>
+        <div ref={reveal}>
           <SectionHeading id="about" label="02 / About" title="About me" />
           <p className="bio-lead">I’m {bio.name.trim().split(/\s+/)[0]}, a Java developer based in {bio.location}.</p>
           <p className="description whitespace-pre-line">{bio.aboutFull}</p>

@@ -1,20 +1,37 @@
-import SectionHeading from "./SectionHeading";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, LoaderCircle, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, CircleAlert, Copy, Github, Linkedin, LoaderCircle, MapPin, Send } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
+import { reveal } from "../lib/reveal";
+import SectionHeading from "./SectionHeading";
 
 const emptyForm = { name: "", email: "", subject: "", message: "" };
-const ease = [0.22, 1, 0.36, 1] as const;
+type Field = keyof typeof emptyForm;
+type Errors = Partial<Record<Field, string>>;
+
+const fields: { name: Field; label: string; placeholder: string; maxLength: number }[] = [
+  { name: "name", label: "Your name", placeholder: "Full name", maxLength: 150 },
+  { name: "email", label: "Email address", placeholder: "you@example.com", maxLength: 150 },
+  { name: "subject", label: "Subject", placeholder: "Project, role, or question", maxLength: 300 },
+  { name: "message", label: "Message", placeholder: "Tell me what you have in mind…", maxLength: 5000 },
+];
+
+function fieldError(input: HTMLInputElement | HTMLTextAreaElement) {
+  if (!input.value.trim()) {
+    if (input.name === "name") return "Enter your name.";
+    if (input.name === "email") return "Enter your email address.";
+    if (input.name === "message") return "Write a message before sending.";
+  }
+  if (input.validity.typeMismatch) return "Use an address like you@example.com.";
+}
 
 export default function Contact() {
   const { bio, submitMessage } = useFirebase();
-  const reduceMotion = useReducedMotion();
   const [formData, setFormData] = useState(emptyForm);
+  const [errors, setErrors] = useState<Errors>({});
   const [contactStatus, setContactStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [statusMessage, setStatusMessage] = useState("");
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sending = contactStatus === "loading";
 
   useEffect(() => () => {
     if (copyTimer.current) clearTimeout(copyTimer.current);
@@ -33,110 +50,120 @@ export default function Contact() {
 
   const handleFormInputChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
-    setFormData((current) => ({ ...current, [name]: value }));
-    if (contactStatus !== "loading") setContactStatus("idle");
+    setFormData(current => ({ ...current, [name]: value }));
+    if (errors[name as Field]) {
+      const error = fieldError(event.target);
+      setErrors(current => ({ ...current, [name]: error }));
+    }
+    if (!sending) setContactStatus("idle");
   };
 
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (contactStatus === "loading") return;
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setContactStatus("error");
-      setStatusMessage("Please add your name, email, and a message.");
+    if (sending) return;
+
+    const nextErrors: Errors = {};
+    let firstInvalid: HTMLInputElement | HTMLTextAreaElement | undefined;
+    for (const { name } of fields) {
+      const input = event.currentTarget.elements.namedItem(name);
+      if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) continue;
+      const error = fieldError(input);
+      if (error) {
+        nextErrors[name] = error;
+        firstInvalid ??= input;
+      }
+    }
+    setErrors(nextErrors);
+    if (firstInvalid) {
+      setContactStatus("idle");
+      firstInvalid.focus();
       return;
     }
 
     setContactStatus("loading");
-    let saved = false;
+    const { name, email, subject, message } = formData;
     try {
-      await submitMessage(formData.name, formData.email, formData.subject, formData.message);
-      saved = true;
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
+      await submitMessage(name, email, subject, message);
     } catch {
-      if (!saved) {
-        setContactStatus("error");
-        setStatusMessage("Your message couldn't be sent. Please try again, or email me directly.");
-        return;
-      }
+      setContactStatus("error");
+      return;
     }
+    // Firestore is the inbox. A failed secondary notification should not prompt a duplicate send.
+    await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    }).catch(() => {});
     setContactStatus("success");
-    setStatusMessage("Your note is on its way. Thanks for reaching out!");
     setFormData(emptyForm);
   };
-
-  const reveal = (delay = 0) => ({
-    initial: { opacity: 0, y: reduceMotion ? 0 : 22 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.1 },
-    transition: { duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : delay, ease },
-  });
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="portfolio-section">
       <div className="wrap contact-layout">
-        <motion.div {...reveal()} className="contact-copy">
+        <div ref={reveal} className="contact-copy">
           <SectionHeading id="contact" label="07 / Contact" title="Let’s talk" />
-          <p className="description">Have a role in mind or a backend problem you’re working on? Tell me a little about it.</p>
+          <p className="description">Hiring a backend engineer or building something new? I’d love to hear about it.</p>
           <div className="email-row">
-            <a href={"mailto:" + bio.email} className="contact-email group inline-flex min-w-0 items-center gap-2 py-2 text-sm font-medium text-accent">
-              <span className="break-all">{bio.email}</span><ArrowUpRight size={16} aria-hidden="true" className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <a href={`mailto:${bio.email}`} className="contact-email">
+              <span>{bio.email}</span><ArrowUpRight size={17} aria-hidden="true" />
             </a>
-            <button type="button" onClick={handleCopyEmail} aria-label={copyStatus === "copied" ? "Email copied" : "Copy email address"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-accent transition-colors hover:bg-raised">
-              {copyStatus === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+            <button type="button" onClick={handleCopyEmail} aria-label="Copy email address" title="Copy email address">
+              {copyStatus === "copied" ? <Check size={16} /> : <Copy size={16} />}
             </button>
           </div>
-          <p role="status" className="min-h-4 text-sm text-muted">
-            {copyStatus === "copied" ? "Email address copied." : copyStatus === "error" ? "Couldn't copy. You can select the address or open the email link." : ""}
+          <p role="status" className="copy-feedback">
+            {copyStatus === "copied" ? "Email address copied." : copyStatus === "error" ? "Select the address to copy it manually." : ""}
           </p>
           <div className="contact-links">
-            <span className="flex items-center gap-1.5 text-sm text-muted"><MapPin size={16} aria-hidden="true" />{bio.location}</span>
-            <a href={bio.socials.github} target="_blank" rel="noopener noreferrer" className="contact-social"><Github size={16} aria-hidden="true" />GitHub</a>
-            {bio.socials.linkedin?.match(/linkedin\.com\/in\/.+/) && <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social"><Linkedin size={16} aria-hidden="true" />LinkedIn</a>}
+            <span><MapPin size={16} />{bio.location}</span>
+            <a href={bio.socials.github} target="_blank" rel="noopener noreferrer" className="contact-social"><Github size={16} />GitHub</a>
+            {bio.socials.linkedin?.match(/linkedin\.com\/in\/.+/) && <a href={bio.socials.linkedin} target="_blank" rel="noopener noreferrer" className="contact-social"><Linkedin size={16} />LinkedIn</a>}
           </div>
-          <div className="pixel-item" data-art="mail" aria-hidden="true" />
-        </motion.div>
+          <div className="contact-art" aria-hidden="true">
+            <svg viewBox="0 0 360 156" fill="none">
+              <path className="mail-trail" d="M5 104C74 161 155 68 92 59C55 54 63 136 158 103Q190 92 217 64" stroke="currentColor" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
+              <path d="M42 28h4v6h6v4h-6v6h-4v-6h-6v-4h6zM326 106h4v6h6v4h-6v6h-4v-6h-6v-4h6zM156 38h3v4h4v3h-4v4h-3v-4h-4v-3h4z" fill="currentColor" />
+            </svg>
+            <div className="pixel-item" data-art="mail" />
+          </div>
+        </div>
 
-        <motion.form {...reveal(0.1)} onSubmit={handleFormSubmit} aria-label="Send Jestin a message" aria-busy={contactStatus === "loading"} className="contact-form">
-          <fieldset disabled={contactStatus === "loading"} className="min-w-0 space-y-4 disabled:opacity-60">
+        <form ref={reveal} onSubmit={handleFormSubmit} noValidate aria-label="Send Jestin a message" aria-busy={sending} className="contact-form">
+          <fieldset disabled={sending}>
             <legend className="sr-only">Your message details</legend>
-            <div className="grid min-[540px]:grid-cols-2 gap-4">
-              <div className="contact-field">
-                <label htmlFor="contact-name">Name <span aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
-                <input id="contact-name" name="name" autoComplete="name" type="text" value={formData.name} onChange={handleFormInputChange} placeholder="Your name" required />
-              </div>
-              <div className="contact-field">
-                <label htmlFor="contact-email">Email <span aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
-                <input id="contact-email" name="email" autoComplete="email" type="email" value={formData.email} onChange={handleFormInputChange} placeholder="you@example.com" required />
-              </div>
-            </div>
-            <div className="contact-field">
-              <label htmlFor="contact-subject">Subject <span className="contact-optional">optional</span></label>
-              <input id="contact-subject" name="subject" type="text" value={formData.subject} onChange={handleFormInputChange} placeholder="Project or role" />
-            </div>
-            <div className="contact-field">
-              <label htmlFor="contact-message">Message <span aria-hidden="true">*</span><span className="sr-only">(required)</span></label>
-              <textarea id="contact-message" name="message" value={formData.message} onChange={handleFormInputChange} rows={4} placeholder="What are you building?" required />
-            </div>
+            {fields.map(({ name, label, placeholder, maxLength }) => {
+              const error = errors[name];
+              const props = {
+                id: `contact-${name}`, name, placeholder, maxLength, required: name !== "subject",
+                value: formData[name], onChange: handleFormInputChange,
+                "aria-invalid": Boolean(error),
+                "aria-describedby": error ? `${name}-error` : undefined,
+              };
+              return (
+                <div className="contact-field" key={name}>
+                  <label htmlFor={props.id}>
+                    {label}
+                    {name === "subject" && <span>Optional</span>}
+                    {name === "message" && <span aria-hidden="true">{formData.message.length} / {maxLength}</span>}
+                  </label>
+                  {name === "message"
+                    ? <textarea {...props} rows={4} />
+                    : <input {...props} type={name === "email" ? "email" : "text"} autoComplete={name === "subject" ? undefined : name} />}
+                  {error && <p id={props["aria-describedby"]} className="contact-error"><CircleAlert size={14} aria-hidden="true" />{error}</p>}
+                </div>
+              );
+            })}
           </fieldset>
-          <div aria-live="polite" aria-atomic="true">
-            <AnimatePresence mode="wait">
-              {(contactStatus === "success" || contactStatus === "error") && (
-                <motion.p key={contactStatus} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.2 }} className={contactStatus === "success" ? "mt-4 rounded-lg bg-[#edf2e3] p-3 text-sm leading-5 text-[#52683a]" : "mt-4 rounded-lg bg-[#fbf1ed] p-3 text-sm leading-5 text-[#975a41]"}>{statusMessage}</motion.p>
-              )}
-            </AnimatePresence>
+          <div role="status">
+            {contactStatus === "success" && <p className="contact-success"><Check size={18} />Thanks for reaching out! I received your message.</p>}
+            {contactStatus === "error" && <p className="contact-error"><CircleAlert size={16} />Your message couldn’t be sent. Try again or email me directly.</p>}
           </div>
-          <div className="contact-actions mt-5 flex items-center justify-between gap-3">
-            <span className="text-sm text-muted">* Required fields</span>
-            <motion.button type="submit" disabled={contactStatus === "loading"} whileHover={reduceMotion ? undefined : { y: -2 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }} className="primary gap-3 disabled:cursor-wait disabled:opacity-60">
-              {contactStatus === "loading" ? "Sending..." : "Send message"}
-              {contactStatus === "loading" ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <ArrowUpRight size={14} aria-hidden="true" />}
-            </motion.button>
-          </div>
-        </motion.form>
+          <button type="submit" disabled={sending} className="primary">
+            {sending ? "Sending…" : "Send message"}
+            {sending ? <LoaderCircle size={17} className="animate-spin" /> : <Send size={17} />}
+          </button>
+        </form>
       </div>
     </section>
   );

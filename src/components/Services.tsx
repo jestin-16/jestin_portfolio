@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import SectionHeading from "./SectionHeading";
 import { Cloud, Database, PanelsTopLeft, Server } from "lucide-react";
 
@@ -28,10 +29,10 @@ export default function Services() {
   return (
     <section id="services" aria-labelledby="services-heading" className="portfolio-section">
       <div className="wrap split-section">
-        <SectionHeading id="services" label="03 / Services" title="What I build" />
+        <SectionHeading animate id="services" label="03 / Services" title="What I build" />
         <div className="service-list">
           {services.map(({ title, icon: Icon, description }) => (
-            <article key={title}>
+            <article key={title} ref={reveal}>
               <span><Icon size={23} strokeWidth={1.8} /></span>
               <div>
                 <h3>{title}</h3>

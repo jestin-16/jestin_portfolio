@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Layers, Play, X } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
@@ -71,7 +72,7 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="portfolio-section">
       <div className="wrap">
-        <div className="section-bar">
+        <div ref={reveal} className="section-bar">
           <SectionHeading id="projects" label="01 / Work" title="Selected projects" />
           {projects.length > 1 && (
             <div className="project-paging">
@@ -81,13 +82,13 @@ export default function Projects() {
             </div>
           )}
         </div>
-        <article className="project-feature" aria-live="polite" aria-atomic="true">
+        <article ref={reveal} className="project-feature" aria-live="polite" aria-atomic="true">
           <div className="project-art" aria-hidden="true">
             {demos.has(project.id)
               ? <div className="pixel-item" data-art={project.id} key={project.id} />
               : <Layers size={108} strokeWidth={1} />}
           </div>
-          <div className="project-info">
+          <div className="project-info" key={project.id}>
             <p className="project-type">{project.subtitle}</p>
             <h3>{project.title}</h3>
             <p className="description">{project.description}</p>
@@ -104,7 +105,7 @@ export default function Projects() {
           </div>
         </article>
         {projects.length > 1 && (
-          <div className="project-list" role="group" aria-label="Select a project">
+          <div ref={reveal} className="project-list" role="group" aria-label="Select a project">
             {projects.map(item => (
               <button key={item.id} aria-pressed={project.id === item.id} onClick={() => setSelectedId(item.id)}>
                 {demos.has(item.id)

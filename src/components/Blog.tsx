@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Link, Search, X } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
@@ -21,8 +22,8 @@ function MergeIllustration() {
   return (
     <svg className="merge-illustration" viewBox="0 0 320 160" fill="none" aria-hidden="true">
       <g strokeWidth="6" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M56 108 112 52H208L264 108" stroke="var(--mint)" />
-        <path d="M16 108H304" stroke="currentColor" />
+        <path pathLength="1" d="M56 108 112 52H208L264 108" stroke="var(--mint)" />
+        <path pathLength="1" d="M16 108H304" stroke="currentColor" />
         <g fill="white" stroke="currentColor">
           <rect x="45" y="97" width="22" height="22" rx="4" />
           <rect x="149" y="97" width="22" height="22" rx="4" />
@@ -89,7 +90,7 @@ export default function Blog() {
     return (
       <section id="blog" aria-labelledby="blog-heading" className="portfolio-section">
         <article className="wrap featured-post">
-          <div>
+          <div ref={reveal}>
             <p className="kicker">06 / Writing</p>
             <h2 id="blog-heading">{feature.title}</h2>
             <p className="description">{feature.summary}</p>
@@ -100,7 +101,7 @@ export default function Blog() {
               <span>{feature.date} · {feature.readTime}</span>
             </div>
           </div>
-          {feature.category === "git" && <div className="merge-art"><MergeIllustration /></div>}
+          {feature.category === "git" && <div ref={reveal} className="merge-art"><MergeIllustration /></div>}
         </article>
       </section>
     );
@@ -109,7 +110,7 @@ export default function Blog() {
   return (
     <section id="blog" aria-labelledby="blog-heading" className="portfolio-section">
       <div className="wrap">
-        <div className="section-bar">
+        <div ref={reveal} className="section-bar">
           <SectionHeading id="blog" label="06 / Writing" title="Engineering notes" />
           <label className="blog-search">
             <Search size={18} />
@@ -117,7 +118,7 @@ export default function Blog() {
               onChange={event => setSearchQuery(event.target.value)} />
           </label>
         </div>
-        <div className="blog-filters" role="group" aria-label="Filter by topic">
+        <div ref={reveal} className="blog-filters" role="group" aria-label="Filter by topic">
           <button aria-pressed={activeCategory === "all"} onClick={() => setActiveCategory("all")}>All posts</button>
           {categories.map(topic => (
             <button key={topic} aria-pressed={activeCategory === topic} onClick={() => setActiveCategory(topic)}>
@@ -127,7 +128,7 @@ export default function Blog() {
         </div>
         <div className="post-list">
           {filteredPosts.map(post => (
-            <article key={post.id}>
+            <article ref={reveal} key={post.id}>
               <div className="post-meta"><span>{post.date}</span><span>{post.readTime}</span></div>
               <div>
                 <h3>

@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Code2, Cpu, Database, Globe2, List, Play, RotateCcw, Route, ShieldCheck } from "lucide-react";
 import { useReducedMotion } from "motion/react";
@@ -65,7 +66,7 @@ export default function InteractiveConsole() {
   };
 
   return (
-    <div className="engineering-workbench" aria-label="Interactive engineering walkthrough">
+    <div ref={reveal} className="engineering-workbench" aria-label="Interactive engineering walkthrough">
       <div className="workbench-heading">
         <h3>Inside an API request</h3>
         <span className="workbench-demo">Demo</span>

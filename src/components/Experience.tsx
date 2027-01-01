@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import { useFirebase } from "../context/FirebaseContext";
 import SectionHeading from "./SectionHeading";
 import { ChevronDown } from "lucide-react";
@@ -8,10 +9,10 @@ export default function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="portfolio-section">
       <div className="wrap split-section">
-        <SectionHeading id="experience" label="05 / Journey" title={experiences.every(item => item.category === "academic") ? "Education" : "My journey"} />
+        <SectionHeading animate id="experience" label="05 / Journey" title={experiences.every(item => item.category === "academic") ? "Education" : "My journey"} />
         <div className="timeline">
           {experiences.map((exp, index) => (
-            <details key={exp.id} open={index === 0}>
+            <details ref={reveal} key={exp.id} open={index === 0}>
               <summary>
                 <span>{exp.period}</span>
                 <strong>{exp.role}</strong>

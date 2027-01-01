@@ -1,3 +1,4 @@
+import { reveal } from "../lib/reveal";
 import AdminDashboard from "./AdminDashboard";
 import { ArrowUp, Mail, Github, Linkedin } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
@@ -18,7 +19,7 @@ export default function Footer({ onNavigate }: FooterProps) {
   return (
     <footer id="footer" className="portfolio-footer">
       <div className="wrap">
-        <div className="footer-main">
+        <div ref={reveal} className="footer-main">
           <button type="button" onClick={() => onNavigate("home")} aria-label="Jestin, back to top" className="group footer-brand inline-flex items-center gap-2.5 text-left">
             <img src="/mark.svg" alt="" width="32" />
             <span className="font-display text-xl font-bold text-ink">Jestin<span className="mt-0.5 block font-sans text-sm font-normal tracking-normal text-muted">Backend &amp; cloud engineering</span></span>

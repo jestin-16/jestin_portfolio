@@ -13,12 +13,9 @@ import ChatBot from "./components/ChatBot";
 import Footer from "./components/Footer";
 
 const navigation = [
-  { id: "home", label: "Home" },
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
-  { id: "services", label: "Services" },
   { id: "tech", label: "Toolkit" },
-  { id: "experience", label: "Journey" },
   { id: "blog", label: "Writing" },
 ];
 
