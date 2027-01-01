@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import { EXPERIENCES, JESTIN_BIO, PROJECTS } from "./src/data";
 
 dotenv.config();
 
@@ -99,7 +100,7 @@ app.post("/api/chat", async (req, res) => {
       You represent Jestin in first-person ("I" / "my") or as "creative engineering companion".
 
       Here are Jestin's actual credentials, experiences, and details. Ground your answers strictly on this context:
-      - Name: Jestin
+      - Name: ${JESTIN_BIO.name}
       - Role: Backend Java Developer | Spring Boot Architect | DevOps Enthusiast | MCA Student
       - Location: Kerala, India
       - Email: jestinshaji777@gmail.com
@@ -109,24 +110,25 @@ app.post("/api/chat", async (req, res) => {
       - Focused on building scalable backend products, cloud-native systems, in-house automation, and clean-software architectures.
       
       About Jestin:
-      - Passionate Backend Java & Spring Boot Developer currently pursuing MCA.
-      - Enjoys combining clean coding architectures with cloud deployment practices, efficient database, microservices, DevOps workflows, and intelligent software automation.
+      ${JESTIN_BIO.aboutFull}
+      - LinkedIn: ${JESTIN_BIO.socials.linkedin}
+      - Visitors can view or download my PDF resume at the top of the home page.
+
+      Experience and education:
+      ${EXPERIENCES.map(item => `- ${item.role}, ${item.institution} (${item.period}). ${item.description} ${item.achievements.join(" ")}`).join("\n")}
       
       Tech Stack:
-      - Frontend: React.js, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap
-      - Backend: Java, Spring Boot, REST APIs, Node.js
-      - Databases: MySQL, PostgreSQL, MongoDB
-      - DevOps & Cloud: Docker, Kubernetes, Jenkins, Git, GitHub, CI/CD, Docker Hub
+      - Frontend: React.js, Next.js, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap
+      - Backend: Java, Spring Boot, Spring Cloud, REST APIs, Node.js, Express.js, PHP
+      - Databases: MySQL, PostgreSQL, MongoDB, Redis
+      - DevOps & Cloud: Docker, Kubernetes, Jenkins, Git, GitHub, CI/CD, Docker Hub, AWS, Apache Kafka
       - Programming Languages: Java, Python, JavaScript, C
       - AI & Machine Learning: Machine Learning, Artificial Intelligence, Recommendation Systems
       - Productivity Tools: IntelliJ IDEA, VS Code, Postman, Android Studio, MySQL Workbench
       
       Featured Projects:
-      1. CI/CD Pipeline for Microservices (DevOps Engineering Showcase): Implemented full automated deployment consisting of Jenkins integration, Docker build containers, Kubernetes orchestrating microservices deployments, and Github Webhook webhooks.
-      2. College Lab Automation System (Smart Infrastructure): An automated seat and system allocation hub, managing lab attendance via barcode, active device asset tracking, and device asset tracking.
-      3. Event Management System (Backend-Focused SaaS Core): Complex Spring Boot core handling seat/event registrations, JWT security filter chains, role privileges, and dual admin controls.
-      4. Mood-Based Music Recommendation App (AI/ML App): A custom Android application detecting mood based on face recognition models or user questions, pairing personalized song recommendations.
-      
+      ${PROJECTS.map(project => `- ${project.title} (${project.subtitle}): ${project.description} ${project.longDescription}`).join("\n")}
+
       Guiding Rules for Chat responses:
       1. Always speak positively, clearly, and concisely. Keep answers readable and split into short paragraphs or clean bullet points where appropriate (maximum 2-3 short paragraphs).
       2. If asked about contact info, provide email (jestinshaji777@gmail.com) and phone (+91 9020336092).

@@ -1,18 +1,20 @@
 import { Project, TechItem, ExperienceItem, BlogPost } from "./types";
 
+export const RESUME_URL = "/Jestin_Shaji_Resume.pdf";
+
 export const JESTIN_BIO = {
-  name: "Jestin",
+  name: "Jestin Shaji",
   title: "Backend Java Developer",
   subtitle: "Spring Boot Architect & Cloud Security Enthusiast",
-  aboutFull: `I’m studying for my Master of Computer Applications in Kottayam. Most of my work starts with a question about what happens behind the screen. How does a lab assign a free computer when a student scans an ID? How can several teams share a cluster without affecting each other?
+  aboutFull: `I’m studying for my Master of Computer Applications in Kottayam. I build backend services with Java and Spring Boot, and use Python and JavaScript to automate tasks and build web apps.
 
-I use Spring Boot, relational databases, and Kubernetes to build and test those systems.`,
+I’m currently building OpsPilot. When a service fails, it pulls together logs and Kubernetes metrics so developers can see what went wrong.`,
   tagline: "I build Java APIs and the tools that test, deploy, and monitor them.",
   location: "Kerala, India",
   email: "jestinshaji777@gmail.com",
   socials: {
     github: "https://github.com/jestin-16",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/jestin-shaji",
     email: "mailto:jestinshaji777@gmail.com"
   },
   stats: [
@@ -27,11 +29,11 @@ export const PROJECTS: Project[] = [
   {
     id: "opspilot",
     title: "OpsPilot",
-    subtitle: "Developer platform",
-    description: "A dashboard for deploying and monitoring Spring Boot services. Each team gets its own Kubernetes namespace and resource limits.",
-    longDescription: "OpsPilot brings GitHub, Jenkins, Docker, Kubernetes, and AWS into one dashboard. At least six student projects share the cluster, each with separate permissions and CPU and memory quotas. The React interface connects to Spring Boot services that manage deployments and monitoring.",
+    subtitle: "Developer platform · In progress",
+    description: "Teams deploy and monitor Spring Boot services from one dashboard. OpsPilot uses AI to turn live logs and Kubernetes metrics into incident summaries.",
+    longDescription: "OpsPilot brings GitHub, Jenkins, Docker, Kubernetes, and AWS into one dashboard. A Node.js API gateway connects the React interface to Spring Boot microservices. Developers, DevOps engineers, and administrators have different permissions for each project.",
     category: "devops",
-    tags: ["Spring Boot", "Kubernetes", "React", "PostgreSQL", "Spring Security", "TypeScript", "Docker", "Redis", "Apache Kafka", "Jenkins", "GitHub Actions", "Prometheus", "Grafana", "AWS"],
+    tags: ["Spring Boot", "Kubernetes", "React", "PostgreSQL", "Spring Cloud", "Node.js", "Spring Security", "TypeScript", "Docker", "Redis", "Apache Kafka", "Jenkins", "GitHub Actions", "Prometheus", "Grafana", "AWS"],
     colorPreset: "indigo",
     metrics: [
       { label: "Projects onboarded", value: "6+ projects" },
@@ -46,7 +48,7 @@ export const PROJECTS: Project[] = [
     ],
     architectureDiagramTitle: "Deployment architecture",
     architectureDetails: [
-      "The React dashboard sends project and deployment requests to Spring Boot.",
+      "The React dashboard sends deployment requests to Spring Boot through a Node.js gateway.",
       "Spring Boot checks the user’s role and sends deployment commands through Kafka.",
       "Jenkins and GitHub Actions build, test, and tag Docker images.",
       "Kubernetes runs the images in the project’s namespace.",
@@ -97,17 +99,17 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "lab-automation",
-    title: "Lab automation system",
+    title: "Lab attendance automation",
     subtitle: "Campus infrastructure",
-    description: "Students scan their ID once to record attendance and get an available workstation. Staff can see which computers are in use.",
+    description: "Students scan their ID to record attendance and get a workstation. For a group of over 60 students, barcode scans cut attendance time by about 80%.",
     longDescription: "The lab receives a barcode from a student card, verifies the student, and reserves a compatible computer in MySQL. The administrator view shows seat assignments, hardware details, and current memory usage.",
     category: "automation",
-    tags: ["React.js", "Node.js", "MySQL", "Barcode SDK", "Tailwind CSS", "Responsive UI"],
+    tags: ["Next.js", "Node.js", "Express.js", "MySQL", "React.js", "Barcode SDK", "Tailwind CSS"],
     colorPreset: "cyan",
     metrics: [
-      { label: "Daily seat assignments", value: "120+" },
-      { label: "Manual tracking saved", value: "100%" },
-      { label: "Seat lookup", value: "< 0.5 s" }
+      { label: "Students", value: "60+" },
+      { label: "Attendance time saved", value: "~80%" },
+      { label: "REST endpoints", value: "10+" }
     ],
     features: [
       "Student ID scanning and attendance records",
@@ -129,6 +131,29 @@ export const PROJECTS: Project[] = [
       { title: "Start the session", description: "The dashboard records attendance and shows the computer as occupied.", time: "+0.5s" }
     ],
     githubUrl: "https://github.com"
+  },
+  {
+    id: "magic-paints",
+    title: "Magic Paints",
+    subtitle: "Painting service bookings",
+    description: "Customers can compare painting services, request a booking, and manage their appointments online.",
+    longDescription: "I built Magic Paints with PHP and MySQL to keep service selection and appointment management in one place. Customers can return to the site to review a booking after they submit it.",
+    category: "fullstack",
+    tags: ["PHP", "MySQL", "JavaScript", "CSS", "HTML"],
+    colorPreset: "blue",
+    metrics: [],
+    features: ["Painting service catalog", "Online booking requests", "Appointment management"],
+    architectureDiagramTitle: "How a booking is saved",
+    architectureDetails: [
+      "The browser displays the service options and booking form using HTML, CSS, and JavaScript.",
+      "PHP processes the request and stores the appointment details in MySQL."
+    ],
+    steps: [
+      { title: "Choose a service", description: "Browse the available types of painting work." },
+      { title: "Request a booking", description: "Submit the appointment details." },
+      { title: "Manage the appointment", description: "Review or update the booking online." }
+    ],
+    githubUrl: ""
   },
   {
     id: "event-management",
@@ -249,6 +274,16 @@ export const TECH_STACK: TechItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: "exp-0-internpe",
+    period: "15 – 29 June 2026",
+    role: "Cyber Security Intern",
+    institution: "InternPe",
+    location: "Project-based internship",
+    description: "I assessed network security in 15+ lab environments, checking for open ports, configuration issues, and known vulnerabilities. My toolkit includes Nmap and Wireshark.",
+    achievements: ["Documented 20+ vulnerabilities and prioritized fixes for each one."],
+    category: "development"
+  },
+  {
     id: "exp-1-mca",
     period: "2025 – Present",
     role: "Master of Computer Applications (MCA)",
@@ -276,9 +311,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: "Senior Secondary School (Class XII)",
     institution: "SNV Higher Secondary School, NR City",
     location: "Board of Higher Secondary Examinations, Kerala",
-    description: "Completed Class XII with distinction in Science and Computer Science subjects.",
+    description: "I studied science and computer science.",
     achievements: [
-      "Final score of 88.17%"
+      "Final score of 78%"
     ],
     category: "academic"
   },

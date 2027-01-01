@@ -381,6 +381,8 @@ h1 {
 }
 @media (max-width: 360px) {
   .primary, .secondary { font-size: 13px; gap: 5px; padding: 0 10px; }
+  .intro-meta { gap: 12px; }
+  .intro-meta span { padding-left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -452,6 +454,7 @@ h1 {
 }
 [data-art="microservices-cicd"] { background-position: 50% 0; }
 [data-art="lab-automation"] { background-position: 100% 0; }
+[data-art="magic-paints"] { background: url("/magic-paints.svg") center / contain no-repeat; }
 [data-art="event-management"] { background-position: 0 100%; }
 [data-art="music-recommender"] { background-position: 50% 100%; }
 [data-art="mail"] { background-position: 100% 100%; }
@@ -852,14 +855,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .chat > div { overflow-y: auto; }
 }
 @media (max-width: 1160px) {
-  .project-list button { flex-direction: column; gap: 6px; font-size: 14px; }
+  .project-list button { flex-direction: column; flex-basis: 100px; gap: 6px; font-size: 14px; }
   .project-info { padding: 26px; }
 }
 @media (max-width: 960px) {
   .about-layout, .split-section { grid-template-columns: minmax(0,1fr); gap: 38px; }
   .split-section .section-heading { position: static; }
   .workbench-panel { min-height: 265px; }
-  .project-list button { flex-basis: 100px; }
   .project-feature { grid-template-columns: 37% minmax(0,1fr); }
   .project-actions { gap: 14px; }
   .footer-main { flex-wrap: wrap; }
@@ -917,6 +919,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .project-type { font-size: 13px; }
 }
 @media (max-width: 360px) {
+  .project-list { gap: 3px; }
   .project-actions .primary svg { display: none; }
   .contact-links { gap: 12px; }
   .workbench-controls { flex-direction: column; align-items: stretch; }

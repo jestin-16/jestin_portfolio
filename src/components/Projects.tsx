@@ -6,12 +6,13 @@ import type { Project } from "../types";
 import SectionHeading from "./SectionHeading";
 import ProjectDemo from "./ProjectDemo";
 
-const demos = new Map([
-  ["opspilot", "OpsPilot"],
-  ["microservices-cicd", "CI/CD pipeline"],
-  ["lab-automation", "Lab automation"],
-  ["event-management", "Event booking"],
-  ["music-recommender", "Music discovery"],
+const gallery = new Map([
+  ["opspilot", { label: "OpsPilot", demo: true }],
+  ["microservices-cicd", { label: "CI/CD pipeline", demo: true }],
+  ["lab-automation", { label: "Lab automation", demo: true }],
+  ["magic-paints", { label: "Magic Paints", demo: false }],
+  ["event-management", { label: "Event booking", demo: true }],
+  ["music-recommender", { label: "Music discovery", demo: true }],
 ]);
 
 function Blueprint({ project }: { project: Project }) {
@@ -84,7 +85,7 @@ export default function Projects() {
         </div>
         <article ref={reveal} className="project-feature" aria-live="polite" aria-atomic="true">
           <div className="project-art" aria-hidden="true">
-            {demos.has(project.id)
+            {gallery.has(project.id)
               ? <div className="pixel-item" data-art={project.id} key={project.id} />
               : <Layers size={108} strokeWidth={1} />}
           </div>
@@ -96,7 +97,7 @@ export default function Projects() {
               {project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}
             </ul>
             <div className="project-actions">
-              {demos.has(project.id) && <button className="primary" onClick={() => open("demo")}><Play size={16} />Try demo</button>}
+              {gallery.get(project.id)?.demo && <button className="primary" onClick={() => open("demo")}><Play size={16} />Try demo</button>}
               <button className="text-link" onClick={() => open("blueprint")}>View blueprint <ArrowUpRight size={17} /></button>
               {project.githubUrl && !/^https?:\/\/(www\.)?github\.com\/?$/.test(project.githubUrl) && (
                 <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-link"><Github size={16} />Repository</a>
@@ -108,10 +109,10 @@ export default function Projects() {
           <div ref={reveal} className="project-list" role="group" aria-label="Select a project">
             {projects.map(item => (
               <button key={item.id} aria-pressed={project.id === item.id} onClick={() => setSelectedId(item.id)}>
-                {demos.has(item.id)
+                {gallery.has(item.id)
                   ? <span className="pixel-item" data-art={item.id} aria-hidden="true" />
                   : <Layers size={24} />}
-                <span className="project-name">{demos.get(item.id) ?? item.title}</span>
+                <span className="project-name">{gallery.get(item.id)?.label ?? item.title}</span>
               </button>
             ))}
           </div>

@@ -3,15 +3,15 @@ import SectionHeading from "./SectionHeading";
 import { reveal } from "../lib/reveal";
 
 const tools = {
-  java: ["Java", "Backend services and business logic"],
-  spring: ["Spring Boot", "REST APIs and authentication"],
+  java: ["Java", "Backend services with JPA and Hibernate"],
+  spring: ["Spring Boot", "REST APIs with Spring MVC and Spring Data JPA"],
   postgresql: ["PostgreSQL", "Relational data and transactions"],
   docker: ["Docker", "Packaging services in containers"],
   kubernetes: ["Kubernetes", "Deploying and scaling containers"],
   amazonwebservices: ["AWS", "Cloud hosting and infrastructure"],
   redis: ["Redis", "In-memory caching"],
   react: ["React", "Interactive dashboards and UI components"],
-  nodejs: ["Node.js", "Server-side JavaScript"],
+  nodejs: ["Node.js", "Express.js APIs and service gateways"],
   django: ["Django", "Python web apps and data models"],
   fastapi: ["FastAPI", "Python APIs and request validation"],
   mysql: ["MySQL", "SQL queries and data storage"],
@@ -51,7 +51,7 @@ const categories: { title: string; items: Tool[] }[] = [
     items: [
       "java", "spring", "postgresql", "docker", "kubernetes",
       "react", "typescript", "nodejs", "redis", "amazonwebservices",
-      "python", "mysql", "github", "firebase", "linux",
+      "python", "mysql", "github", "nextjs", "javascript",
     ],
   },
   { title: "Backend & data", items: ["spring", "nodejs", "django", "fastapi", "postgresql", "mysql", "mongodb", "firebase", "redis"] },

@@ -2,7 +2,8 @@ import { reveal } from "../lib/reveal";
 import { useFirebase } from "../context/FirebaseContext";
 import InteractiveConsole from "./InteractiveConsole";
 import SectionHeading from "./SectionHeading";
-import { ChevronDown, GraduationCap } from "lucide-react";
+import { ChevronDown, Download, GraduationCap } from "lucide-react";
+import { RESUME_URL } from "../data";
 
 export default function About() {
   const { bio } = useFirebase();
@@ -11,10 +12,13 @@ export default function About() {
       <div className="wrap about-layout">
         <div ref={reveal}>
           <SectionHeading id="about" label="02 / About" title="About me" />
-          <p className="bio-lead">I’m {bio.name.trim().split(/\s+/)[0]}, a Java developer based in {bio.location}.</p>
+          <p className="bio-lead">I’m {bio.name}, a Java developer based in {bio.location}.</p>
           <p className="description whitespace-pre-line">{bio.aboutFull}</p>
           <div className="about-details">
             <span><GraduationCap size={18} />MCA · Amal Jyothi College of Engineering</span>
+            <a className="text-link w-fit" href={RESUME_URL} download>
+              <Download size={18} aria-hidden="true" /> Download resume (PDF)
+            </a>
           </div>
           <details className="principles">
             <summary>Engineering principles <ChevronDown size={16} /></summary>

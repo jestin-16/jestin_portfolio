@@ -1,5 +1,6 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileUser, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { useFirebase } from "../context/FirebaseContext";
+import { RESUME_URL } from "../data";
 
 interface HeroProps {
   onScrollToProjects: () => void;
@@ -29,6 +30,8 @@ export default function Hero({ onScrollToProjects, onScrollToContact }: HeroProp
               <a href={bio.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a>
             )}
             <a href={`mailto:${bio.email}`} aria-label="Email Jestin"><Mail /></a>
+            <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" title="View resume (PDF)"
+              aria-label="View resume (PDF, opens in a new tab)"><FileUser aria-hidden="true" /></a>
             <span><MapPin size={16} />{bio.location}</span>
           </div>
         </div>
